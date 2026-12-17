@@ -82,34 +82,34 @@ include "../../../Controller/employee/ProfileController.php";
 
         <div>
             <h2>Update Contact Details</h2>
-
-            <form onsubmit="return validateProfile()" novalidate>
+            <form method="POST" action="" novalidate>
+                <input type="hidden" name="updateContact" value="yes">
 
                 <div class="field">
                     <label for="email">Email</label>
-                    <input type="email" id="email" placeholder="Enter email">
-                    <p id="emailError" class="error-message"></p>
+                    <input type="email" id="email" name="email" placeholder="Enter email" value="<?php echo htmlspecialchars($Email); ?>">
+                    <p id="emailError" class="error-message"><?php echo $EmailError; ?></p>
                 </div>
 
                 <div class="field">
                     <label for="phone">Phone Number</label>
-                    <input type="tel" id="phone" placeholder="01XXXXXXXXX">
-                    <p id="phoneError" class="error-message"></p>
+                    <input type="tel" id="phone" name="phone" placeholder="01XXXXXXXXX" value="<?php echo htmlspecialchars($Phone); ?>">
+                    <p id="phoneError" class="error-message"><?php echo $PhoneError; ?></p>
                 </div>
 
                 <div class="field">
                     <label for="emergency">Emergency Contact</label>
-                    <input type="tel" id="emergency" placeholder="01XXXXXXXXX">
-                    <p id="emergencyError" class="error-message"></p>
+                    <input type="tel" id="emergency" name="emergency" placeholder="01XXXXXXXXX" value="<?php echo htmlspecialchars($Emergency); ?>">
+                    <p id="emergencyError" class="error-message"><?php echo $EmergencyError; ?></p>
                 </div>
 
                 <div class="field">
                     <label for="address">Address</label>
-                    <textarea id="address" rows="3" placeholder="Enter address"></textarea>
-                    <p id="addressError" class="error-message"></p>
+                    <textarea id="address" name="address" rows="3" placeholder="Enter address"><?php echo htmlspecialchars($Address); ?></textarea>
+                    <p id="addressError" class="error-message"><?php echo $AddressError; ?></p>
                 </div>
 
-                <p id="profileMessage"></p>
+                <p id="profileMessage"><?php echo $ProfileMessage; ?></p>
 
                 <button type="submit">Save Changes</button>
             </form>
@@ -146,23 +146,23 @@ include "../../../Controller/employee/ProfileController.php";
 
         <div class="contact-information">
             <h2>Contact Information</h2>
-        
+
             <div class="info-rows">
                 <div>
                     <p>Email</p>
                     <p><b id="shownEmail"><?php echo htmlspecialchars($User["email"]); ?></b></p>
                 </div>
-        
+
                 <div>
                     <p>Phone Number</p>
                     <p><b id="shownPhone"><?php echo htmlspecialchars($User["phone"]); ?></b></p>
                 </div>
-        
+
                 <div>
                     <p>Emergency Contact</p>
                     <p><b id="shownEmergency"><?php echo htmlspecialchars($User["emergency_contact"]); ?></b></p>
                 </div>
-        
+
                 <div>
                     <p>Address</p>
                     <p><b id="shownAddress"><?php echo htmlspecialchars($User["address"]); ?></b></p>

@@ -77,6 +77,9 @@ if(($_SERVER["REQUEST_METHOD"] ?? "") == "POST")
             header("Location: emp_dashboard.php");
             exit();
         }
+        else{
+            $Message = "Invalid Employee ID or Password";
+        }
     }
 }
 ?>

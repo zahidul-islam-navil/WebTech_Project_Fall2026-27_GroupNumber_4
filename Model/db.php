@@ -33,6 +33,22 @@ class Database{
         $stmt->close();
         return $exist;
     }
+    public function emailExist($EmployeeId, $Email)
+    {
+        $sql = "SELECT id FROM employees
+                WHERE email = ? AND employee_id != ?";
+
+        $stmt = $this->conn->prepare($sql);
+        $stmt->bind_param("ss", $Email, $EmployeeId);
+        $stmt->execute();
+        $stmt->store_result();
+
+        $exist = $stmt->num_rows() > 0;
+
+        $stmt->close();
+        return $exist;
+    }
+
     public function createuser($employee_id, $name, $email, $phone,
                                $emergency_contact, $department, $position,
                                $gender, $dob, $blood_group, $address,
@@ -59,6 +75,27 @@ class Database{
         return $success;
     }
 
+    public function updateContact($EmployeeId, $Email, $Phone,
+                                  $Emergency, $Address)
+    {
+        $sql = "UPDATE employees SET
+                email = ?,
+                phone = ?,
+                emergency_contact = ?,
+                address = ?
+                WHERE employee_id = ?";
+
+        $stmt = $this->conn->prepare($sql);
+
+        $stmt->bind_param("sssss", $Email, $Phone,
+                          $Emergency, $Address, $EmployeeId);
+
+        $success = $stmt->execute();
+        $stmt->close();
+
+        return $success;
+    }    
+
     public function loginUser($EmployeeId, $Password)
     {
         $sql = "SELECT id, name, employee_id, password FROM employees WHERE employee_id = ?";
@@ -80,16 +117,17 @@ class Database{
                        gender, dob, blood_group, email, phone,
                        emergency_contact, address
                 FROM employees WHERE employee_id = ?";
-    
+
         $stmt = $this->conn->prepare($sql);
         $stmt->bind_param("s", $EmployeeId);
         $stmt->execute();
         $result = $stmt->get_result();
         $user = $result->fetch_assoc();
         $stmt->close();
-    
+
         return $user;
     }
+    
     
 }
 ?>
