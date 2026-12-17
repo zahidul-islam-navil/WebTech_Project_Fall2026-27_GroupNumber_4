@@ -202,19 +202,10 @@ if(($_SERVER["REQUEST_METHOD"] ?? "") == "POST")
         }
         else
         {
-            try
-            {
-                $success = $db->createuser($EmployeeId, $Name, $Email, $Phone,
-                                          $Emergency, $Department, $Position,
-                                          $Gender, $Dob, $Blood, $Address,
-                                          $Password);
-            }
-            catch(mysqli_sql_exception $e)
-            {
-                $success = false;
-            }
-    
-            if($success)
+            if($db->createuser($EmployeeId, $Name, $Email, $Phone,
+                               $Emergency, $Department, $Position,
+                               $Gender, $Dob, $Blood, $Address,
+                               $Password))
             {
                 header("Location: emp_login.php");
                 exit();

@@ -13,12 +13,4 @@ $EmployeeId = $_SESSION["employee_id"];
 
 $db = new Database();
 $User = $db->getEmployee($EmployeeId);
-
-if(!$User)
-{
-    session_unset();
-    session_destroy();
-    header("Location: emp_login.php");
-    exit();
-}
 ?>

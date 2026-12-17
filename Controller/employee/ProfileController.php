@@ -9,13 +9,7 @@ if(!isset($_SESSION["loged_in"]) || $_SESSION["loged_in"] != true || !isset($_SE
 $EmployeeId = $_SESSION["employee_id"];
 $db = new Database();
 $User = $db->getEmployee($EmployeeId);
-if(!$User)
-{
-    session_unset();
-    session_destroy();
-    header("Location: emp_login.php");
-    exit();
-}
+
 //Update Profile Validations
 function validateEmail($Email)
 {
