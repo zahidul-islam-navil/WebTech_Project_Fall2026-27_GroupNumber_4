@@ -18,14 +18,14 @@
 
     <nav class="page-nav">
         <div class="nav-item">
-            <a href="emp_dashboard.html" class="active">Dashboard</a>
-            <a href="emp_attendance.html">Attendance</a>
-            <a href="emp_leave.html">Leave</a>
-            <a href="emp_tasks.html">Tasks</a>
-            <a href="emp_payslips.html">Payslips</a>
-            <a href="emp_notices.html">Notices</a>
-            <a href="emp_performance.html">Performance</a>
-            <a href="emp_profile.html">My Profile</a>
+            <a href="emp_dashboard.php" class="active">Dashboard</a>
+            <a href="emp_attendance.php">Attendance</a>
+            <a href="emp_leave.php">Leave</a>
+            <a href="emp_tasks.php">Tasks</a>
+            <a href="emp_payslips.php">Payslips</a>
+            <a href="emp_notices.php">Notices</a>
+            <a href="emp_performance.php">Performance</a>
+            <a href="emp_profile.php">My Profile</a>
         </div>
     </nav>
 
@@ -35,19 +35,19 @@
                 <div>
                     <h3>Today's Attendance</h3>
                     <h2 id="dashboardAttendance">Not Checked In</h2>
-                    <a href="emp_attendance.html">View Attendance</a>
+                    <a href="emp_attendance.php">View Attendance</a>
                 </div>
 
                 <div>
                     <h3>Available Leave</h3>
                     <h2>12 Days</h2>
-                    <a href="emp_leave.html">View Leave</a>
+                    <a href="emp_leave.php">View Leave</a>
                 </div>
 
                 <div>
                     <h3>Assigned Tasks</h3>
                     <h2>3 Tasks</h2>
-                    <a href="emp_tasks.html">View Tasks</a>
+                    <a href="emp_tasks.php">View Tasks</a>
                 </div>
 
                 <div>
@@ -79,7 +79,7 @@
         <div>
             <div class="section-title">
                 <h2>My Tasks</h2>
-                <a href="emp_tasks.html">View All</a>
+                <a href="emp_tasks.php">View All</a>
             </div>
             <table>
                 <thead>
@@ -107,7 +107,7 @@
         <div>
             <div class="section-title">
                 <h2>Latest Notice</h2>
-                <a href="emp_notices.html">View All</a>
+                <a href="emp_notices.php">View All</a>
             </div>
 
             <p><b>Attendance Reminder</b></p>

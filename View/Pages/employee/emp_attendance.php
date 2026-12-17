@@ -19,14 +19,14 @@
 
     <nav class="page-nav">
         <div class="nav-item">
-            <a href="emp_dashboard.html">Dashboard</a>
-            <a href="emp_attendance.html" class="active">Attendance</a>
-            <a href="emp_leave.html">Leave</a>
-            <a href="emp_tasks.html">Tasks</a>
-            <a href="emp_payslips.html">Payslips</a>
-            <a href="emp_notices.html">Notices</a>
-            <a href="emp_performance.html">Performance</a>
-            <a href="emp_profile.html">My Profile</a>
+            <a href="emp_dashboard.php">Dashboard</a>
+            <a href="emp_attendance.php" class="active">Attendance</a>
+            <a href="emp_leave.php">Leave</a>
+            <a href="emp_tasks.php">Tasks</a>
+            <a href="emp_payslips.php">Payslips</a>
+            <a href="emp_notices.php">Notices</a>
+            <a href="emp_performance.php">Performance</a>
+            <a href="emp_profile.php">My Profile</a>
         </div>
     </nav>
     <main>
