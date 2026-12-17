@@ -36,7 +36,7 @@
             <h2>My Information</h2>
 
             <div class="employee-image">
-                <img src="../../Images/employee_image/emp.jpg">
+                <img src="../../Images/employee.png">
             </div>
 
             <div class="info-rows">

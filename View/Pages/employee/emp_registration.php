@@ -30,7 +30,7 @@ include "../../../Controller/employee/RegistrationController.php";
     <main class="registration-main">
         <h2>Employee Registration</h2>
 
-        <form method="post" action="" enctype="multipart/form-data" onreset="clearRegistrationErrors()" novalidate>
+        <form method="post" action="" onreset="clearRegistrationErrors()" novalidate>
 
         <fieldset>
             <legend>Employee Information</legend>
@@ -142,13 +142,6 @@ include "../../../Controller/employee/RegistrationController.php";
                     <textarea id="regAddress" name="regAddress" rows="3" placeholder="Enter address"><?php echo htmlspecialchars($Address); ?></textarea>
                     <p id="regAddressError" class="error-message"><?php echo $AddressError; ?></p>
                 </div>
-
-                <div class="field">
-                    <label for="regImage">Profile Image</label>
-                    <input type="file" id="regImage" name="regImage" accept="image/*">
-                    <p id="regImageError" class="error-message"><?php echo $ImageError; ?></p>
-                </div>
-
         </fieldset>
 
         <fieldset>

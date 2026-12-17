@@ -36,24 +36,24 @@ class Database{
     public function createuser($employee_id, $name, $email, $phone,
                                $emergency_contact, $department, $position,
                                $gender, $dob, $blood_group, $address,
-                               $profile_image, $password)
+                               $password)
     {
         $hashpassword = password_hash($password, PASSWORD_DEFAULT);
-
+    
         $sql = "INSERT INTO employees
                 (employee_id, name, email, phone, emergency_contact,
                  department, position, gender, dob, blood_group,
-                 address, profile_image, password)
-                VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)";
-
+                 address, password)
+                VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)";
+    
         $stmt = $this->conn->prepare($sql);
-
-        $stmt->bind_param("sssssssssssss",
+    
+        $stmt->bind_param("ssssssssssss",
                           $employee_id, $name, $email, $phone,
                           $emergency_contact, $department, $position,
                           $gender, $dob, $blood_group, $address,
-                          $profile_image, $hashpassword);
-
+                          $hashpassword);
+    
         $success = $stmt->execute();
         $stmt->close();
         return $success;
