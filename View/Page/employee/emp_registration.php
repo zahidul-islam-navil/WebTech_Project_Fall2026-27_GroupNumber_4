@@ -1,13 +1,4 @@
 <?php
-session_start();
-
-if(!isset($_SESSION["loged_in"]) || $_SESSION["loged_in"] != true || !isset($_SESSION["employee_id"]))
-{
-    header("Location: emp_login.php");
-    exit();
-}
-?>
-<?php
 include "../../../Controller/employee/RegistrationController.php";
 ?>
 <!DOCTYPE html>

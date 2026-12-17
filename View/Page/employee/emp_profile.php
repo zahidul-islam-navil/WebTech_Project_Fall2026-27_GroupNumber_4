@@ -1,11 +1,5 @@
 <?php
-session_start();
-
-if(!isset($_SESSION["loged_in"]) || $_SESSION["loged_in"] != true || !isset($_SESSION["employee_id"]))
-{
-    header("Location: emp_login.php");
-    exit();
-}
+include "../../../Controller/employee/ProfileController.php";
 ?>
 <!DOCTYPE html>
 <html lang="en-us">
@@ -51,37 +45,37 @@ if(!isset($_SESSION["loged_in"]) || $_SESSION["loged_in"] != true || !isset($_SE
             <div class="info-rows">
                 <div>
                     <p>Name</p>
-                    <p><b>Kazi Shafiqul Alam</b></p>
+                    <p><b><?php echo htmlspecialchars($User["name"]); ?></b></p>
                 </div>
 
                 <div>
                     <p>Employee ID</p>
-                    <p><b>EMP-1042</b></p>
+                    <p><b><?php echo htmlspecialchars($User["employee_id"]); ?></b></p>
                 </div>
 
                 <div>
                     <p>Department</p>
-                    <p><b>Software Engineering</b></p>
+                    <p><b><?php echo htmlspecialchars($User["department"]); ?></b></p>
                 </div>
 
                 <div>
                     <p>Position</p>
-                    <p><b>Frontend Developer</b></p>
+                    <p><b><?php echo htmlspecialchars($User["position"]); ?></b></p>
                 </div>
 
                 <div>
                     <p>Gender</p>
-                    <p><b>Male</b></p>
+                    <p><b><?php echo htmlspecialchars($User["gender"]); ?></b></p>
                 </div>
 
                 <div>
                     <p>Date of Birth</p>
-                    <p><b>2004-05-15</b></p>
+                    <p><b><?php echo htmlspecialchars($User["dob"]); ?></b></p>
                 </div>
 
                 <div>
                     <p>Blood Group</p>
-                    <p><b>B+</b></p>
+                    <p><b><?php echo htmlspecialchars($User["blood_group"]); ?></b></p>
                 </div>
             </div>
         </div>
@@ -152,26 +146,26 @@ if(!isset($_SESSION["loged_in"]) || $_SESSION["loged_in"] != true || !isset($_SE
 
         <div class="contact-information">
             <h2>Contact Information</h2>
-
+        
             <div class="info-rows">
                 <div>
                     <p>Email</p>
-                    <p><b id="shownEmail">24-58488-2@student.aiub.edu</b></p>
+                    <p><b id="shownEmail"><?php echo htmlspecialchars($User["email"]); ?></b></p>
                 </div>
-
+        
                 <div>
                     <p>Phone Number</p>
-                    <p><b id="shownPhone">01817500928</b></p>
+                    <p><b id="shownPhone"><?php echo htmlspecialchars($User["phone"]); ?></b></p>
                 </div>
-
+        
                 <div>
                     <p>Emergency Contact</p>
-                    <p><b id="shownEmergency">01711111111</b></p>
+                    <p><b id="shownEmergency"><?php echo htmlspecialchars($User["emergency_contact"]); ?></b></p>
                 </div>
-
+        
                 <div>
                     <p>Address</p>
-                    <p><b id="shownAddress">Dhaka, Bangladesh</b></p>
+                    <p><b id="shownAddress"><?php echo htmlspecialchars($User["address"]); ?></b></p>
                 </div>
             </div>
         </div>

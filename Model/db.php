@@ -74,6 +74,22 @@ class Database{
             }
         return null;
     }
+    public function getEmployee($EmployeeId)
+    {
+        $sql = "SELECT name, employee_id, department, position,
+                       gender, dob, blood_group, email, phone,
+                       emergency_contact, address
+                FROM employees WHERE employee_id = ?";
+    
+        $stmt = $this->conn->prepare($sql);
+        $stmt->bind_param("s", $EmployeeId);
+        $stmt->execute();
+        $result = $stmt->get_result();
+        $user = $result->fetch_assoc();
+        $stmt->close();
+    
+        return $user;
+    }
     
 }
 ?>
