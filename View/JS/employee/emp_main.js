@@ -1,6 +1,6 @@
 //Logout Button
 function logout() {
-    window.location.href = "emp_login.html";
+    window.location.href = "emp_login.php";
 }
 document.getElementById("logoutButton").addEventListener("click", logout);
 

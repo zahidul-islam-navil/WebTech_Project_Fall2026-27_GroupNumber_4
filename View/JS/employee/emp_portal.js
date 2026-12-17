@@ -23,7 +23,7 @@ function validateLogin() {
     let id = validLoginId();
     let password = validLoginPassword();
     if (id && password) {
-        window.location.href = "emp_dashboard.html";
+        window.location.href = "emp_dashboard.php";
     }
     return false;
 }
@@ -154,17 +154,6 @@ function validAddress() {
     return true;
 }
 
-function validImage() {
-    let image = document.getElementById("regImage").value;
-    document.getElementById("regImageError").textContent = "";
-
-    if (image === "") {
-        document.getElementById("regImageError").textContent = "Select a profile image.";
-        return false;
-    }
-    return true;
-}
-
 function validPassword() {
     let password = document.getElementById("regPassword").value;
     document.getElementById("regPasswordError").textContent = "";
@@ -208,14 +197,13 @@ function validateRegistration() {
     let dob = validDob();
     let blood = validBlood();
     let address = validAddress();
-    let image = validImage();
     let password = validPassword();
     let confirm = validConfirmPassword();
     let terms = validTerms();
 
     if (name && id && email && phone && emergency && department && position &&
-        gender && dob && blood && address && image && password && confirm && terms) {
-        window.location.href = "emp_login.html";
+        gender && dob && blood && address && password && confirm && terms) {
+        window.location.href = "emp_login.php";
     } else {
         document.getElementById("registrationMessage").textContent = "Fill all the fields.";
     }
@@ -234,7 +222,6 @@ function clearRegistrationErrors() {
     document.getElementById("regDobError").textContent = "";
     document.getElementById("regBloodError").textContent = "";
     document.getElementById("regAddressError").textContent = "";
-    document.getElementById("regImageError").textContent = "";
     document.getElementById("regPasswordError").textContent = "";
     document.getElementById("regConfirmError").textContent = "";
     document.getElementById("regTermsError").textContent = "";
