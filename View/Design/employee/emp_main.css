@@ -263,3 +263,14 @@ footer {
     padding: 20px;
     color: #53646a;
 }
+
+/* Delete Account */
+.delete-account {
+    text-align: center;
+}
+
+.delete-button {
+    background-color: #be3434;
+    padding: 12px 25px;
+    font-weight: bold;
+}

@@ -197,4 +197,24 @@ if(($_SERVER["REQUEST_METHOD"] ?? "") == "POST" && isset($_POST["changePassword"
         $PasswordMessage = "Please Correct the Errors Above";
     }
 }
+//Delete Employee Account
+$DeleteMessage = "";
+
+if(($_SERVER["REQUEST_METHOD"] ?? "") == "POST" && isset($_POST["deleteAccount"]))
+{
+    if($db->deleteEmployee($EmployeeId))
+    {
+        session_unset();
+        session_destroy();
+
+        setcookie("remember_user", "", time() - 86400, "/");
+
+        header("Location: emp_login.php");
+        exit();
+    }
+    else
+    {
+        $DeleteMessage = "Account Deletion Failed";
+    }
+}
 ?>

@@ -169,7 +169,17 @@ include "../../../Controller/employee/ProfileController.php";
                 </div>
             </div>
         </div>
-
+        <div class="delete-account">
+            <form method="POST" action="" onsubmit="return confirm('Are you sure you want to delete your account permanently?')">
+        
+                <input type="hidden" name="deleteAccount" value="yes">
+        
+                <button type="submit" class="delete-button">Delete Account</button>
+        
+                <p class="error-message"><?php echo $DeleteMessage; ?></p>
+        
+            </form>
+        </div>
     </main>
 
     <footer>EMSync &copy; 2026</footer>

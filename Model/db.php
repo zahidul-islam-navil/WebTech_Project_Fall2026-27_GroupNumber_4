@@ -144,6 +144,16 @@ class Database{
         return $user;
     }
     
+    public function deleteEmployee($EmployeeId)
+    {
+        $sql = "DELETE FROM employees WHERE employee_id = ?";
     
+        $stmt = $this->conn->prepare($sql);
+        $stmt->bind_param("s", $EmployeeId);
+        $success = $stmt->execute();
+        $stmt->close();
+    
+        return $success;
+    }
 }
 ?>
