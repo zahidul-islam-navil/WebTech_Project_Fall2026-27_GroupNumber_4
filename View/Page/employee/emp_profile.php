@@ -118,28 +118,28 @@ include "../../../Controller/employee/ProfileController.php";
         <div>
             <h2>Change Password</h2>
 
-            <form id="passwordForm" onsubmit="return validatePassword()" novalidate>
+            <form id="passwordForm" method="POST" action="" novalidate>
+                <input type="hidden" name="changePassword" value="yes">
 
                 <div class="field">
                     <label for="currentPassword">Current Password</label>
-                    <input type="password" id="currentPassword" placeholder="Enter current password">
-                    <p id="currentPasswordError" class="error-message"></p>
+                    <input type="password" id="currentPassword" name="currentPassword" placeholder="Enter current password">
+                    <p id="currentPasswordError" class="error-message"><?php echo $CurrentPasswordError; ?></p>
                 </div>
 
                 <div class="field">
                     <label for="newPassword">New Password</label>
-                    <input type="password" id="newPassword" placeholder="Enter new password">
-                    <p id="newPasswordError" class="error-message"></p>
+                    <input type="password" id="newPassword" name="newPassword" placeholder="Enter new password">
+                    <p id="newPasswordError" class="error-message"><?php echo $NewPasswordError; ?></p>
                 </div>
 
                 <div class="field">
                     <label for="confirmPassword">Confirm New Password</label>
-                    <input type="password" id="confirmPassword" placeholder="Confirm new password">
-                    <p id="confirmPasswordError" class="error-message"></p>
+                    <input type="password" id="confirmPassword" name="confirmPassword" placeholder="Confirm new password">
+                    <p id="confirmPasswordError" class="error-message"><?php echo $ConfirmPasswordError; ?></p>
                 </div>
 
-                <p id="passwordMessage"></p>
-
+                <p id="passwordMessage"><?php echo $PasswordMessage; ?></p>
                 <button type="submit">Change Password</button>
             </form>
         </div>

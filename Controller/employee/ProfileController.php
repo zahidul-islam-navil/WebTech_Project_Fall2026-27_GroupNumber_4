@@ -75,17 +75,17 @@ if(($_SERVER["REQUEST_METHOD"] ?? "") == "POST" && isset($_POST["updateContact"]
     {
         $Email = $User["email"];
     }
-    
+
     if($Phone == "")
     {
         $Phone = $User["phone"];
     }
-    
+
     if($Emergency == "")
     {
         $Emergency = $User["emergency_contact"];
     }
-    
+
     if($Address == "")
     {
         $Address = $User["address"];
@@ -121,4 +121,86 @@ if(($_SERVER["REQUEST_METHOD"] ?? "") == "POST" && isset($_POST["updateContact"]
     }
 }
 //Update Password Validations
+function validateCurrentPassword($CurrentPassword)
+{
+    if($CurrentPassword == "")
+    {
+        return "Current Password Is Required";
+    }
+    return "";
+}
+
+function validateNewPassword($NewPassword)
+{
+    if($NewPassword == "")
+    {
+        return "New Password Is Required";
+    }
+    if(strlen($NewPassword) < 8)
+    {
+        return "Password Must be at least 8 characters";
+    }
+    if(!preg_match("/^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*[\W_]).{8,}$/", $NewPassword))
+    {
+        return "Password must contain an uppercase letter, a lowercase letter, a number and a special character";
+    }
+    return "";
+}
+
+function validateConfirmPassword($NewPassword, $ConfirmPassword)
+{
+    if($ConfirmPassword == "")
+    {
+        return "Confirm Password Is Required";
+    }
+    if($NewPassword !== $ConfirmPassword)
+    {
+        return "Passwords Do Not Match";
+    }
+    return "";
+}
+
+$CurrentPassword = "";
+$NewPassword = "";
+$ConfirmPassword = "";
+
+$CurrentPasswordError = "";
+$NewPasswordError = "";
+$ConfirmPasswordError = "";
+
+$PasswordMessage = "";
+
+if(($_SERVER["REQUEST_METHOD"] ?? "") == "POST" && isset($_POST["changePassword"]))
+{
+    $CurrentPassword = $_POST["currentPassword"] ?? "";
+    $NewPassword = $_POST["newPassword"] ?? "";
+    $ConfirmPassword = $_POST["confirmPassword"] ?? "";
+
+    $CurrentPasswordError = validateCurrentPassword($CurrentPassword);
+    $NewPasswordError = validateNewPassword($NewPassword);
+    $ConfirmPasswordError = validateConfirmPassword($NewPassword, $ConfirmPassword);
+
+    if($CurrentPasswordError == "" && $NewPasswordError == "" && $ConfirmPasswordError == "")
+    {
+        if(!$db->loginUser($EmployeeId, $CurrentPassword))
+        {
+            $CurrentPasswordError = "Current Password Is Incorrect";
+        }
+        else
+        {
+            if($db->changePassword($EmployeeId, $NewPassword))
+            {
+                $PasswordMessage = "Password Changed Successfully";
+            }
+            else
+            {
+                $PasswordMessage = "Password Change Failed, Try Again";
+            }
+        }
+    }
+    else
+    {
+        $PasswordMessage = "Please Correct the Errors Above";
+    }
+}
 ?>

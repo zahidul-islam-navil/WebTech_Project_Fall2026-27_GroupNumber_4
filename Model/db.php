@@ -111,6 +111,22 @@ class Database{
             }
         return null;
     }
+
+    public function changePassword($EmployeeId, $NewPassword)
+    {
+        $hashpassword = password_hash($NewPassword, PASSWORD_DEFAULT);
+    
+        $sql = "UPDATE employees SET password = ? WHERE employee_id = ?";
+    
+        $stmt = $this->conn->prepare($sql);
+        $stmt->bind_param("ss", $hashpassword, $EmployeeId);
+    
+        $success = $stmt->execute();
+        $stmt->close();
+    
+        return $success;
+    }
+
     public function getEmployee($EmployeeId)
     {
         $sql = "SELECT name, employee_id, department, position,
