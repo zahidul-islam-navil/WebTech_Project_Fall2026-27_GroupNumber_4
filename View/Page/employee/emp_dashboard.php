@@ -1,5 +1,5 @@
 <?php
-include "../../../Controller/employee/ProfileController.php";
+include "../../../Controller/employee/DashboardController.php";
 ?>
 <!DOCTYPE html>
 <html lang="en-us">
@@ -63,17 +63,17 @@ include "../../../Controller/employee/ProfileController.php";
 
         <div class="welcome">
             <div>
-                <h1>Welcome, Kazi Shafiqul Alam</h1>
-                <p><b>Employee ID:</b> EMP-1042</p>
-                <p><b>Department:</b> Software Engineering</p>
-                <p><b>Position:</b> Frontend Developer</p>
-
+                <h1>Welcome, <?php echo htmlspecialchars($User["name"]); ?></h1>
+                <p><b>Employee ID:</b> <?php echo htmlspecialchars($User["employee_id"]); ?></p>
+                <p><b>Department:</b> <?php echo htmlspecialchars($User["department"]); ?></p>
+                <p><b>Position:</b> <?php echo htmlspecialchars($User["position"]); ?></p>
+        
                 <div class="attendance-buttons">
                     <button type="button" id="checkInButton" class="checkin-button">Check In</button>
                     <button type="button" id="checkOutButton" class="checkout-button">Check Out</button>
                 </div>
             </div>
-
+        
             <div class="employee-image">
                 <img src="../../Images/employee.png">
             </div>
