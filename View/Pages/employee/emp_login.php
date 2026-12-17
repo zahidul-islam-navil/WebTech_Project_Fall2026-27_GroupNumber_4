@@ -21,7 +21,7 @@ include "../../../Controller/employee/LoginController.php";
 
     <nav class="page-nav">
         <div class="nav-item">
-            <a href="../../../index.html">Home</a>
+            <a href="../../../index.php">Home</a>
             <a href="emp_login.php" class="active">Login</a>
             <a href="emp_registration.php">Registration</a>
         </div>
