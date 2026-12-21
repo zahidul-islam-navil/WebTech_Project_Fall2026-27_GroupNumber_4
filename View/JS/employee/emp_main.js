@@ -1,9 +1,3 @@
-//Logout Button
-function logout() {
-    window.location.href = "emp_logout.php";
-}
-document.getElementById("logoutButton").addEventListener("click", logout);
-
 /* Attendance Buttons */
 function checkIn() {
     if (document.getElementById("attendanceStatus"))

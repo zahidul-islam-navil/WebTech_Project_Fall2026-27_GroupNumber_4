@@ -227,3 +227,28 @@ function clearRegistrationErrors() {
     document.getElementById("regTermsError").textContent = "";
     document.getElementById("registrationMessage").textContent = "";
 }
+
+// AJAX Employee ID Check
+function checkUser()
+{
+    let employeeId = document.getElementById("regId").value;
+    let response = document.getElementById("regIdError");
+
+    let xhttp = new XMLHttpRequest();
+
+    xhttp.onreadystatechange = function()
+    {
+        if(this.readyState == 4 && this.status == 200)
+        {
+            response.innerHTML = this.responseText;
+        }
+        else if(this.readyState == 4)
+        {
+            response.innerHTML = "Error" + this.responseText;
+        }
+    }
+
+    xhttp.open("POST", "../../../Controller/employee/RegistrationController.php", true);
+    xhttp.setRequestHeader("Content-Type", "application/x-www-form-urlencoded");
+    xhttp.send("checkUser=1&regId=" + encodeURIComponent(employeeId));
+}

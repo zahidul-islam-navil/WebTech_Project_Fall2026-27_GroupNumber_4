@@ -47,16 +47,15 @@ include "../../../Controller/employee/LoginController.php";
                 <input type="checkbox" id="rememberMe" name="rememberMe"<?php if($Remember) echo "Checked" ?>>
                 <label for="rememberMe">Remember me</label>
             </div>
-
+            <p class="error-message login-error"><?php echo $Message; ?></p>
             <div class="form-buttons">
                 <button type="submit">Login</button>
                 <button type="reset" class="reset-button">Reset</button>
             </div>
         </form>
-        <p class="error-message"><?php echo $Message; ?></p>
+        
         <p class="bottom-link">Don't have an account? <a href="emp_registration.php">Register</a></p>
     </main>
 
-    <footer>EMSync &copy; 2026</footer>
 </body>
 </html>

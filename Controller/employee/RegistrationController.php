@@ -155,6 +155,27 @@ $DepartmentError = $PositionError = $GenderError = $DobError = $BloodError = "";
 $AddressError = $PasswordError = $ConfirmPasswordError = $TermsError = "";
 $RegistrationMessage = "";
 
+// AJAX Employee ID Check
+if(isset($_POST["checkUser"]))
+{
+    $EmployeeId = trim($_POST["regId"] ?? "");
+    $EmployeeIdError = validateEmployeeId($EmployeeId);
+
+    if($EmployeeIdError == "")
+    {
+        $db = new Database();
+
+        if($db->userExist($EmployeeId, ""))
+        {
+            $EmployeeIdError = "Employee ID Already Exists";
+        }
+    }
+
+    echo $EmployeeIdError == "" ? "<span style='color:green;'>Employee ID Available</span>" : $EmployeeIdError;
+
+    exit();
+}
+
 
 if(($_SERVER["REQUEST_METHOD"] ?? "") == "POST")
 {

@@ -40,7 +40,5 @@
         </div>
 
     </main>
-
-    <footer>EMSync &copy; 2026</footer>
 </body>
 </html>

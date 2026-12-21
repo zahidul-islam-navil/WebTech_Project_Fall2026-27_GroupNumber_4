@@ -17,7 +17,7 @@ include "../../../Controller/employee/ProfileController.php";
             <img src="../../Images/ems-logo.jpg" height="60" width="60">
             <h3>EMSync</h3>
         </div>
-        <button type="button" id="logoutButton" class="logout-button">Logout</button>
+        <a href="emp_logout.php" class="logout-button">Logout</a>
     </header>
 
     <nav class="page-nav">
@@ -102,8 +102,6 @@ include "../../../Controller/employee/ProfileController.php";
         </div>
 
     </main>
-
-    <footer>EMSync &copy; 2026</footer>
 
 </body>
 </html>

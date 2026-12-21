@@ -1,3 +1,7 @@
+html {
+    overflow-y: scroll;
+}
+
 * {
     box-sizing: border-box;
 }
@@ -15,11 +19,12 @@ h1, h2, h3 {
 
 /* Header */
 .page-header {
-    background-color: #087F8C;
+    background-color: #04555e;
     padding: 12px 30px;
     display: flex;
-    justify-content: space-between;
+    justify-content: center;
     align-items: center;
+    position: relative;
 }
 
 .logo {
@@ -36,34 +41,46 @@ h1, h2, h3 {
 
 /* Navigation */
 .page-nav {
-    background-color: #dce8ec;
+    background-color: #213a47;
+    padding: 10px 15px;
 }
 
 .nav-item {
     display: flex;
-    flex-wrap: wrap;
-    padding: 0 15px;
     justify-content: center;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px;
 }
 
 .page-nav a {
-    padding: 15px 25px;
-    color: #233d48;
+    padding: 12px 20px;
+    color: #dce8ec;
     text-decoration: none;
     font-weight: bold;
+    border-radius: 8px;
+    transition: 0.2s;
 }
 
-.page-nav a:hover, .page-nav a.active {
-    background-color: #2a899a;
+.page-nav a:hover {
+    background-color: #345563;
     color: white;
-    border-top: 5px;
-    border-bottom: 5px solid #911c1c;
 }
+
+.page-nav a.active {
+    background-color: #087F8C;
+    color: white;
+}
+
+.logo img {
+    border-radius: 30%;
+}
+
 
 /* Main */
 main {
-    width: 95%;
-    max-width: 1500px;
+    width: 85%;
+    max-width: 1200px;
     margin: 25px auto;
     padding: 25px;
     background-color: white;
@@ -78,27 +95,45 @@ main > div + div {
 }
 
 /* Dashboard */
+/* Dashboard */
 .overview .info-rows {
     display: grid;
-    grid-template-columns: repeat(2, 1fr);
-    gap: 15px;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 12px;
 }
 
 .overview .info-rows > div {
     display: block;
     background-color: #edf3f4;
     border: 1px solid #96adb5;
-    border-radius: 12px;
-    padding: 17px;
+    border-radius: 10px;
+    padding: 15px;
 }
 
-.overview-box h3 {
-    font-size: 18px;
+.overview h3 {
+    font-size: 16px;
     margin: 0 0 10px;
 }
 
-.overview-box h2 {
-    font-size: 30px;
+.overview h2 {
+    font-size: 22px;
+    margin: 0 0 12px;
+}
+
+.overview a {
+    font-size: 14px;
+    color: #347580;
+}
+
+.overview button {
+    padding: 7px 12px;
+    font-size: 14px;
+}
+
+@media (max-width: 900px) {
+    .overview .info-rows {
+        grid-template-columns: repeat(2, 1fr);
+    }
 }
 
 /* Employee Picture */
@@ -195,6 +230,17 @@ button:hover {
 
 .logout-button {
     background-color: #be3434;
+    color: white;
+    text-decoration: none;
+    padding: 10px 16px;
+    border-radius: 3px;
+    font-size: 15px;
+    position: absolute;
+    right: 30px;
+}
+
+.logout-button:hover {
+    opacity: 0.85;
 }
 
 .checkin-button {

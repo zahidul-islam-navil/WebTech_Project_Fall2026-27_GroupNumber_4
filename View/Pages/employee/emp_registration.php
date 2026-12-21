@@ -43,7 +43,7 @@ include "../../../Controller/employee/RegistrationController.php";
 
                 <div class="field">
                     <label for="regId">Employee ID</label>
-                    <input type="text" id="regId" name="regId" placeholder="Enter ID" value="<?php echo htmlspecialchars($EmployeeId); ?>">
+                    <input type="text" id="regId" name="regId" placeholder="Enter ID" value="<?php echo htmlspecialchars($EmployeeId); ?>" onkeyup="checkUser()">
                     <p id="regIdError" class="error-message"><?php echo $EmployeeIdError; ?></p>
                 </div>
 
@@ -178,8 +178,6 @@ include "../../../Controller/employee/RegistrationController.php";
 
         <p class="bottom-link">Already have an account? <a href="emp_login.php">Login</a></p>
     </main>
-
-    <footer>EMSync &copy; 2026</footer>
 
 </body>
 </html>

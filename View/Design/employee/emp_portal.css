@@ -11,14 +11,21 @@ body {
 
 /* Header */
 .page-header {
-    background-color: #087F8C;
+    background-color: #04555e;;
     padding: 12px 30px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
 }
 
 .logo {
     display: flex;
     align-items: center;
     gap: 12px;
+}
+
+.logo img {
+    border-radius: 30%;
 }
 
 .logo h3 {
@@ -29,24 +36,34 @@ body {
 
 /* Navigation */
 .page-nav {
-    background-color: #dce8ec;
+    background-color: #213a47;
+    padding: 10px 15px;
 }
 
 .nav-item {
     display: flex;
+    justify-content: center;
+    align-items: center;
     flex-wrap: wrap;
-    padding: 0 15px;
+    gap: 12px;
 }
 
 .page-nav a {
-    padding: 15px 17px;
-    color: #233d48;
+    padding: 12px 25px;
+    color: #dce8ec;
     text-decoration: none;
     font-weight: bold;
+    border-radius: 8px;
+    transition: 0.2s;
 }
 
-.page-nav a:hover, .page-nav a.active {
-    background-color: #347580;
+.page-nav a:hover {
+    background-color: #345563;
+    color: white;
+}
+
+.page-nav a.active {
+    background-color: #087F8C;
     color: white;
 }
 
@@ -105,6 +122,11 @@ h2 {
     color: red;
     font-size: 13px;
     margin: 5px 0;
+}
+
+.login-error {
+    text-align: center;
+    margin: 10px 0;
 }
 
 .error-message:empty {
