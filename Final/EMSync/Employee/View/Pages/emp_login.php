@@ -1,5 +1,5 @@
 <?php
-include "../../../Controller/employee/LoginController.php";
+include "../../Controller/LoginController.php";
 ?>
 <!DOCTYPE html>
 <html lang="en-us">
@@ -7,14 +7,14 @@ include "../../../Controller/employee/LoginController.php";
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Employee Login</title>
-    <link rel="stylesheet" href="../../Design/employee/emp_portal.css">
-    <script src="../../JS/employee/emp_portal.js" defer></script>
+    <link rel="stylesheet" href="../Design/emp_portal.css">
+    <script src="../JS/emp_portal.js" defer></script>
 </head>
 <body>
 
     <header class="page-header">
         <div class="logo">
-            <img src="../../Images/ems-logo.jpg" alt="EMSync Logo" height="60" width="60">
+            <img src="../Images/ems-logo.jpg" alt="EMSync Logo" height="60" width="60">
             <h3>EMSync</h3>
         </div>
     </header>
@@ -44,7 +44,7 @@ include "../../../Controller/employee/LoginController.php";
             </div>
 
             <div class="checkbox-field">
-                <input type="checkbox" id="rememberMe" name="rememberMe"<?php if($Remember) echo "Checked" ?>>
+                <input type="checkbox" id="rememberMe" name="rememberMe"<?php if($Remember) echo " Checked" ?>>
                 <label for="rememberMe">Remember me</label>
             </div>
             <p class="error-message login-error"><?php echo $Message; ?></p>

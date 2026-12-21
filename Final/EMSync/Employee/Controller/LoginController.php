@@ -1,6 +1,7 @@
 <?php
-require_once __DIR__ . "/../../Model/db.php";
+require_once __DIR__ . "/../Model/db.php";
 session_start();
+
 function validateEmployeeId($EmployeeId)
 {
     if($EmployeeId == "")
@@ -62,7 +63,7 @@ if(($_SERVER["REQUEST_METHOD"] ?? "") == "POST")
         if($User)
         {
             session_regenerate_id(true);
-            $_SESSION["loged_in"] = true;
+            $_SESSION["logged_in"] = true;
             $_SESSION["employee_id"] = $EmployeeId;
         
             if($Remember)

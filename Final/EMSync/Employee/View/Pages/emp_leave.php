@@ -1,5 +1,5 @@
 <?php
-include "../../../Controller/employee/ProfileController.php";
+include "../../Controller/ProfileController.php";
 ?>
 <!DOCTYPE html>
 <html lang="en-us">
@@ -7,14 +7,14 @@ include "../../../Controller/employee/ProfileController.php";
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Employee Leave</title>
-    <link rel="stylesheet" href="../../Design/employee/emp_main.css">
-    <script src="../../JS/employee/emp_main.js" defer></script>
+    <link rel="stylesheet" href="../Design/emp_main.css">
+    <script src="../JS/emp_main.js" defer></script>
 </head>
 <body>
 
     <header class="page-header">
         <div class="logo">
-            <img src="../../Images/ems-logo.jpg" height="60" width="60">
+            <img src="../Images/ems-logo.jpg" height="60" width="60">
             <h3>EMSync</h3>
         </div>
         <a href="emp_logout.php" class="logout-button">Logout</a>

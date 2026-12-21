@@ -248,7 +248,7 @@ function checkUser()
         }
     }
 
-    xhttp.open("POST", "../../../Controller/employee/RegistrationController.php", true);
+    xhttp.open("POST", "../../Controller/RegistrationController.php", true);
     xhttp.setRequestHeader("Content-Type", "application/x-www-form-urlencoded");
     xhttp.send("checkUser=1&regId=" + encodeURIComponent(employeeId));
 }

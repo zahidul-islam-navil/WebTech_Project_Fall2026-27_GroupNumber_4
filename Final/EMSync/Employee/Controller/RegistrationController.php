@@ -1,5 +1,5 @@
 <?php
-require_once __DIR__ . "/../../Model/db.php";
+require_once __DIR__ . "/../Model/db.php";
 function validateName($Name)
 {
     if($Name == "")
@@ -223,10 +223,7 @@ if(($_SERVER["REQUEST_METHOD"] ?? "") == "POST")
         }
         else
         {
-            if($db->createuser($EmployeeId, $Name, $Email, $Phone,
-                               $Emergency, $Department, $Position,
-                               $Gender, $Dob, $Blood, $Address,
-                               $Password))
+            if($db->createuser($EmployeeId, $Name, $Email, $Phone,$Emergency, $Department, $Position,$Gender, $Dob, $Blood, $Address,$Password))
             {
                 header("Location: emp_login.php");
                 exit();
