@@ -1,6 +1,6 @@
 <div align="center">
 
-<img src="Images/ems-logo.jpg" alt="EMSync Logo" width="120" />
+<img src="/FINAL/EMSync/index/Images/ems-logo.jpg" alt="EMSync Logo" width="120" />
 
 # ⚡ EMSync
 
