@@ -1,0 +1,310 @@
+/* Global Reset & Base Typography */
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+body.team-lead {
+    background: linear-gradient(135deg, #e2e8f0 0%, #cbd5e1 100%);
+    color: #090d16;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 30px 15px;
+}
+
+/* Main Card Container */
+.container {
+    background-color: #ffffff;
+    width: 100%;
+    max-width: 720px;
+    border-radius: 12px;
+    box-shadow: 0 10px 25px rgba(15, 23, 42, 0.14);
+    padding: 35px 40px;
+}
+
+/* Logo & Header */
+#logo {
+    display: block;
+    width: 75px;
+    height: 75px;
+    object-fit: cover;
+    border-radius: 50%;
+    margin: 0 auto 12px auto;
+    border: 2px solid #94a3b8;
+    background-color: #f8fafc;
+}
+
+.header h1 {
+    text-align: center;
+    font-size: 25px;
+    font-weight: 700;
+    color: #020617;
+    margin-bottom: 22px;
+}
+
+/* Navigation Bar */
+.topnav {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 8px;
+    background-color: #e2e8f0;
+    padding: 8px;
+    border-radius: 8px;
+    margin-bottom: 10px;
+}
+
+.topnav a {
+    text-decoration: none;
+    color: #1e293b;
+    font-size: 14px;
+    font-weight: 700;
+    padding: 8px 16px;
+    border-radius: 6px;
+    transition: all 0.2s ease;
+}
+
+.topnav a:hover {
+    background-color: #cbd5e1;
+    color: #020617;
+}
+
+.topnav a.active {
+    background-color: #0f766e;
+    color: #ffffff;
+    box-shadow: 0 2px 6px rgba(15, 118, 110, 0.35);
+}
+
+/* Fieldsets & Legends */
+fieldset {
+    border: 1.5px solid #94a3b8;
+    border-radius: 8px;
+    padding: 20px 25px;
+    background-color: #f8fafc;
+}
+
+legend {
+    font-size: 15px;
+    font-weight: 700;
+    color: #0d5c56;
+    padding: 0 10px;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+/* Table Layout Inside Fieldsets */
+table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+td {
+    padding: 10px 6px;
+    vertical-align: top;
+    color: #0f172a;
+    font-weight: 500;
+}
+
+td:first-child {
+    width: 34%;
+    padding-top: 18px;
+}
+
+label {
+    font-size: 14px;
+    font-weight: 700;
+    color: #0f172a;
+}
+
+/* Form Inputs & Select */
+input[type="text"],
+input[type="email"],
+input[type="password"],
+select {
+    width: 100%;
+    padding: 10px 12px;
+    border: 1.5px solid #94a3b8;
+    border-radius: 6px;
+    font-size: 14px;
+    font-weight: 500;
+    color: #020617;
+    background-color: #ffffff;
+    transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+input::placeholder {
+    color: #64748b;
+    opacity: 1;
+}
+
+input[type="text"]:focus,
+input[type="email"]:focus,
+input[type="password"]:focus,
+select:focus {
+    outline: none;
+    border-color: #0f766e;
+    box-shadow: 0 0 0 3px rgba(15, 118, 110, 0.2);
+}
+
+/* Radio Buttons */
+input[type="radio"] {
+    accent-color: #0f766e;
+    margin-right: 5px;
+    margin-top: 8px;
+    cursor: pointer;
+}
+
+input[type="radio"] + input[type="radio"],
+#female {
+    margin-left: 18px;
+}
+
+/* File Upload Input */
+input[type="file"] {
+    font-size: 13px;
+    font-weight: 500;
+    color: #1e293b;
+    padding: 6px 0;
+}
+
+input[type="file"]::file-selector-button {
+    background-color: #cbd5e1;
+    color: #0f172a;
+    border: 1px solid #94a3b8;
+    padding: 7px 14px;
+    border-radius: 5px;
+    font-weight: 700;
+    cursor: pointer;
+    margin-right: 10px;
+    transition: background-color 0.2s;
+}
+
+input[type="file"]::file-selector-button:hover {
+    background-color: #94a3b8;
+    color: #ffffff;
+}
+
+/* Hints & Error Messages */
+.hint {
+    font-size: 12.5px;
+    font-weight: 500;
+    color: #334155;
+    margin-top: 4px;
+}
+
+.error {
+    font-size: 12.5px;
+    color: #b91c1c;
+    font-weight: 600;
+    margin-top: 4px;
+    min-height: 16px;
+}
+
+#ResultText {
+    text-align: center;
+    font-weight: 700;
+    font-size: 14px;
+    color: red;
+    margin-top: 12px;
+}
+
+/* Submit & Reset Buttons */
+form {
+    text-align: center;
+}
+
+fieldset, #ResultText {
+    text-align: left;
+}
+
+#submit,
+#reset {
+    padding: 11px 32px;
+    font-size: 15px;
+    font-weight: 700;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    transition: transform 0.1s, background-color 0.2s;
+    margin: 0 6px;
+}
+
+#submit {
+    background-color: #0f766e;
+    color: #ffffff;
+}
+
+#submit:hover {
+    background-color: #115e59;
+}
+
+#reset {
+    background-color: #cbd5e1;
+    color: #0f172a;
+}
+
+#reset:hover {
+    background-color: #94a3b8;
+}
+
+#submit:active,
+#reset:active {
+    transform: scale(0.98);
+}
+
+/* Login Link */
+#login {
+    text-align: center;
+    margin-top: 22px;
+    font-size: 14px;
+    font-weight: 500;
+    color: #1e293b;
+}
+
+#login a {
+    color: #0d5c56;
+    font-weight: 700;
+    text-decoration: none;
+}
+
+#login a:hover {
+    text-decoration: underline;
+}
+
+/* Footer */
+.footer {
+    margin-top: 20px;
+    text-align: center;
+}
+
+.footer h5 {
+    font-size: 13.5px;
+    font-weight: 600;
+    color: #1e293b;
+}
+
+/* Responsive Design for Mobile */
+@media (max-width: 600px) {
+    .container {
+        padding: 25px 20px;
+    }
+
+    td, td:first-child {
+        display: block;
+        width: 100%;
+        padding: 4px 0;
+    }
+
+    td:first-child {
+        margin-top: 8px;
+    }
+
+    #submit, #reset {
+        width: 100%;
+        margin: 6px 0;
+    }
+}
