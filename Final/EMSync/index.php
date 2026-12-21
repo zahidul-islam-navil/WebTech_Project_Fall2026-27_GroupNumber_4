@@ -35,7 +35,7 @@
 
         <div class="portal-box">
             <img src="index/Images/employee.png" class="role-icon">
-            <h2>Employee</h2>
+            <h2>Employee </h2>
             <a href="Employee/View/Pages/emp_login.php" id="emp-portal-button" class="portal-button">Portal</a>
         </div>
 
