@@ -1,4 +1,4 @@
-/* General Design */
+ 
 * {
     box-sizing: border-box;
 }
@@ -10,8 +10,7 @@ body {
     color: #213a47;
 }
 
-/* Main Heading */
-.home-main {
+ 
     width: 95%;
     max-width: 750px;
     margin: 40px auto;
@@ -89,7 +88,7 @@ body {
     opacity: 0.8;
 }
 
-/* Footer */
+ 
 footer {
     text-align: center;
     color: #60737c;
