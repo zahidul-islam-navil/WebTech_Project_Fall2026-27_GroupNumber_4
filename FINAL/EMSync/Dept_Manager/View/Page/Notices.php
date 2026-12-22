@@ -10,7 +10,7 @@ include "../../Controller/NoticesController.php";
 
     <title>Notices - Department Manager</title>
 
-    <link rel="stylesheet" href="../Design/Profile.css">
+    <link rel="stylesheet" href="../design/Profile.css">
 </head>
 
 <body class="team-lead">

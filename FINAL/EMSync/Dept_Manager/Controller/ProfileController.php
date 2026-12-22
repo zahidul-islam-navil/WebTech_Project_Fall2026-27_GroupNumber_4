@@ -31,7 +31,7 @@ $CurrPasswordError = "";
 $NewPasswordError = "";
 $ConfirmNewPasswordError = "";
 $PasswordMessage = "";
-
+$DeleteMessage = "";
 
 // Connect to the database and get the logged-in user
 $db = new Database();
@@ -160,6 +160,25 @@ if (($_SERVER["REQUEST_METHOD"] ?? "") == "POST")
             {
                 $PasswordMessage = "Password change failed. Please try again";
             }
+        }
+    }
+
+
+    if(($_SERVER["REQUEST_METHOD"] ?? "") == "POST" && isset($_POST["deleteAccount"]))
+    {
+        if($db->deleteEmployee($username))
+        {
+            session_unset();
+            session_destroy();
+
+            setcookie("remember_user", "", time() - 86400, "/");
+
+            header("Location: Login.php");
+            exit();
+        }
+        else
+        {
+            $DeleteMessage = "Account Deletion Failed";
         }
     }
 }

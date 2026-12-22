@@ -10,7 +10,7 @@ include "../../Controller/ProfileController.php";
 
     <title>My Profile - Department Manager</title>
 
-    <link rel="stylesheet" href="../Design/Profile.css">
+    <link rel="stylesheet" href="../design/Profile.css">
     <script src="../../Controller/dashboard.js" defer></script>
 </head>
 
@@ -54,7 +54,7 @@ include "../../Controller/ProfileController.php";
                     </tr>
 
                     <tr>
-                        <td>Role / Actor:</td>
+                        <td>Role:</td>
                         <td>Department Manager</td>
 
                         <td>Department Manager ID:</td>
@@ -107,14 +107,11 @@ include "../../Controller/ProfileController.php";
                                     <option value="Software Engineering">
                                         Software Engineering
                                     </option>
-                                    <option value="DevOps">
-                                        DevOps
+                                    <option value="Finance">
+                                        Finance
                                     </option>
-                                    <option value="Software Quality Assurance">
-                                        Software Quality Assurance
-                                    </option>
-                                    <option value="Cybersecurity">
-                                        Cybersecurity
+                                    <option value="Marketing">
+                                        Marketing
                                     </option>
                                 </select>
 
@@ -127,10 +124,7 @@ include "../../Controller/ProfileController.php";
 
                     <br>
 
-                    <input type="submit"
-                           name="changeDept"
-                           value="Update Department">
-
+                    <input type="submit" name="changeDept" value="Update Department">
                     <p>
                         <?php echo htmlspecialchars($DeptMessage ?? ""); ?>
                     </p>
@@ -150,16 +144,9 @@ include "../../Controller/ProfileController.php";
 
                     <table>
                         <tr>
+                            <td><label for="currPassword">Current Password:</label></td>
                             <td>
-                                <label for="currPassword">Current Password:</label>
-                            </td>
-
-                            <td>
-                                <input type="password"
-                                       id="currPassword"
-                                       name="currPassword"
-                                       placeholder="Enter current password">
-
+                                <input type="password" id="currPassword" name="currPassword" placeholder="Enter current password">
                                 <p class="error" id="CurrPasswordError">
                                     <?php echo htmlspecialchars($CurrPasswordError ?? ""); ?>
                                 </p>
@@ -167,16 +154,9 @@ include "../../Controller/ProfileController.php";
                         </tr>
 
                         <tr>
+                            <td><label for="newPassword">New Password:</label></td>
                             <td>
-                                <label for="newPassword">New Password:</label>
-                            </td>
-
-                            <td>
-                                <input type="password"
-                                       id="newPassword"
-                                       name="newPassword"
-                                       placeholder="Enter new password">
-
+                                <input type="password" id="newPassword" name="newPassword" placeholder="Enter new password">
                                 <p class="error" id="NewPasswordError">
                                     <?php echo htmlspecialchars($NewPasswordError ?? ""); ?>
                                 </p>
@@ -184,18 +164,10 @@ include "../../Controller/ProfileController.php";
                         </tr>
 
                         <tr>
-                            <td>
-                                <label for="confirmNewPassword">
-                                    Confirm New Password:
-                                </label>
-                            </td>
+                            <td><label for="confirmNewPassword">Confirm New Password:</label></td>
 
                             <td>
-                                <input type="password"
-                                       id="confirmNewPassword"
-                                       name="confirmNewPassword"
-                                       placeholder="Re-enter new password">
-
+                                <input type="password" id="confirmNewPassword" name="confirmNewPassword" placeholder="Re-enter new password">
                                 <p class="error" id="ConfirmNewPasswordError">
                                     <?php echo htmlspecialchars($ConfirmNewPasswordError ?? ""); ?>
                                 </p>
@@ -205,10 +177,7 @@ include "../../Controller/ProfileController.php";
 
                     <br>
 
-                    <input type="submit"
-                           name="changePassword"
-                           value="Change Password">
-
+                    <input type="submit" name="changePassword" value="Change Password">
                     <p>
                         <?php echo htmlspecialchars($PasswordMessage ?? ""); ?>
                     </p>
@@ -216,7 +185,12 @@ include "../../Controller/ProfileController.php";
             </form>
         </div>
 
-    </div>
+        <div class="delete-account">
+            <form method="post" action="" onsubmit="return confirm('Permanently delete your account?');">
+                    <button type="submit" name="deleteAccount"  id="dlt" value="1">Delete Account</button>
+                    <p><?php echo htmlspecialchars($DeleteMessage ?? ""); ?></p>
+            </form>
+        </div>
 
 
     <div class="footer">

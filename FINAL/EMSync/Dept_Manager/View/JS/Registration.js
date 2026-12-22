@@ -76,23 +76,6 @@ function validateGender() {
 }
 
 
-function validateEmpReg() {
-    let empReg = document.getElementById("EmpReg").value.trim();
-    let error = document.getElementById("EmpRegError");
-    let expression = /^DM-[0-9]{4}$/;
-
-    if (empReg == "") {
-        error.innerHTML = "Enter Dept Manager ID.";
-        return false;
-    }
-    if (!expression.test(empReg)) {
-        error.innerHTML = "Format must match DM-1234.";
-        return false;
-    }
-    error.innerHTML = "";
-    return true;
-}
-
 function validateDepartment() {
     let dept = document.getElementById("dept");
     let error = document.getElementById("DeptError");
@@ -159,44 +142,18 @@ function validateConfirmPassword() {
     return true;
 }
 
-function validateTerms() {
-    let terms = document.getElementById("regTerms");
-    let error = document.getElementById("regTermsError");
-
-    if (!terms.checked) {
-        error.innerHTML = "You must agree to all Terms and Services.";
-        return false;
-    }
-    error.innerHTML = "";
-    return true;
-}
-
 function collect_data() {
-    let validName     = validateFullName();
-    let validEmail    = validateEmail();
-    let validPhone    = validatePhone();
-    let validGender   = validateGender();
-    let validDob      = validateDOB();
-    let validCitizen  = validateCitizen();
-    let validPic      = validatePicture();
-    let validReg      = validateEmpReg();
-    let validDept     = validateDepartment();
-    let validUser     = validateUsername();
-    let validPass     = validatePassword();
-    let validConfirm  = validateConfirmPassword();
-    let validTerms    = validateTerms();
+    let validName    = validateFullName();
+    let validEmail   = validateEmail();
+    let validPhone   = validatePhone();
+    let validGender  = validateGender();
+    let validDept    = validateDepartment();
+    let validUser    = validateUsername();
+    let validPass    = validatePassword();
+    let validConfirm = validateConfirmPassword();
 
-
-
-    if (validName && validEmail && validPhone && validGender && validDob &&
-        validCitizen && validPic && validReg && validDept &&
-        validUser && validPass && validConfirm && validTerms) {
-        alert("Form submitted successfully!");
-        return true;
-    }
-
-    // alert("Please fix the errors in the form.");
-    return false;
+    return validName && validEmail && validPhone && validGender &&
+        validDept && validUser && validPass && validConfirm;
 }
 
 
@@ -214,6 +171,7 @@ document.addEventListener("DOMContentLoaded", function () {
             for (let i = 0; i < errors.length; i++) {
                 errors[i].innerHTML = "";
             }
+            document.getElementById("userresponse").innerHTML = "";
         });
     }
 });
