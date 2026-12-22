@@ -18,25 +18,25 @@
         <div class="portal-box">
             <img src="index/Images/admin.png" class="role-icon">
             <h2>Admin</h2>
-            <a href="Admin/View/Pages/admin-register.php" id="admin-portal-button" class="portal-button">Portal</a>
+            <a href="../EMSync/Admin/View/Pages/AdminLogin.php" id="admin-portal-button" class="portal-button">Portal</a>
         </div>
 
         <div class="portal-box">
             <img src="index/Images/hr-manager.png" class="role-icon">
             <h2>HR Manager</h2>
-            <a href="HR_Manager/View/Pages/hr_login.php" id="hr-portal-button" class="portal-button">Portal</a>
+            <a href="../EMSync/HR_Manager/View/Pages/hr_login.php" id="hr-portal-button" class="portal-button">Portal</a>
         </div>
 
         <div class="portal-box">
             <img src="index/Images/manager.png" class="role-icon">
             <h2>Department Manager</h2>
-            <a href="Dept_Manager/View/Page/Login.php" id="dept-portal-button" class="portal-button">Portal</a>
+            <a href="../EMSync/Dept_Manager/View/Page/Login.php" id="dept-portal-button" class="portal-button">Portal</a>
         </div>
 
         <div class="portal-box">
             <img src="index/Images/employee.png" class="role-icon">
             <h2>Employee</h2>
-            <a href="Employee/View/Pages/emp_login.php" id="emp-portal-button" class="portal-button">Portal</a>
+            <a href="../EMSync/Employee/View/Pages/emp_login.php" id="emp-portal-button" class="portal-button">Portal</a>
         </div>
 
     </main>

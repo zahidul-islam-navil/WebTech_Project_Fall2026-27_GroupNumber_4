@@ -4,7 +4,6 @@ function validateRegister() {
     let validDOB = validateDOB();
     let validGender = validateGender();
     let validNid = validateNid();
-    let validPhoto = validatePhoto();
     let validEmail = validateWorkEmail();
     let validMobile = validateMobile();
     let validPass = validatePassword();
@@ -13,7 +12,7 @@ function validateRegister() {
     let validQuestion = validateSecurityQuestion();
     let validAnswer = validateSecurityAnswer();
 
-    if (validName && validUser && validDOB && validGender && validNid && validPhoto && validEmail && validMobile && validPass && validConfirm && validSecret && validQuestion && validAnswer) {
+    if (validName && validUser && validDOB && validGender && validNid && validEmail && validMobile && validPass && validConfirm && validSecret && validQuestion && validAnswer) {
         alert("Registration Successful");
         window.location.href = "admin-login.html";
         return false;
@@ -133,19 +132,6 @@ function validateNid() {
         return false;
     } else if (nid.length !== 10 || containsOnlyDigits(nid) === false) {
         error.innerHTML = "NID must be exactly 10 digits";
-        return false;
-    } else {
-        error.innerHTML = "";
-        return true;
-    }
-}
-
-function validatePhoto() {
-    let photo = document.getElementById("Photo").value;
-    let error = document.getElementById("PhotoError");
-
-    if (photo === "") {
-        error.innerHTML = "Please upload a photo";
         return false;
     } else {
         error.innerHTML = "";
@@ -323,7 +309,6 @@ function clearAllErrors() {
     document.getElementById("DOBError").innerHTML = "";
     document.getElementById("GenderError").innerHTML = "";
     document.getElementById("NidError").innerHTML = "";
-    document.getElementById("PhotoError").innerHTML = "";
     document.getElementById("EmailError").innerHTML = "";
     document.getElementById("PhoneError").innerHTML = "";
     document.getElementById("PasswordError").innerHTML = "";
