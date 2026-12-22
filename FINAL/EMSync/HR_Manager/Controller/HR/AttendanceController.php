@@ -1,5 +1,14 @@
 <?php
+session_start();
 
+if(!isset($_SESSION["employee_id"]) ||
+   !isset($_SESSION["hr_id"]))
+{
+    header("Location: hr_login.php");
+    exit();
+}
+
+require_once __DIR__ . "/../../Model/db.php";
 function validateAttendance1($Attendance1)
 {
     if($Attendance1 == "")
