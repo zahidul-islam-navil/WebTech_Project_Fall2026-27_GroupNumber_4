@@ -24,7 +24,7 @@
         <div class="portal-box">
             <img src="index/Images/hr-manager.png" class="role-icon">
             <h2>HR Manager</h2>
-            <a href="HR/View/Pages/hr-manager-register.php" id="hr-portal-button" class="portal-button">Portal</a>
+            <a href="HR_Manager/View/Pages/hr_login.php" id="hr-portal-button" class="portal-button">Portal</a>
         </div>
 
         <div class="portal-box">
