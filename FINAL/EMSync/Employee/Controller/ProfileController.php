@@ -1,6 +1,6 @@
 <?php
-require_once __DIR__ . "/../Model/db.php";
 session_start();
+require_once __DIR__ . "/../Model/db.php";
 
 if(!isset($_SESSION["logged_in"]) || $_SESSION["logged_in"] != true || !isset($_SESSION["employee_id"]))
 {
@@ -34,7 +34,7 @@ function validatePhone($Phone)
     }
     if(!preg_match("/^(?:\+88|88)?01[3-9]\d{8}$/", $Phone))
     {
-        return "Enter a valid Bangladeshi number (e.g. 01712345678 or +8801712345678)";
+        return "Use a valid Bangladeshi number (01234567890 or +8801234567890)";
     }
     return "";
 }
@@ -44,6 +44,10 @@ function validateAddress($Address)
     if($Address == "")
     {
         return "Address Is Required";
+    }
+    if(strlen($Address) <= 4)
+    {
+        return "Address Must Be More Than 4 Characters";
     }
     return "";
 }

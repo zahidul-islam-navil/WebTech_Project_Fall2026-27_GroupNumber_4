@@ -1,7 +1,6 @@
 <?php
 session_start();
-
-include __DIR__ . "/../Model/db.php";
+require_once __DIR__ . "/../Model/db.php";
 
 if(!isset($_SESSION["logged_in"]) || $_SESSION["logged_in"] != true || !isset($_SESSION["employee_id"]))
 {
@@ -22,10 +21,39 @@ if(!$User)
 
 $EId = $User["e_id"];
 
+function validateLeaveType($LeaveType)
+{
+    if($LeaveType == "")
+    {
+        return "Select Leave Type";
+    }
+    return "";
+}
+
+function validateDate($EndDate, $StartDate)
+{
+    if($StartDate == "")
+    {
+        return "Select Start Date";
+    }
+    if($EndDate == "")
+    {
+        return "Select End Date";
+    }
+    if($EndDate < $StartDate)
+    {
+        return "End Date Cannot Be Before Start Date";
+    }
+    
+    return "";
+}
+
 $LeaveType = "";
 $StartDate = "";
 $EndDate = "";
 $Reason = "";
+$LeaveError = "";
+$DateError = "";
 
 $Success = "";
 $Error = "";
@@ -36,20 +64,10 @@ if($_SERVER["REQUEST_METHOD"] == "POST")
     $StartDate = $_POST["startDate"];
     $EndDate = $_POST["endDate"];
     $Reason = trim($_POST["reason"]);
+    $LeaveError = validateLeaveType($LeaveType);
+    $DateError = validateDate($EndDate, $StartDate);
 
-    if($LeaveType == "" || $StartDate == "" || $EndDate == "" || $Reason == "")
-    {
-        $Error = "All Fields Are Required";
-    }
-    else if($LeaveType != "Casual Leave" && $LeaveType != "Medical Leave" && $LeaveType != "Vacation Leave")
-    {
-        $Error = "Invalid Leave Type";
-    }
-    else if($EndDate < $StartDate)
-    {
-        $Error = "End Date Cannot Be Before Start Date";
-    }
-    else
+    if($LeaveError == "" && $DateError == "")
     {
         if($db->applyLeave($EId, $LeaveType, $StartDate, $EndDate, $Reason))
         {

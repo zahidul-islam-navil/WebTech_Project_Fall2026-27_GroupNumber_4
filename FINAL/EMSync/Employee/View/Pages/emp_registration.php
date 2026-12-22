@@ -75,10 +75,8 @@ include "../../Controller/RegistrationController.php";
                     <select id="regDepartment" name="regDepartment">
                         <option value="">Select department</option>
                         <option <?php if($Department == "Software Engineering") echo "selected"; ?>>Software Engineering</option>
-                        <option <?php if($Department == "Human Resources") echo "selected"; ?>>Human Resources</option>
                         <option <?php if($Department == "Finance") echo "selected"; ?>>Finance</option>
                         <option <?php if($Department == "Marketing") echo "selected"; ?>>Marketing</option>
-                        <option <?php if($Department == "Administration") echo "selected"; ?>>Administration</option>
                     </select>
                     <p id="regDepartmentError" class="error-message"><?php echo $DepartmentError; ?></p>
                 </div>
@@ -89,7 +87,6 @@ include "../../Controller/RegistrationController.php";
                         <option value="">Select position</option>
                         <option <?php if($Position == "Frontend Developer") echo "selected"; ?>>Frontend Developer</option>
                         <option <?php if($Position == "Backend Developer") echo "selected"; ?>>Backend Developer</option>
-                        <option <?php if($Position == "HR Officer") echo "selected"; ?>>HR Officer</option>
                         <option <?php if($Position == "Accountant") echo "selected"; ?>>Accountant</option>
                         <option <?php if($Position == "Marketing Executive") echo "selected"; ?>>Marketing Executive</option>
                         <option <?php if($Position == "Office Assistant") echo "selected"; ?>>Office Assistant</option>

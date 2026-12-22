@@ -17,7 +17,7 @@ include "../../Controller/LeaveController.php";
             <img src="../Images/ems-logo.jpg" height="60" width="60">
             <h3>EMSync</h3>
         </div>
-        <a href="emp_logout.php" class="logout-button">Logout</a>
+        <a href="../../Controller/LogoutController.php" class="logout-button">Logout</a>
     </header>
 
     <nav class="page-nav">

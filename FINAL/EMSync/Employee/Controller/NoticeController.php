@@ -1,7 +1,6 @@
 <?php
 session_start();
-
-include __DIR__ . "/../Model/db.php";
+require_once __DIR__ . "/../Model/db.php";
 
 if(!isset($_SESSION["logged_in"]) || $_SESSION["logged_in"] != true || !isset($_SESSION["employee_id"]))
 {

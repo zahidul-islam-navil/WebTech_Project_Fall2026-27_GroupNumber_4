@@ -75,8 +75,7 @@ class Database{
         return $success;
     }
 
-    public function updateContact($EmployeeId, $Email, $Phone,
-                                  $Emergency, $Address)
+    public function updateContact($EmployeeId, $Email, $Phone, $Emergency, $Address)
     {
         $sql = "UPDATE employees SET
                 email = ?,
@@ -87,8 +86,7 @@ class Database{
 
         $stmt = $this->conn->prepare($sql);
 
-        $stmt->bind_param("sssss", $Email, $Phone,
-                          $Emergency, $Address, $EmployeeId);
+        $stmt->bind_param("sssss", $Email, $Phone, $Emergency, $Address, $EmployeeId);
 
         $success = $stmt->execute();
         $stmt->close();
