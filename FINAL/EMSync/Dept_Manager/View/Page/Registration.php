@@ -11,7 +11,8 @@ include "../../Controller/RegistrationController.php";
     <title>Department Manager Registration Page</title>
 
     <link rel="stylesheet" href="../Design/Registration.css">
-    <script src="../../Controller/Registration.js"></script>
+    <script src="../JS/Registration.js"></script>
+    <script src="../JS/checkUser.js"></script>
 </head>
 
 <body class="team-lead">
