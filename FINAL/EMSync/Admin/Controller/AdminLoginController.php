@@ -96,7 +96,9 @@ if(($_SERVER["REQUEST_METHOD"] ?? "") == "POST")
             session_regenerate_id(true);
 
             $_SESSION["admin_logged_in"] = true;
-            $_SESSION["admin_username"] = $UserName;
+            $_SESSION["admin_username"] = $User["UserName"];
+            $_SESSION["admin_id"] = (int)$User["AdminID"];
+            $_SESSION["admin_token"] = bin2hex(random_bytes(32));
 
             $Message = "Logged In Successfully";
 
@@ -127,8 +129,8 @@ if(($_SERVER["REQUEST_METHOD"] ?? "") == "POST")
 
 
             // Redirect to Admin Dashboard
-            // header("Location: AdminDashboard.php");
-            // exit();
+            header("Location: AdminDashboard.php");
+            exit();
         }
 
         else

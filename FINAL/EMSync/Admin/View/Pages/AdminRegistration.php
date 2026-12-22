@@ -20,7 +20,7 @@ require_once "../../Controller/AdminRegistrationController.php";
             <p>Employee Management System</p>
         </div>
 
-        <form id="adminRegisterForm" method="post" action="" enctype="multipart/form-data">
+        <form id="adminRegisterForm" method="post" action="">
 
             <fieldset>
                 <legend>Personal Information</legend>
@@ -99,17 +99,6 @@ require_once "../../Controller/AdminRegistrationController.php";
                         </td>
                     </tr>
 
-                    <!-- <tr>
-                        <td><label for="Photo">Photo: </label></td>
-                        <td>
-                            <input type="file" id="Photo" name="Photo"
-                                   accept="image/jpeg, image/png">
-
-                            <span class="photoError" id="PhotoError">
-                                <?php echo htmlspecialchars($PhotoError); ?>
-                            </span>
-                        </td>
-                    </tr> -->
 
                 </table>
             </fieldset>

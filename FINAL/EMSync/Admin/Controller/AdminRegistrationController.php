@@ -94,17 +94,6 @@ function validateNidNumber($NidNumber)
 }
 
 
-function validateAdminID($AdminID)
-{
-    if($AdminID != "ADM-01")
-    {
-        return "Invalid Admin ID";
-    }
-
-    return "";
-}
-
-
 function validateEmail($WorkEmail)
 {
     if($WorkEmail == "")
@@ -228,7 +217,7 @@ function validateSecurityAnswer($SecurityAnswer)
 
 $FullName = $UserName = $DOB = $Gender = $NidNumber = "";
 
-$AdminID = "ADM-01";
+$AdminID = "Generated automatically";
 
 $WorkEmail = $MobileNumber = "";
 
@@ -242,7 +231,7 @@ $SecurityQuestion = $SecurityAnswer = "";
 
 $FullNameError = $UserNameError = $DOBError = "";
 
-$GenderError = $NidNumberError = $PhotoError = "";
+$GenderError = $NidNumberError = "";
 
 $AdminIDError = $WorkEmailError = $MobileNumberError = "";
 
@@ -261,8 +250,6 @@ if(($_SERVER["REQUEST_METHOD"] ?? "") == "POST")
     $DOB = $_POST["DOB"] ?? "";
     $Gender = $_POST["gender"] ?? "";
     $NidNumber = trim($_POST["NidNumber"] ?? "");
-
-    $SubmittedAdminID = $_POST["AdminID"] ?? "";
 
     $WorkEmail = trim($_POST["WorkEmail"] ?? "");
     $MobileNumber = trim($_POST["MobileNumber"] ?? "");
@@ -283,8 +270,6 @@ if(($_SERVER["REQUEST_METHOD"] ?? "") == "POST")
     $DOBError = validateDOB($DOB);
     $GenderError = validateGender($Gender);
     $NidNumberError = validateNidNumber($NidNumber);
-
-    $AdminIDError = validateAdminID($SubmittedAdminID);
     $WorkEmailError = validateEmail($WorkEmail);
     $MobileNumberError = validatePhone($MobileNumber);
 
@@ -308,7 +293,6 @@ if(($_SERVER["REQUEST_METHOD"] ?? "") == "POST")
        $DOBError == "" &&
        $GenderError == "" &&
        $NidNumberError == "" &&
-       $AdminIDError == "" &&
        $WorkEmailError == "" &&
        $MobileNumberError == "" &&
        $PasswordError == "" &&
@@ -319,9 +303,9 @@ if(($_SERVER["REQUEST_METHOD"] ?? "") == "POST")
     {
         $db = new Database();
 
-        if($db->userExist($UserName, $WorkEmail))
+        if($db->userExist($UserName, $WorkEmail, $NidNumber))
         {
-            $UserNameError = "Username or Work Email Already Exists";
+            $UserNameError = "Username, Work Email or NID Already Exists";
         }
 
         else if($db->createuser(
@@ -330,7 +314,6 @@ if(($_SERVER["REQUEST_METHOD"] ?? "") == "POST")
             $DOB,
             $Gender,
             $NidNumber,
-            $AdminID,
             $WorkEmail,
             $MobileNumber,
             $Password,
