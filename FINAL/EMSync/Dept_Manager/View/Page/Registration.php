@@ -152,9 +152,9 @@ include "../../Controller/RegistrationController.php";
                         <td>
                             <input type="text" name="username" id="username"
                                    placeholder="4-15 characters"
-                                   value="<?php echo htmlspecialchars($username); ?>">
+                                   value="<?php echo htmlspecialchars($username); ?>" oninput="checkUser()">
 
-                            <p class="error" id="UsernameError">
+                            <p class="error" id="userresponse">
                                 <?php echo $UsernameError; ?>
                             </p>
                         </td>
