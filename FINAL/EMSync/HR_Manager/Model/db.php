@@ -2,10 +2,26 @@
 
 class Database
 {
+    public function hrIdExists($hrManagerId)
+{
+    $sql = "SELECT hr_id FROM hr_manager
+            WHERE hr_manager_id = ?";
+
+    $stmt = $this->conn->prepare($sql);
+    $stmt->bind_param("s", $hrManagerId);
+    $stmt->execute();
+    $stmt->store_result();
+
+    $exists = $stmt->num_rows() > 0;
+
+    $stmt->close();
+
+    return $exists;
+}
     private $host = "localhost";
     private $user = "root";
     private $pass = "";
-    private $dbname = "emsynch";
+    private $dbname = "emsync";
 
     private $conn;
 
@@ -190,5 +206,17 @@ $sql = "UPDATE hr_manager SET password = ?
 
         return $success;
     }
+    public function getAllEmployees()
+{
+    $sql = "SELECT employee_id, name, department, position
+            FROM employees";
+
+    $stmt = $this->conn->prepare($sql);
+    $stmt->execute();
+
+    $result = $stmt->get_result();
+
+    return $result;
+}
 }
 ?>

@@ -49,38 +49,16 @@ include __DIR__ . "/../../Controller/HR/EmployeeController.php";
                                 <th>Position</th>
                             </tr>
                         </thead>
-                        <tbody>
-                            <?php if($Message != "") { ?>
-
-                            <tr>
-                                <td><?php echo htmlspecialchars($EmployeeID); ?></td>
-                                <td><?php echo htmlspecialchars($Name); ?></td>
-                                <td><?php echo htmlspecialchars($Department); ?></td>
-                                <td><?php echo htmlspecialchars($Position); ?></td>
-                            </tr>
-                            <?php } ?>
-
-                            <tr>
-                                <td>EMP-1001</td>
-                                <td>Kamal Naser</td>
-                                <td>IT</td>
-                                <td>Web Developer</td>
-                            </tr>
-
-                            <tr>
-                                <td>EMP-1002</td>
-                                <td>Jamshed Mojumder</td>
-                                <td>HR</td>
-                                <td>HR Officer</td>
-                            </tr>
-
-                            <tr>
-                                <td>EMP-1003</td>
-                                <td>Tanvir Hasan</td>
-                                <td>Finance</td>
-                                <td>Accountant</td>
-                            </tr>
-                        </tbody>
+                       <tbody>
+    <?php while($employee = $employees->fetch_assoc()) { ?>
+        <tr>
+            <td><?php echo htmlspecialchars($employee["employee_id"]); ?></td>
+            <td><?php echo htmlspecialchars($employee["name"]); ?></td>
+            <td><?php echo htmlspecialchars($employee["department"]); ?></td>
+            <td><?php echo htmlspecialchars($employee["position"]); ?></td>
+        </tr>
+    <?php } ?>
+</tbody>
                     </table>
                 </div>
                 <div class="employee_form" id="employeeForm">
@@ -90,7 +68,7 @@ include __DIR__ . "/../../Controller/HR/EmployeeController.php";
 
                         <div class="field">
                             <label for="empid">Employee ID</label>
-                            <input type="text" id="empid" name="empid" placeholder="EMP-1004" value="<?php echo htmlspecialchars($EmployeeID); ?>">
+                            <input type="text" id="empid" name="empid" placeholder="EMP-104" value="<?php echo htmlspecialchars($EmployeeID); ?>">
                             <span class="error">
                                 <?php echo $EmployeeIDError; ?>
                             </span>

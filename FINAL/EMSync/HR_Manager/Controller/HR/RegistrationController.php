@@ -185,6 +185,29 @@ $DepartmentError = $GenderError = $DateOfBirthError = "";
 $BloodGroupError = $AddressError = $PasswordError = $ConfirmPasswordError = $TermsError = "";
 $RegistrationMessage = "";
 
+// AJAX HR Manager ID Check
+if(isset($_POST["checkUser"]))
+{
+    $EmployeeID = trim($_POST["regId"] ?? "");
+    $EmployeeIDError = validateEmployeeID($EmployeeID);
+
+    if($EmployeeIDError == "")
+    {
+        $db = new Database();
+
+        if($db->hrIdExists($EmployeeID))
+        {
+            $EmployeeIDError = "HR Manager ID Already Exists";
+        }
+    }
+
+    echo $EmployeeIDError == ""
+        ? "<span style='color:green;'>HR Manager ID Available</span>"
+        : $EmployeeIDError;
+
+    exit();
+}
+
 if(($_SERVER["REQUEST_METHOD"] ?? "") == "POST")
 {
     $Name = trim($_POST["regName"] ?? "");

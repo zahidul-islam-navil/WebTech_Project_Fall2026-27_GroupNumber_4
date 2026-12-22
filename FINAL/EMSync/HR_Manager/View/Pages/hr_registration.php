@@ -51,8 +51,9 @@ include __DIR__ . "/../../Controller/HR/RegistrationController.php";
                 <label for="regId">HR Manager ID</label>
 
                 <input type="text" id="regId" name="regId"
-                      placeholder="HR-1001"
-                       value="<?php echo htmlspecialchars($EmployeeID); ?>">
+                     placeholder="HR-1001"
+                      value="<?php echo htmlspecialchars($EmployeeID); ?>"
+                      onkeyup="checkUser()">
 
                 <span id="regiderr" class="err_msg">
                     <?php echo $EmployeeIDError; ?>

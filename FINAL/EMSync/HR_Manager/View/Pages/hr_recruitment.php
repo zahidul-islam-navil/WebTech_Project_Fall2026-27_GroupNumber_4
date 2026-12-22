@@ -101,7 +101,7 @@ include "../../Controller/HR/RecruitmentController.php";
                         </table>
                     </div>
                     <div class="form_btn">
-                        	"<button type=""submit"">Update</button>"
+                        	<button type="submit">Update</button>
                     </div>
                     <p class="success"><?php echo $Message; ?></p>
                 </form>

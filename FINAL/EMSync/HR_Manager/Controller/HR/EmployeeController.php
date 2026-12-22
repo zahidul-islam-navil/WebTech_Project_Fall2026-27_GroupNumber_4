@@ -9,6 +9,9 @@ if(!isset($_SESSION["employee_id"]) ||
 }
 
 require_once __DIR__ . "/../../Model/db.php";
+$db = new Database();
+
+$employees = $db->getAllEmployees();
 
 function validateEmployeeID($EmployeeID)
 {
@@ -16,10 +19,12 @@ function validateEmployeeID($EmployeeID)
     {
         return "Employee ID Is Required";
     }
-    if(!preg_match("/^(EMP|HR)-[0-9]{4}$/", $EmployeeID))
+
+    if(!preg_match("/^EMP-[0-9]{3}$/", $EmployeeID))
     {
-        return "Enter an ID like EMP-1042 or HR-1001";
+        return "Enter an ID like EMP-101";
     }
+
     return "";
 }
 
