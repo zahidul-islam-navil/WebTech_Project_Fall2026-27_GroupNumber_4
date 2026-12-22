@@ -213,6 +213,100 @@ function validateSecurityAnswer($SecurityAnswer)
 
 
 
+// Check Unique Fields
+
+function validateUniqueValue($db, $Field, $Value)
+{
+    if($db->uniqueValueExists($Field, $Value))
+    {
+        if($Field == "UserName")
+        {
+            return "Username Already Exists";
+        }
+
+        if($Field == "NidNumber")
+        {
+            return "NID Number Already Exists";
+        }
+
+        if($Field == "WorkEmail")
+        {
+            return "Work Email Already Exists";
+        }
+    }
+
+    return "";
+}
+
+
+// Local XAMPP development may check fields before entering the secret code.
+function isLocalRegistration()
+{
+    return in_array($_SERVER["REMOTE_ADDR"] ?? "",
+        array("127.0.0.1", "::1", "::ffff:127.0.0.1"), true);
+}
+
+
+// AJAX Request
+
+if(($_SERVER["REQUEST_METHOD"] ?? "") == "POST" && isset($_POST["checkUnique"]))
+{
+    header("Content-Type: text/plain; charset=UTF-8");
+    header("Cache-Control: no-store");
+
+    $Field = $_POST["field"] ?? "";
+    $Value = $_POST["value"] ?? "";
+    $Code = $_POST["SecretCode"] ?? "";
+
+    if(!is_string($Field) || !is_string($Value) || !is_string($Code))
+    {
+        http_response_code(400);
+        exit();
+    }
+
+    $Value = trim($Value);
+
+    if($Field == "UserName")
+    {
+        $Error = validateUserName($Value);
+    }
+    else if($Field == "NidNumber" || $Field == "WorkEmail")
+    {
+        // Outside localhost, require the registration secret code.
+        if(!isLocalRegistration() && validateSecretCode($Code) != "")
+        {
+            http_response_code(403);
+            exit();
+        }
+
+        $Error = $Field == "NidNumber" ?
+            validateNidNumber($Value) : validateEmail($Value);
+    }
+    else
+    {
+        http_response_code(400);
+        exit();
+    }
+
+    // Format validation is handled by the registration form on submission.
+    if($Error == "")
+    {
+        try
+        {
+            $db = new Database();
+            echo validateUniqueValue($db, $Field, $Value);
+        }
+        catch(mysqli_sql_exception $e)
+        {
+            http_response_code(500);
+            echo "Unable to check this field. Please try again.";
+        }
+    }
+
+    exit();
+}
+
+
 // Variable Initialization
 
 $FullName = $UserName = $DOB = $Gender = $NidNumber = "";
@@ -303,31 +397,41 @@ if(($_SERVER["REQUEST_METHOD"] ?? "") == "POST")
     {
         $db = new Database();
 
-        if($db->userExist($UserName, $WorkEmail, $NidNumber))
-        {
-            $UserNameError = "Username, Work Email or NID Already Exists";
-        }
+        $UserNameError = validateUniqueValue($db, "UserName", $UserName);
+        $NidNumberError = validateUniqueValue($db, "NidNumber", $NidNumber);
+        $WorkEmailError = validateUniqueValue($db, "WorkEmail", $WorkEmail);
 
-        else if($db->createuser(
-            $FullName,
-            $UserName,
-            $DOB,
-            $Gender,
-            $NidNumber,
-            $WorkEmail,
-            $MobileNumber,
-            $Password,
-            $SecurityQuestion,
-            $SecurityAnswer
-        ))
+        if($UserNameError == "" && $NidNumberError == "" && $WorkEmailError == "")
         {
-            header("Location: AdminLogin.php");
-            exit();
-        }
+            if($db->createuser(
+                $FullName,
+                $UserName,
+                $DOB,
+                $Gender,
+                $NidNumber,
+                $WorkEmail,
+                $MobileNumber,
+                $Password,
+                $SecurityQuestion,
+                $SecurityAnswer
+            ))
+            {
+                header("Location: AdminLogin.php");
+                exit();
+            }
 
-        else
-        {
-            $UserNameError = "Registration Failed, Try Again";
+            else
+            {
+                // Another registration may have used the value in the meantime.
+                $UserNameError = validateUniqueValue($db, "UserName", $UserName);
+                $NidNumberError = validateUniqueValue($db, "NidNumber", $NidNumber);
+                $WorkEmailError = validateUniqueValue($db, "WorkEmail", $WorkEmail);
+
+                if($UserNameError == "" && $NidNumberError == "" && $WorkEmailError == "")
+                {
+                    $UserNameError = "Registration Failed, Try Again";
+                }
+            }
         }
     }
 }

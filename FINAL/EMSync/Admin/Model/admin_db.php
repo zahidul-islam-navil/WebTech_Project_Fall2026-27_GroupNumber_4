@@ -39,18 +39,20 @@ class Database
 
     // Registration and Login
 
-    public function userExist($UserName, $WorkEmail, $NidNumber)
+    public function uniqueValueExists($Field, $Value)
     {
-        $sql = "SELECT AdminID FROM admin
-                WHERE UserName = ? OR WorkEmail = ? OR NidNumber = ?";
+        if($Field != "UserName" && $Field != "NidNumber" && $Field != "WorkEmail")
+        {
+            return false;
+        }
 
+        $sql = "SELECT AdminID FROM admin WHERE " . $Field . " = ?";
         $stmt = $this->conn->prepare($sql);
-        $stmt->bind_param("sss", $UserName, $WorkEmail, $NidNumber);
+        $stmt->bind_param("s", $Value);
         $stmt->execute();
         $stmt->store_result();
 
         $exists = $stmt->num_rows > 0;
-
         $stmt->close();
 
         return $exists;
@@ -600,4 +602,3 @@ class Database
 }
 
 ?>
-

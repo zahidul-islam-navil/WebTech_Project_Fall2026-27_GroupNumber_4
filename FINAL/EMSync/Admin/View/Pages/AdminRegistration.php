@@ -43,11 +43,11 @@ require_once "../../Controller/AdminRegistrationController.php";
                     <tr>
                         <td><label for="Username">Username: </label></td>
                         <td>
-                            <input type="text" id="Username" name="UserName"
+                            <input type="text" id="Username" name="UserName" oninput="checkUnique('UserName')"
                                    placeholder="e.g. pengvil"
                                    value="<?php echo htmlspecialchars($UserName); ?>">
 
-                            <span class="userError">
+                            <span class="userError" id="UserError" aria-live="polite">
                                 <?php echo htmlspecialchars($UserNameError); ?>
                             </span>
                         </td>
@@ -89,11 +89,11 @@ require_once "../../Controller/AdminRegistrationController.php";
                     <tr>
                         <td><label for="NidNumber">NID Number: </label></td>
                         <td>
-                            <input type="text" id="NidNumber" name="NidNumber"
+                            <input type="text" id="NidNumber" name="NidNumber" oninput="checkUnique('NidNumber')"
                                    placeholder="e.g. 1234567890"
                                    value="<?php echo htmlspecialchars($NidNumber); ?>">
 
-                            <span class="nidError" id="NidError">
+                            <span class="nidError" id="NidError" aria-live="polite">
                                 <?php echo htmlspecialchars($NidNumberError); ?>
                             </span>
                         </td>
@@ -126,11 +126,11 @@ require_once "../../Controller/AdminRegistrationController.php";
                     <tr>
                         <td><label for="WorkEmail">Work Email: </label></td>
                         <td>
-                            <input type="email" id="WorkEmail" name="WorkEmail"
+                            <input type="email" id="WorkEmail" name="WorkEmail" oninput="checkUnique('WorkEmail')"
                                    placeholder="e.g. xyz@emsync.corp"
                                    value="<?php echo htmlspecialchars($WorkEmail); ?>">
 
-                            <span class="emailError" id="EmailError">
+                            <span class="emailError" id="EmailError" aria-live="polite">
                                 <?php echo htmlspecialchars($WorkEmailError); ?>
                             </span>
                         </td>
@@ -192,7 +192,10 @@ require_once "../../Controller/AdminRegistrationController.php";
                     <tr>
                         <td><label for="SecretCode">Secret Code: </label></td>
                         <td>
-                            <input type="password" id="SecretCode" name="SecretCode">
+                            <input type="password" id="SecretCode" name="SecretCode" oninput="checkPrivateFields()">
+                            <?php if(!isLocalRegistration()) { ?>
+                                <p class="hint">Enter the registration secret code to check NID and work email availability.</p>
+                            <?php } ?>
 
                             <span class="secretError" id="SecretError">
                                 <?php echo htmlspecialchars($SecretCodeError); ?>
@@ -260,5 +263,6 @@ require_once "../../Controller/AdminRegistrationController.php";
         </div>
 
     </div>
+    <script src="../JS/checkUnique.js?v=2"></script>
 </body>
 </html>
