@@ -1,3 +1,4 @@
+
 <?php
 require_once "../../Controller/AdminEmployeeController.php";
 ?>
@@ -50,38 +51,51 @@ require_once "../../Controller/AdminEmployeeController.php";
                     <p role="status"><?php echo adminEscape($Message); ?></p>
                 <?php } ?>
 
-
                 <fieldset>
                     <legend>Search Employees</legend>
-                    <form method="get" action="AdminEmployeeDirectory.php" id="employeeFilterForm" onsubmit="searchEmployees(); return false;">
+
+                    <form method="get" action="AdminEmployeeDirectory.php">
                         <table class="form-table">
                             <tr>
                                 <td><label for="search">Employee Name or ID:</label></td>
-                                <td><input type="text" name="search" id="search" oninput="searchEmployees()" value="<?php echo adminEscape($Search); ?>" placeholder="Search employees" maxlength="100"></td>
+                                <td>
+                                    <input type="text" name="search" id="search" value="<?php echo adminEscape($Search); ?>" placeholder="Search employees" maxlength="100">
+                                </td>
                             </tr>
+
                             <tr>
                                 <td><label for="department">Department:</label></td>
                                 <td>
-                                    <select name="department" id="department" onchange="searchEmployees()">
+                                    <select name="department" id="department">
                                         <option value="">All Departments</option>
+
                                         <?php foreach($Departments as $Item) { ?>
-                                            <option value="<?php echo adminEscape($Item); ?>" <?php if($Department == $Item) echo "selected"; ?>><?php echo adminEscape($Item); ?></option>
+                                            <option value="<?php echo adminEscape($Item); ?>" <?php if($Department == $Item) echo "selected"; ?>>
+                                                <?php echo adminEscape($Item); ?>
+                                            </option>
                                         <?php } ?>
+
                                     </select>
                                 </td>
                             </tr>
+
                             <tr>
                                 <td><label for="position">Position:</label></td>
                                 <td>
-                                    <select name="position" id="position" onchange="searchEmployees()">
+                                    <select name="position" id="position">
                                         <option value="">All Positions</option>
+
                                         <?php foreach($Positions as $Item) { ?>
-                                            <option value="<?php echo adminEscape($Item); ?>" <?php if($Position == $Item) echo "selected"; ?>><?php echo adminEscape($Item); ?></option>
+                                            <option value="<?php echo adminEscape($Item); ?>" <?php if($Position == $Item) echo "selected"; ?>>
+                                                <?php echo adminEscape($Item); ?>
+                                            </option>
                                         <?php } ?>
+
                                     </select>
                                 </td>
                             </tr>
                         </table>
+
                         <div class="form-buttons">
                             <input type="submit" value="Search">
                             <a href="AdminEmployeeDirectory.php" class="btn-primary">Clear Filters</a>
@@ -92,16 +106,28 @@ require_once "../../Controller/AdminEmployeeController.php";
                 <div class="table-card">
                     <div class="table-toolbar">
                         <strong>Employee Records</strong>
-                        <span id="employeeCount" aria-live="polite"><?php echo count($EmployeeList); ?> employee(s)</span>
+                        <span><?php echo count($EmployeeList); ?> employee(s)</span>
                     </div>
+
                     <table class="data-table">
                         <thead>
-                            <tr><th>Employee ID</th><th>Full Name</th><th>Department</th><th>Position</th><th>Email</th><th>Phone</th></tr>
+                            <tr>
+                                <th>Employee ID</th>
+                                <th>Full Name</th>
+                                <th>Department</th>
+                                <th>Position</th>
+                                <th>Email</th>
+                                <th>Phone</th>
+                            </tr>
                         </thead>
-                        <tbody id="employeeRows">
+
+                        <tbody>
                             <?php if(empty($EmployeeList)) { ?>
-                                <tr><td colspan="6">No employees found.</td></tr>
+                                <tr>
+                                    <td colspan="6">No employees found.</td>
+                                </tr>
                             <?php } ?>
+
                             <?php foreach($EmployeeList as $Employee) { ?>
                                 <tr>
                                     <td><?php echo adminEscape($Employee["employee_id"]); ?></td>
@@ -115,8 +141,6 @@ require_once "../../Controller/AdminEmployeeController.php";
                         </tbody>
                     </table>
                 </div>
-
-                <script src="../JS/admin-employee.js?v=2"></script>
 
             </div>
         </div>

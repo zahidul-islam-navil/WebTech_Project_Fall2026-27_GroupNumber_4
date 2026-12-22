@@ -1,63 +1,70 @@
-function checkUnique(field, inputID, errorID)
+
+function checkUser()
 {
-    let input = document.getElementById(inputID);
-    let response = document.getElementById(errorID);
-    let value = input.value.trim();
-    let secret = document.getElementById("SecretCode").value;
-
-    response.textContent = "";
-
-    if(field == "UserName" && !/^[a-zA-Z0-9_]{4,20}$/.test(value))
-    {
-        return;
-    }
-
-    if(field == "NidNumber" && !/^(\d{10}|\d{13}|\d{17})$/.test(value))
-    {
-        return;
-    }
-
-    if(field == "WorkEmail" && !/^[^\s@]+@emsync\.corp$/i.test(value))
-    {
-        return;
-    }
-
+    let username = document.getElementById("Username").value;
+    let response = document.getElementById("UserError");
     let xhttp = new XMLHttpRequest();
 
-    xhttp.onreadystatechange = function()
-    {
-        if(this.readyState == 4)
+    xhttp.onreadystatechange = function(){
+        if(this.readyState == 4 && this.status == 200)
         {
-            // Ignore a response if the field has changed.
-            if(input.value.trim() != value ||
-               (field != "UserName" && document.getElementById("SecretCode").value != secret))
-            {
-                return;
-            }
-
-            if(this.status == 200)
-            {
-                response.textContent = this.responseText;
-            }
-            else if(this.status != 403)
-            {
-                response.textContent = "Unable to check this field. Please try again.";
-            }
+            response.textContent = this.responseText;
         }
-    };
+        else if(this.readyState == 4)
+        {
+            response.textContent = "Error" + this.responseText;
+        }
+    }
 
     xhttp.open("POST", "../../Controller/AdminRegistrationController.php", true);
     xhttp.setRequestHeader("Content-Type", "application/x-www-form-urlencoded");
-    xhttp.send("checkUnique=1&field=" + encodeURIComponent(field) +
-               "&value=" + encodeURIComponent(value) +
-               "&SecretCode=" + encodeURIComponent(field == "UserName" ? "" : secret));
+    xhttp.send("checkUnique=1&field=UserName&value=" + encodeURIComponent(username));
 }
 
 
-function checkPrivateFields()
+function checkNid()
 {
-    checkUnique("NidNumber", "NidNumber", "NidError");
-    checkUnique("WorkEmail", "WorkEmail", "EmailError");
+    let nid = document.getElementById("NidNumber").value;
+    let response = document.getElementById("NidError");
+    let xhttp = new XMLHttpRequest();
+
+    xhttp.onreadystatechange = function(){
+        if(this.readyState == 4 && this.status == 200)
+        {
+            response.textContent = this.responseText;
+        }
+        else if(this.readyState == 4)
+        {
+            response.textContent = "Error" + this.responseText;
+        }
+    }
+
+    xhttp.open("POST", "../../Controller/AdminRegistrationController.php", true);
+    xhttp.setRequestHeader("Content-Type", "application/x-www-form-urlencoded");
+    xhttp.send("checkUnique=1&field=NidNumber&value=" + encodeURIComponent(nid));
+}
+
+
+function checkEmail()
+{
+    let email = document.getElementById("WorkEmail").value;
+    let response = document.getElementById("EmailError");
+    let xhttp = new XMLHttpRequest();
+
+    xhttp.onreadystatechange = function(){
+        if(this.readyState == 4 && this.status == 200)
+        {
+            response.textContent = this.responseText;
+        }
+        else if(this.readyState == 4)
+        {
+            response.textContent = "Error" + this.responseText;
+        }
+    }
+
+    xhttp.open("POST", "../../Controller/AdminRegistrationController.php", true);
+    xhttp.setRequestHeader("Content-Type", "application/x-www-form-urlencoded");
+    xhttp.send("checkUnique=1&field=WorkEmail&value=" + encodeURIComponent(email));
 }
 
 

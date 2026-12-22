@@ -43,7 +43,7 @@ require_once "../../Controller/AdminRegistrationController.php";
                     <tr>
                         <td><label for="Username">Username: </label></td>
                         <td>
-                            <input type="text" id="Username" name="UserName" oninput="checkUnique('UserName', 'Username', 'UserError')"
+                            <input type="text" id="Username" name="UserName" oninput="checkUser()"
                                    placeholder="e.g. pengvil"
                                    value="<?php echo htmlspecialchars($UserName); ?>">
 
@@ -89,7 +89,7 @@ require_once "../../Controller/AdminRegistrationController.php";
                     <tr>
                         <td><label for="NidNumber">NID Number: </label></td>
                         <td>
-                            <input type="text" id="NidNumber" name="NidNumber" oninput="checkUnique('NidNumber', 'NidNumber', 'NidError')"
+                            <input type="text" id="NidNumber" name="NidNumber" oninput="checkNid()"
                                    placeholder="e.g. 1234567890"
                                    value="<?php echo htmlspecialchars($NidNumber); ?>">
 
@@ -126,7 +126,7 @@ require_once "../../Controller/AdminRegistrationController.php";
                     <tr>
                         <td><label for="WorkEmail">Work Email: </label></td>
                         <td>
-                            <input type="email" id="WorkEmail" name="WorkEmail" oninput="checkUnique('WorkEmail', 'WorkEmail', 'EmailError')"
+                            <input type="email" id="WorkEmail" name="WorkEmail" oninput="checkEmail()"
                                    placeholder="e.g. xyz@emsync.corp"
                                    value="<?php echo htmlspecialchars($WorkEmail); ?>">
 
@@ -192,7 +192,7 @@ require_once "../../Controller/AdminRegistrationController.php";
                     <tr>
                         <td><label for="SecretCode">Secret Code: </label></td>
                         <td>
-                            <input type="password" id="SecretCode" name="SecretCode" oninput="checkPrivateFields()">
+                            <input type="password" id="SecretCode" name="SecretCode">
                             <?php if(!isLocalRegistration()) { ?>
                                 <p class="hint">Enter the registration secret code to check NID and work email availability.</p>
                             <?php } ?>
