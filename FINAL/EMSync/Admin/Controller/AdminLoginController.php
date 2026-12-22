@@ -108,27 +108,14 @@ if(($_SERVER["REQUEST_METHOD"] ?? "") == "POST")
 
             if($Remember)
             {
-                setcookie(
-                    "remember_admin",
-                    $UserName,
-                    time() + 86400,
-                    "/"
-                );
+                setcookie("remember_admin",$UserName, time() + 120,"/" );
             }
 
             else
             {
-                setcookie(
-                    "remember_admin",
-                    "",
-                    time() - 86400,
-                    "/"
-                );
+                setcookie("remember_admin","",time() - 86400,"/" );
             }
 
-
-
-            // Redirect to Admin Dashboard
             header("Location: AdminDashboard.php");
             exit();
         }
