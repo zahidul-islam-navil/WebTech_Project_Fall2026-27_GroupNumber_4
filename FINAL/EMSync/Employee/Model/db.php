@@ -24,7 +24,7 @@ class Database{
     }
     public function userExist($employee_id, $email)
     {
-        $sql = "SELECT id FROM employees WHERE employee_id = ? OR email = ?";
+        $sql = "SELECT e_id FROM employees WHERE employee_id = ? OR email = ?";
         $stmt = $this->conn->prepare($sql);
         $stmt->bind_param("ss", $employee_id, $email);
         $stmt->execute();
@@ -35,7 +35,7 @@ class Database{
     }
     public function emailExist($EmployeeId, $Email)
     {
-        $sql = "SELECT id FROM employees
+        $sql = "SELECT e_id FROM employees
                 WHERE email = ? AND employee_id != ?";
 
         $stmt = $this->conn->prepare($sql);
@@ -98,7 +98,7 @@ class Database{
 
     public function loginUser($EmployeeId, $Password)
     {
-        $sql = "SELECT id, name, employee_id, password FROM employees WHERE employee_id = ?";
+        $sql = "SELECT e_id, name, employee_id, password FROM employees WHERE employee_id = ?";
         $stmt = $this->conn->prepare($sql);
         $stmt->bind_param("s",$EmployeeId);
         $stmt->execute();
@@ -129,7 +129,7 @@ class Database{
 
     public function getEmployee($EmployeeId)
     {
-        $sql = "SELECT name, employee_id, department, position,
+        $sql = "SELECT e_id, name, employee_id, department, position,
                        gender, dob, blood_group, email, phone,
                        emergency_contact, address
                 FROM employees WHERE employee_id = ?";
@@ -154,6 +154,69 @@ class Database{
         $stmt->close();
     
         return $success;
+    }
+
+    public function checkIn($EId)
+    {
+        $sql = "INSERT INTO attendance
+                (e_id, attendance_date, check_in, status)
+                VALUES (?, CURDATE(), CURTIME(), 'Present')";
+    
+        $stmt = $this->conn->prepare($sql);
+        $stmt->bind_param("i", $EId);
+        $success = $stmt->execute();
+        $stmt->close();
+    
+        return $success;
+    }
+
+    public function checkOut($EId)
+    {
+        $sql = "UPDATE attendance
+                SET check_out = CURTIME()
+                WHERE e_id = ? AND attendance_date = CURDATE()
+                AND check_in IS NOT NULL AND check_out IS NULL";
+
+        $stmt = $this->conn->prepare($sql);
+        $stmt->bind_param("i", $EId);
+        $stmt->execute();
+        $success = $stmt->affected_rows > 0;
+        $stmt->close();
+
+        return $success;
+    }
+
+    public function getTodayAttendance($EId)
+    {
+        $sql = "SELECT * FROM attendance
+                WHERE e_id = ? AND attendance_date = CURDATE()";
+
+        $stmt = $this->conn->prepare($sql);
+        $stmt->bind_param("i", $EId);
+        $stmt->execute();
+
+        $result = $stmt->get_result();
+        $row = $result->fetch_assoc();
+
+        $stmt->close();
+
+        return $row;
+    }
+
+    public function getAttendanceHistory($EId)
+    {
+        $sql = "SELECT * FROM attendance
+                WHERE e_id = ?
+                ORDER BY attendance_date DESC";
+    
+        $stmt = $this->conn->prepare($sql);
+        $stmt->bind_param("i", $EId);
+        $stmt->execute();
+    
+        $result = $stmt->get_result();
+        $stmt->close();
+    
+        return $result;
     }
 }
 ?>

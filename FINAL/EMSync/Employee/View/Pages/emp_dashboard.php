@@ -25,9 +25,7 @@ include "../../Controller/DashboardController.php";
             <a href="emp_attendance.php">Attendance</a>
             <a href="emp_leave.php">Leave</a>
             <a href="emp_tasks.php">Tasks</a>
-            <a href="emp_payslips.php">Payslips</a>
             <a href="emp_notices.php">Notices</a>
-            <a href="emp_performance.php">Performance</a>
             <a href="emp_profile.php">My Profile</a>
         </div>
     </nav>
@@ -42,8 +40,8 @@ include "../../Controller/DashboardController.php";
                 </div>
 
                 <div>
-                    <h3>Available Leave</h3>
-                    <h2>12 Days</h2>
+                    <h3>Pending Leave Requests</h3>
+                    <h2>0 Requests</h2>
                     <a href="emp_leave.php">View Leave</a>
                 </div>
 
@@ -51,12 +49,6 @@ include "../../Controller/DashboardController.php";
                     <h3>Assigned Tasks</h3>
                     <h2>3 Tasks</h2>
                     <a href="emp_tasks.php">View Tasks</a>
-                </div>
-
-                <div>
-                    <h3>Latest Payslip</h3>
-                    <h2>October 2026</h2>
-                    <a href="emp_payslips.php">View Payslips</a>
                 </div>
             </div>
         </div>

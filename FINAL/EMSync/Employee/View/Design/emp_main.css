@@ -95,11 +95,10 @@ main > div + div {
 }
 
 /* Dashboard */
-/* Dashboard */
 .overview .info-rows {
     display: grid;
-    grid-template-columns: repeat(4, 1fr);
-    gap: 12px;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 15px;
 }
 
 .overview .info-rows > div {

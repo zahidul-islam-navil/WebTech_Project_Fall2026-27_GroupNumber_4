@@ -1,5 +1,5 @@
 <?php
-include "../../Controller/ProfileController.php";
+include "../../Controller/AttendanceController.php";
 ?>
 <!DOCTYPE html>
 <html lang="en-us">
@@ -26,9 +26,7 @@ include "../../Controller/ProfileController.php";
             <a href="emp_attendance.php" class="active">Attendance</a>
             <a href="emp_leave.php">Leave</a>
             <a href="emp_tasks.php">Tasks</a>
-            <a href="emp_payslips.php">Payslips</a>
             <a href="emp_notices.php">Notices</a>
-            <a href="emp_performance.php">Performance</a>
             <a href="emp_profile.php">My Profile</a>
         </div>
     </nav>
@@ -36,16 +34,37 @@ include "../../Controller/ProfileController.php";
 
         <div>
             
-            <h2>Today's Attendance</h2>
             <p>
                 <b>Attendance Status:</b>
-                <b id="attendanceStatus">Not checked in</b>
+                <b>
+                    <?php
+                    if(!$TodayAttendance)
+                    {
+                        echo "Not checked in";
+                    }
+                    else if($TodayAttendance["check_out"] != NULL)
+                    {
+                        echo "Checked Out";
+                    }
+                    else if($TodayAttendance["check_in"] != NULL)
+                    {
+                        echo "Checked In";
+                    }
+                    else
+                    {
+                        echo $TodayAttendance["status"];
+                    }
+                    ?>
+                </b>
             </p>
 
-            <div class="attendance-buttons">
-                <button type="button" id="checkInButton" class="checkin-button">Check In</button>
-                <button type="button" id="checkOutButton" class="checkout-button">Check Out</button>
-            </div>
+            <form method="POST" action="">
+                <div class="attendance-buttons">
+                    <button type="submit" name="checkIn" class="checkin-button">Check In</button>
+                    <button type="submit" name="checkOut" class="checkout-button">Check Out</button>
+                </div>
+            </form>
+            
         </div>
 
         <div>
@@ -59,36 +78,24 @@ include "../../Controller/ProfileController.php";
                         <th>Status</th>
                     </tr>
                 </thead>
-                <tbody>
-                    <tr>
-                        <td>12 Nov 2026</td>
-                        <td>9:00 AM</td>
-                        <td>5:00 PM</td>
-                        <td>Present</td>
-                    </tr>
-                    <tr>
-                        <td>11 Nov 2026</td>
-                        <td>9:10 AM</td>
-                        <td>5:00 PM</td>
-                        <td>Present</td>
-                    </tr>
-                    <tr>
-                        <td>10 Nov 2026</td>
-                        <td>-</td>
-                        <td>-</td>
-                        <td>On Leave</td>
-                    </tr>
-                    <tr>
-                        <td>09 Nov 2026</td>
-                        <td>9:05 AM</td>
-                        <td>5:10 PM</td>
-                        <td>Present</td>
-                    </tr>
-                </tbody>
-            </table>
-        </div>
+                    <tbody>
+                <?php
+                while($row = $AttendanceHistory->fetch_assoc())
+                    {
+                    ?>
+                        <tr>
+                            <td><?php echo $row["attendance_date"]; ?></td>
+                            <td><?php echo $row["check_in"]; ?></td>
+                            <td><?php echo $row["check_out"]; ?></td>
+                            <td><?php echo $row["status"]; ?></td>
+                        </tr>
+                    <?php
+                    }
+                    ?>
+                    </tbody>
+                        </table>
+                    </div>
 
-    </main>
-
+                </main>
 </body>
 </html>
