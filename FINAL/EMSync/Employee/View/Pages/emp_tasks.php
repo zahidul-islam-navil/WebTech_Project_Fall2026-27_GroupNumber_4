@@ -1,5 +1,5 @@
 <?php
-include "../../Controller/ProfileController.php";
+include "../../Controller/TaskController.php";
 ?>
 <!DOCTYPE html>
 <html lang="en-us">
@@ -44,51 +44,40 @@ include "../../Controller/ProfileController.php";
                 </tr>
             </thead>
             <tbody>
-                <tr>
-                    <td>Check website forms</td>
-                    <td>20 Nov 2026</td>
-                    <td id="task1Status">In Progress</td>
-                    <td>
-                        <select id="task1Choice">
-                            <option>Pending</option>
-                            <option selected>In Progress</option>
-                            <option>Completed</option>
-                        </select>
-                    </td>
-                    <td>
-                        <button type="button" id="task1Button">Update</button>
-                    </td>
-                </tr>
-                <tr>
-                    <td>Update employee information page</td>
-                    <td>24 Nov 2026</td>
-                    <td id="task2Status">Pending</td>
-                    <td>
-                        <select id="task2Choice">
-                            <option selected>Pending</option>
-                            <option>In Progress</option>
-                            <option>Completed</option>
-                        </select>
-                    </td>
-                    <td>
-                        <button type="button" id="task2Button">Update</button>
-                    </td>
-                </tr>
-                <tr>
-                    <td>Prepare meeting notes</td>
-                    <td>27 Nov 2026</td>
-                    <td id="task3Status">Pending</td>
-                    <td>
-                        <select id="task3Choice">
-                            <option selected>Pending</option>
-                            <option>In Progress</option>
-                            <option>Completed</option>
-                        </select>
-                    </td>
-                    <td>
-                        <button type="button" id="task3Button">Update</button>
-                    </td>
-                </tr>
+                <?php
+                while($row = $Tasks->fetch_assoc())
+                {
+                ?>
+                    <tr>
+                        <td><?php echo htmlspecialchars($row["title"]); ?></td>
+                        <td><?php echo $row["deadline"]; ?></td>
+                        <td><?php echo $row["status"]; ?></td>
+            
+                        <td>
+                            <form method="POST" action="" id="taskForm<?php echo $row["subtask_id"]; ?>">
+            
+                                <input type="hidden" name="subtaskId"
+                                       value="<?php echo $row["subtask_id"]; ?>">
+            
+                                <select name="status">
+                                    <option value="Pending">Pending</option>
+                                    <option value="In Progress">In Progress</option>
+                                    <option value="Completed">Completed</option>
+                                </select>
+            
+                            </form>
+                        </td>
+            
+                        <td>
+                            <button type="submit"
+                                    form="taskForm<?php echo $row["subtask_id"]; ?>">
+                                Update
+                            </button>
+                        </td>
+                    </tr>
+                <?php
+                }
+                ?>
             </tbody>
         </table>
     </main>

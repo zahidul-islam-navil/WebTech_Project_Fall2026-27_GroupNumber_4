@@ -251,5 +251,36 @@ class Database{
         return $result;
     }
 
+    public function getEmployeeTasks($EId)
+    {
+        $sql = "SELECT subtask_id, title, deadline, status
+                FROM employee_tasks WHERE e_id = ?
+                ORDER BY deadline ASC";
+
+        $stmt = $this->conn->prepare($sql);
+        $stmt->bind_param("i", $EId);
+        $stmt->execute();
+
+        $result = $stmt->get_result();
+        $stmt->close();
+
+        return $result;
+    }
+
+    public function updateTaskStatus($EId, $SubtaskId, $Status)
+    {
+        $sql = "UPDATE employee_tasks
+                SET status = ?
+                WHERE subtask_id = ? AND e_id = ?";
+    
+        $stmt = $this->conn->prepare($sql);
+        $stmt->bind_param("sii", $Status, $SubtaskId, $EId);
+    
+        $success = $stmt->execute();
+        $stmt->close();
+    
+        return $success;
+    }
+
 }
 ?>
