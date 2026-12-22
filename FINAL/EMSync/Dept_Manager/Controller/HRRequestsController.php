@@ -1,31 +1,15 @@
 <?php
 
 require_once __DIR__ . "/../Model/db.php";
-
 session_start();
-
-
 // Check whether the manager is logged in
-if (
-    !isset($_SESSION["logged_in"]) ||
-    $_SESSION["logged_in"] != true ||
-    empty($_SESSION["user_id"])
-)
+if (!isset($_SESSION["logged_in"]) || $_SESSION["logged_in"] != true || empty($_SESSION["user_id"]))
 {
     header("Location: Login.php");
     exit();
 }
 
-
 $managerId = (int) $_SESSION["user_id"];
-
-
-// Create a token for the form
-if (empty($_SESSION["hr_token"]))
-{
-    $_SESSION["hr_token"] = bin2hex(random_bytes(32));
-}
-
 
 // Validate request type
 function validateRequestType($requestType)
@@ -42,7 +26,6 @@ function validateRequestType($requestType)
 
     return "";
 }
-
 
 // Validate designation or role
 function validateRole($reqRole)
@@ -82,21 +65,11 @@ function validateReason($reqReason)
     return "";
 }
 
-
-// Form values
-$requestType = "";
-$reqRole = "";
-$reqReason = "";
-
-
-// Error messages
-$ReqTypeError = "";
-$ReqRoleError = "";
-$ReqReasonError = "";
+$requestType = $reqRole = $reqReason = "";
+$ReqTypeError = $ReqRoleError = $ReqReasonError = "";
 $Message = "";
 
 
-// Process the form
 if (
     ($_SERVER["REQUEST_METHOD"] ?? "") == "POST" &&
     isset($_POST["submitRequest"])
@@ -118,10 +91,7 @@ if (
     {
         $Message = "The request could not be verified. Please try again.";
     }
-    else if (
-        $ReqTypeError == "" &&
-        $ReqRoleError == "" &&
-        $ReqReasonError == ""
+    else if ($ReqTypeError == "" && $ReqRoleError == "" && $ReqReasonError == ""
     )
     {
         // Convert the form value to the database value
@@ -136,15 +106,9 @@ if (
 
         $db = new Database();
 
-        if ($db->createHRRequest(
-            $managerId,
-            $databaseType,
-            $reqRole,
-            $reqReason
-        ))
+        if ($db->createHRRequest($managerId,$databaseType,$reqRole,$reqReason))
         {
             $Message = "HR request saved and assigned to your department HR manager.";
-
             $requestType = "";
             $reqRole = "";
             $reqReason = "";

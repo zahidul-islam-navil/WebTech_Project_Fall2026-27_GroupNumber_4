@@ -1,51 +1,83 @@
 <?php
-
+session_start();
 require_once __DIR__ . "/../Model/db.php";
 
-session_start();
-
-
 // Check whether the user is logged in
-if (!isset($_SESSION["logged_in"]) || $_SESSION["logged_in"] != true)
+if (empty($_SESSION["logged_in"]) || empty($_SESSION["user_id"]))
 {
     header("Location: Login.php");
     exit();
 }
 
-
-// Profile values
-$userId = $_SESSION["user_id"] ?? 0;
-$name = "";
-$username = "";
-$email = "";
-$phone = "";
-$gender = "";
-$dept = "";
-
-
-// Form errors and messages
-$NewDeptError = "";
-$DeptMessage = "";
-
-$CurrPasswordError = "";
-$NewPasswordError = "";
-$ConfirmNewPasswordError = "";
-$PasswordMessage = "";
-$DeleteMessage = "";
-
-// Connect to the database and get the logged-in user
+$userId = (int) $_SESSION["user_id"];
 $db = new Database();
 $User = $db->getUserById($userId);
 
 if (!$User)
 {
-    // The account may have been removed from the database.
-    $_SESSION = array();
+    session_unset();
     session_destroy();
-
     header("Location: Login.php");
     exit();
 }
+
+$allowedDepts = array(
+    "Software Engineering",
+    "DevOps",
+    "Software Quality Assurance",
+    "Cybersecurity & SecOps"
+);
+
+// Validation functions
+function validateDepartment($newDept, $currentDept, $allowedDepts)
+{
+    if ($newDept == "")
+        {return "Please select a department";}
+    if (!in_array($newDept, $allowedDepts, true)) 
+        {return "Please select a valid department";}
+    if ($newDept == $currentDept) 
+        {return "This is already your current department";}
+    return "";
+}
+
+function validateCurrentPassword($currPassword, $hashedPassword)
+{
+    if ($currPassword == "") 
+        {return "Please enter your current password";}
+    if (!password_verify($currPassword, $hashedPassword)) 
+        {return "Current password is incorrect";}
+    return "";
+}
+
+function validateNewPassword($newPassword)
+{
+    if ($newPassword == "") 
+        {return "Please enter a new password";}
+    if (strlen($newPassword) < 8) 
+        {return "Password must be at least 8 characters";}
+    if (!preg_match("/[A-Z]/", $newPassword)) 
+        {return "Password needs at least one uppercase letter";}
+    if (!preg_match("/[a-z]/", $newPassword)) 
+        {return "Password needs at least one lowercase letter";}
+    if (!preg_match("/[0-9]/", $newPassword)) 
+        {return "Password needs at least one number";}
+    return "";
+}
+
+function validateConfirmPassword($newPassword, $confirmNewPassword)
+{
+    if ($confirmNewPassword == "") 
+        {return "Please confirm your new password";}
+    if ($newPassword !== $confirmNewPassword) 
+        {return "Passwords do not match";}
+    return "";
+}
+
+function validateButton($buttonName)
+{
+    return isset($_POST[$buttonName]);
+}
+
 
 $name = $User["name"];
 $username = $User["username"];
@@ -54,42 +86,23 @@ $phone = $User["phone"];
 $gender = $User["gender"];
 $dept = $User["dept"];
 
-
-// Check whether a form was submitted
-if (($_SERVER["REQUEST_METHOD"] ?? "") == "POST")
+$NewDeptError = $DeptMessage = "";
+$CurrPasswordError = $NewPasswordError = $ConfirmNewPasswordError = $PasswordMessage = "";
+$DeleteMessage = "";
+// Process forms
+if ($_SERVER["REQUEST_METHOD"] == "POST")
 {
     // Change department
-    if (isset($_POST["changeDept"]))
+    if (validateButton("changeDept"))
     {
         $newDept = trim($_POST["newDept"] ?? "");
-
-        $allowedDepts = array(
-            "Software Engineering",
-            "DevOps",
-            "Software Quality Assurance",
-            "Cybersecurity & SecOps"
-        );
-
-        if ($newDept == "")
-        {
-            $NewDeptError = "Please select a department";
-        }
-        else if (!in_array($newDept, $allowedDepts, true))
-        {
-            $NewDeptError = "Please select a valid department";
-        }
-        else if ($newDept == $dept)
-        {
-            $NewDeptError = "This is already your current department";
-        }
+        $NewDeptError = validateDepartment($newDept, $dept, $allowedDepts);
 
         if ($NewDeptError == "")
         {
             if ($db->updateDepartment($userId, $newDept))
             {
-                $dept = $newDept;
-                $_SESSION["dept"] = $newDept;
-
+                $dept = $_SESSION["dept"] = $newDept;
                 $DeptMessage = "Department updated successfully";
             }
             else
@@ -99,58 +112,18 @@ if (($_SERVER["REQUEST_METHOD"] ?? "") == "POST")
         }
     }
 
-
     // Change password
-    if (isset($_POST["changePassword"]))
+    if (validateButton("changePassword"))
     {
         $currPassword = $_POST["currPassword"] ?? "";
         $newPassword = $_POST["newPassword"] ?? "";
         $confirmNewPassword = $_POST["confirmNewPassword"] ?? "";
 
-        if ($currPassword == "")
-        {
-            $CurrPasswordError = "Please enter your current password";
-        }
-        else if (!password_verify($currPassword, $User["password"]))
-        {
-            $CurrPasswordError = "Current password is incorrect";
-        }
+        $CurrPasswordError = validateCurrentPassword($currPassword, $User["password"]);
+        $NewPasswordError = validateNewPassword($newPassword);
+        $ConfirmNewPasswordError = validateConfirmPassword($newPassword, $confirmNewPassword);
 
-        if ($newPassword == "")
-        {
-            $NewPasswordError = "Please enter a new password";
-        }
-        else if (strlen($newPassword) < 8)
-        {
-            $NewPasswordError = "Password must be at least 8 characters";
-        }
-        else if (!preg_match("/[A-Z]/", $newPassword))
-        {
-            $NewPasswordError = "Password needs at least one uppercase letter";
-        }
-        else if (!preg_match("/[a-z]/", $newPassword))
-        {
-            $NewPasswordError = "Password needs at least one lowercase letter";
-        }
-        else if (!preg_match("/[0-9]/", $newPassword))
-        {
-            $NewPasswordError = "Password needs at least one number";
-        }
-
-        if ($confirmNewPassword == "")
-        {
-            $ConfirmNewPasswordError = "Please confirm your new password";
-        }
-        else if ($newPassword !== $confirmNewPassword)
-        {
-            $ConfirmNewPasswordError = "Passwords do not match";
-        }
-
-        if (
-            $CurrPasswordError == "" &&
-            $NewPasswordError == "" &&
-            $ConfirmNewPasswordError == ""
-        )
+        if ($CurrPasswordError == "" && $NewPasswordError == "" && $ConfirmNewPasswordError == "")
         {
             if ($db->updatePassword($userId, $newPassword))
             {
@@ -163,16 +136,14 @@ if (($_SERVER["REQUEST_METHOD"] ?? "") == "POST")
         }
     }
 
-
-    if(($_SERVER["REQUEST_METHOD"] ?? "") == "POST" && isset($_POST["deleteAccount"]))
+    // Delete account
+    if (validateButton("deleteAccount"))
     {
-        if($db->deleteEmployee($username))
+        if ($db->deleteEmployee($username))
         {
             session_unset();
             session_destroy();
-
             setcookie("remember_user", "", time() - 86400, "/");
-
             header("Location: Login.php");
             exit();
         }
@@ -182,5 +153,4 @@ if (($_SERVER["REQUEST_METHOD"] ?? "") == "POST")
         }
     }
 }
-
 ?>

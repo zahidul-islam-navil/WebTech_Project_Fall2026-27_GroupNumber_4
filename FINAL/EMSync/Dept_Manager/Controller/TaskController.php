@@ -1,6 +1,6 @@
 <?php
-require_once __DIR__ . "/../Model/db.php";
 session_start();
+require_once __DIR__ . "/../Model/db.php";
 
 if (empty($_SESSION["logged_in"]) || empty($_SESSION["user_id"]))
 {
@@ -14,102 +14,88 @@ $manager = $db->getDashboardManager($managerId);
 
 if (!$manager)
 {
-    $_SESSION = array();
     session_destroy();
     header("Location: Login.php");
     exit();
 }
 
 $dept = $manager["dept"];
-if (empty($_SESSION["task_token"]))
-{
-    $_SESSION["task_token"] = bin2hex(random_bytes(32));
-}
-
-$taskList = $db->getManagerTasks($managerId);
 $memberList = $db->getDepartmentMembers($dept);
-$adminTask = $assignMember = $subtaskTitle = $taskDeadline = $taskBreakdown = "";
-$AdminTaskError = $AssignMemberError = $TitleError = $DeadlineError = $BreakdownError = $Message = "";
-$StatusMessage = "";
 
-// Show the success message saved before the redirect, only once
-$Message = $_SESSION["task_message"] ?? "";
-$StatusMessage = $_SESSION["status_message"] ?? "";
-unset($_SESSION["task_message"], $_SESSION["status_message"]);
-
-// Must match the ENUM values of manager_tasks.status
 $statusList = array("Pending", "Accepted", "In Progress", "Completed");
 
-function validateAdminTask($adminTask, $taskList)
+// Validation functions
+function validateAdminTask($adminTask)
 {
-    if ($adminTask == "") return "Please select a task";
-    foreach ($taskList as $task)
-    {
-        if ((string)$task["id"] === $adminTask) return "";
-    }
-    return "Please select a valid task";
+    if ($adminTask == "") 
+        {return "Please select a task";}
+    return "";
 }
 
-function validateMember($assignMember, $memberList)
+function validateMember($assignMember)
 {
-    if ($assignMember == "") return "Please select a team member";
-    foreach ($memberList as $member)
-    {
-        if ((string)$member["id"] === $assignMember) return "";
-    }
-    return "Please select a valid team member";
+    if ($assignMember == "") 
+       { return "Please select a team member";}
+    return "";
 }
 
 function validateTitle($subtaskTitle)
 {
-    if ($subtaskTitle == "") return "Please enter a sub-task title";
-    if (mb_strlen($subtaskTitle, "UTF-8") > 150) return "Title must not exceed 150 characters";
+    if ($subtaskTitle == "") 
+        {return "Please enter a sub-task title";}
     return "";
 }
 
 function validateDeadline($taskDeadline)
 {
-    if ($taskDeadline == "") return "Please select a deadline";
-    $date = DateTime::createFromFormat("!Y-m-d", $taskDeadline);
-    if (!$date || $date->format("Y-m-d") != $taskDeadline) return "Please enter a valid date";
-    if ($taskDeadline < date("Y-m-d")) return "Deadline cannot be in the past";
+    if ($taskDeadline == "") 
+        {return "Please select a deadline";}
+    if ($taskDeadline < date("Y-m-d")) 
+        {return "Deadline cannot be in the past";}
     return "";
 }
 
 function validateBreakdown($taskBreakdown)
 {
-    if ($taskBreakdown == "") return "Please enter a task description";
-    if (mb_strlen($taskBreakdown, "UTF-8") < 5) return "Task description must be at least 5 characters";
+    if ($taskBreakdown == "") 
+        {return "Please enter a task description";}
     return "";
 }
 
-if (($_SERVER["REQUEST_METHOD"] ?? "") == "POST" && isset($_POST["assignTask"]))
+function validateStatus($status, $statusList)
+{
+    if ($status == "") 
+        {return "Please select a status";}
+    if (!in_array($status, $statusList)) 
+        {return "Please select a valid status";}
+    return "";
+}
+
+$adminTask = $assignMember = $subtaskTitle = $taskDeadline = $taskBreakdown = "";
+$AdminTaskError = $AssignMemberError = $TitleError = $DeadlineError = $BreakdownError = "";
+$Message = $StatusMessage = "";
+
+// Assign sub-task form
+if ($_SERVER["REQUEST_METHOD"] == "POST" && isset($_POST["assignTask"]))
 {
     $adminTask = trim($_POST["adminTask"] ?? "");
     $assignMember = trim($_POST["assignMember"] ?? "");
     $subtaskTitle = trim($_POST["subtaskTitle"] ?? "");
     $taskDeadline = trim($_POST["taskDeadline"] ?? "");
     $taskBreakdown = trim($_POST["taskBreakdown"] ?? "");
-    $token = $_POST["csrf_token"] ?? "";
 
-    $AdminTaskError = validateAdminTask($adminTask, $taskList);
-    $AssignMemberError = validateMember($assignMember, $memberList);
+    $AdminTaskError = validateAdminTask($adminTask);
+    $AssignMemberError = validateMember($assignMember);
     $TitleError = validateTitle($subtaskTitle);
     $DeadlineError = validateDeadline($taskDeadline);
     $BreakdownError = validateBreakdown($taskBreakdown);
 
-    if (!is_string($token) || !hash_equals($_SESSION["task_token"], $token))
-    {
-        $Message = "The request could not be verified. Please try again.";
-    }
-    else if ($AdminTaskError == "" && $AssignMemberError == "" && $TitleError == "" && $DeadlineError == "" && $BreakdownError == "")
+    if ($AdminTaskError == "" && $AssignMemberError == "" && $TitleError == "" && $DeadlineError == "" && $BreakdownError == "")
     {
         if ($db->assignEmployeeTask((int)$adminTask, (int)$assignMember, $subtaskTitle, $taskBreakdown, $taskDeadline, $managerId))
         {
-            // Redirect so that refreshing the page does not assign it again
-            $_SESSION["task_message"] = "Sub-task assigned successfully.";
-            header("Location: Tasks.php");
-            exit();
+            $Message = "Sub-task assigned successfully.";
+            $adminTask = $assignMember = $subtaskTitle = $taskDeadline = $taskBreakdown = "";
         }
         else
         {
@@ -121,30 +107,28 @@ if (($_SERVER["REQUEST_METHOD"] ?? "") == "POST" && isset($_POST["assignTask"]))
         $Message = "Please fix the errors shown above.";
     }
 }
-if (($_SERVER["REQUEST_METHOD"] ?? "") == "POST" && isset($_POST["updateStatus"]))
+
+// Update task status form
+if ($_SERVER["REQUEST_METHOD"] == "POST" && isset($_POST["updateStatus"]))
 {
     $taskId = trim($_POST["task_id"] ?? "");
     $status = trim($_POST["status"] ?? "");
-    $token = $_POST["csrf_token"] ?? "";
 
-    if (!is_string($token) || !hash_equals($_SESSION["task_token"], $token))
-    {
-        $StatusMessage = "The request could not be verified. Please try again.";
-    }
-    else if (validateAdminTask($taskId, $taskList) != "" || !in_array($status, $statusList, true))
+    if (validateAdminTask($taskId) != "" || !in_array($status, $statusList))
     {
         $StatusMessage = "Please select a valid task and status.";
     }
     else if ($db->updateManagerTaskStatus((int)$taskId, $status, $managerId))
     {
-        $_SESSION["status_message"] = "Status of task " . $taskId . " updated to " . $status . ".";
-        header("Location: Tasks.php");
-        exit();
+        $StatusMessage = "Status of task " . $taskId . " updated to " . $status . ".";
     }
     else
     {
         $StatusMessage = "The status could not be updated. Please try again.";
     }
 }
+
+// Fetch updated lists AFTER POST operations so the taskboard shows live changes
+$taskList = $db->getManagerTasks($managerId);
 $progressList = $db->getTaskProgress($managerId);
 ?>

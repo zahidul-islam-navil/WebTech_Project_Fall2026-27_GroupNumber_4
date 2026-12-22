@@ -56,9 +56,17 @@ h3 {
     transition: opacity 0.2s ease;
 }
 
-.logout-button:hover {
-    background-color: grey;
-    color: white;
+#logout {
+    margin-left: auto;
+    background-color: #be3434;
+    color: #ffffff;
+    padding: 6px 14px;
+    border-radius: 4px;
+    text-decoration: none;
+}
+
+#logout:hover {
+    background-color: #b52b27;
 }
 
 /* Navigation */
