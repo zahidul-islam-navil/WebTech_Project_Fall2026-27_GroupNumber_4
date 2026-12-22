@@ -25,6 +25,7 @@ require_once __DIR__ . "/../../Controller/HR/LeaveController.php";
         <a href="hr_notice.php">Notices</a>
         <a href="hr_leave.php" class="active">Leave</a>
         <a href="hr_attendance.php">Attendance</a>
+         <a href="hr_requests.php">Requests</a>
           
        
       

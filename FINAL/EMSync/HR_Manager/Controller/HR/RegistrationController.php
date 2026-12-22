@@ -71,13 +71,14 @@ function validateDepartment($Department)
     {
         return "Department Is Required";
     }
-    if($Department != "Software Engineering" && $Department != "Human Resources" && $Department != "Finance" && $Department != "Marketing" && $Department != "Administration")
+    if($Department != "Software Engineering" &&
+       $Department != "DevOps" &&
+       $Department != "Software Quality Assurance")
     {
         return "Select a valid Department";
     }
     return "";
 }
-
 
 
 function validateGender($Gender)
