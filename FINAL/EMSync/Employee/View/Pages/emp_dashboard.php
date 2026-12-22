@@ -35,19 +35,38 @@ include "../../Controller/DashboardController.php";
             <div class="info-rows">
                 <div>
                     <h3>Today's Attendance</h3>
-                    <h2 id="dashboardAttendance">Not Checked In</h2>
+                    <h2>
+                        <?php
+                        if(!$TodayAttendance)
+                        {
+                            echo "Not Checked In";
+                        }
+                        else if($TodayAttendance["check_out"] != NULL)
+                        {
+                            echo "Checked Out";
+                        }
+                        else if($TodayAttendance["check_in"] != NULL)
+                        {
+                            echo "Checked In";
+                        }
+                        else
+                        {
+                            echo $TodayAttendance["status"];
+                        }
+                        ?>
+                    </h2>
                     <a href="emp_attendance.php">View Attendance</a>
                 </div>
 
                 <div>
                     <h3>Pending Leave Requests</h3>
-                    <h2>0 Requests</h2>
+                    <h2><?php echo $PendingLeaveCount; ?> Requests</h2>
                     <a href="emp_leave.php">View Leave</a>
                 </div>
 
                 <div>
                     <h3>Assigned Tasks</h3>
-                    <h2>3 Tasks</h2>
+                    <h2><?php echo $TaskCount; ?> Tasks</h2>
                     <a href="emp_tasks.php">View Tasks</a>
                 </div>
             </div>
@@ -59,11 +78,7 @@ include "../../Controller/DashboardController.php";
                 <p><b>Employee ID:</b> <?php echo htmlspecialchars($User["employee_id"]); ?></p>
                 <p><b>Department:</b> <?php echo htmlspecialchars($User["department"]); ?></p>
                 <p><b>Position:</b> <?php echo htmlspecialchars($User["position"]); ?></p>
-        
-                <div class="attendance-buttons">
-                    <button type="button" id="checkInButton" class="checkin-button">Check In</button>
-                    <button type="button" id="checkOutButton" class="checkout-button">Check Out</button>
-                </div>
+
             </div>
         
             <div class="employee-image">
@@ -85,16 +100,18 @@ include "../../Controller/DashboardController.php";
                     </tr>
                 </thead>
                 <tbody>
-                    <tr>
-                        <td>Check website forms</td>
-                        <td>20 Nov 2026</td>
-                        <td>In Progress</td>
-                    </tr>
-                    <tr>
-                        <td>Update employee information page</td>
-                        <td>24 Nov 2026</td>
-                        <td>Pending</td>
-                    </tr>
+                    <?php
+                    while($row = $Tasks->fetch_assoc())
+                    {
+                    ?>
+                        <tr>
+                            <td><?php echo htmlspecialchars($row["title"]); ?></td>
+                            <td><?php echo $row["deadline"]; ?></td>
+                            <td><?php echo $row["status"]; ?></td>
+                        </tr>
+                    <?php
+                    }
+                    ?>
                 </tbody>
             </table>
         </div>
@@ -104,10 +121,20 @@ include "../../Controller/DashboardController.php";
                 <h2>Latest Notice</h2>
                 <a href="emp_notices.php">View All</a>
             </div>
-
-            <p><b>Attendance Reminder</b></p>
-            <p>All employees are requested to check their attendance records by the end of November.</p>
-            <p class="subtext">HR Department - 15 Nov 2026</p>
+            <?php
+            if($LatestNotice)
+            {
+            ?>
+                <p><b><?php echo htmlspecialchars($LatestNotice["title"]); ?></b></p>
+                <p><?php echo htmlspecialchars($LatestNotice["description"]); ?></p>
+                <p class="subtext"><?php echo $LatestNotice["created_at"]; ?></p>
+            <?php
+            }
+            else
+            {
+                echo "No Notices Available";
+            }
+            ?>
         </div>
 
     </main>

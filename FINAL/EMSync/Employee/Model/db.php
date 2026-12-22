@@ -295,5 +295,22 @@ class Database{
     
         return $result;
     }
+    public function getPendingLeaveCount($EId)
+    {
+        $sql = "SELECT COUNT(*) AS total
+                FROM leave_requests
+                WHERE e_id = ? AND status = 'Pending'";
+    
+        $stmt = $this->conn->prepare($sql);
+        $stmt->bind_param("i", $EId);
+        $stmt->execute();
+    
+        $result = $stmt->get_result();
+        $row = $result->fetch_assoc();
+    
+        $stmt->close();
+    
+        return $row["total"];
+    }
 }
 ?>
