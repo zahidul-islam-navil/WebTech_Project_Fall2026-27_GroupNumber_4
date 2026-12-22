@@ -1,0 +1,159 @@
+<?php
+class Database{
+    private $host = "localhost";
+    private $user = "root";
+    private $pass = "";
+    private $dbname = "emsync";
+
+    private $conn;
+    public function __construct()
+    {
+       $this->conn = new mysqli($this->host, $this->user, $this->pass, $this->dbname);
+       if($this->conn->connect_error)
+        {
+            die("database connection failed" .$this->conn->connect_error);
+        }
+        $this->conn->set_charset("utf8mb4");
+    }
+    public function __destruct()
+    {
+        if($this->conn)
+            {
+                $this->conn->close();
+            }
+    }
+    public function userExist($employee_id, $email)
+    {
+        $sql = "SELECT id FROM employees WHERE employee_id = ? OR email = ?";
+        $stmt = $this->conn->prepare($sql);
+        $stmt->bind_param("ss", $employee_id, $email);
+        $stmt->execute();
+        $stmt->store_result();
+        $exist = $stmt->num_rows()>0;
+        $stmt->close();
+        return $exist;
+    }
+    public function emailExist($EmployeeId, $Email)
+    {
+        $sql = "SELECT id FROM employees
+                WHERE email = ? AND employee_id != ?";
+
+        $stmt = $this->conn->prepare($sql);
+        $stmt->bind_param("ss", $Email, $EmployeeId);
+        $stmt->execute();
+        $stmt->store_result();
+
+        $exist = $stmt->num_rows() > 0;
+
+        $stmt->close();
+        return $exist;
+    }
+
+    public function createuser($employee_id, $name, $email, $phone,
+                               $emergency_contact, $department, $position,
+                               $gender, $dob, $blood_group, $address,
+                               $password)
+    {
+        $hashpassword = password_hash($password, PASSWORD_DEFAULT);
+    
+        $sql = "INSERT INTO employees
+                (employee_id, name, email, phone, emergency_contact,
+                 department, position, gender, dob, blood_group,
+                 address, password)
+                VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)";
+    
+        $stmt = $this->conn->prepare($sql);
+    
+        $stmt->bind_param("ssssssssssss",
+                          $employee_id, $name, $email, $phone,
+                          $emergency_contact, $department, $position,
+                          $gender, $dob, $blood_group, $address,
+                          $hashpassword);
+    
+        $success = $stmt->execute();
+        $stmt->close();
+        return $success;
+    }
+
+    public function updateContact($EmployeeId, $Email, $Phone,
+                                  $Emergency, $Address)
+    {
+        $sql = "UPDATE employees SET
+                email = ?,
+                phone = ?,
+                emergency_contact = ?,
+                address = ?
+                WHERE employee_id = ?";
+
+        $stmt = $this->conn->prepare($sql);
+
+        $stmt->bind_param("sssss", $Email, $Phone,
+                          $Emergency, $Address, $EmployeeId);
+
+        $success = $stmt->execute();
+        $stmt->close();
+
+        return $success;
+    }    
+
+    public function loginUser($EmployeeId, $Password)
+    {
+        $sql = "SELECT id, name, employee_id, password FROM employees WHERE employee_id = ?";
+        $stmt = $this->conn->prepare($sql);
+        $stmt->bind_param("s",$EmployeeId);
+        $stmt->execute();
+        $result = $stmt->get_result();
+        $user = $result->fetch_assoc();
+        $stmt->close();
+        if($user && password_verify($Password, $user["password"]))
+            {
+                return $user;
+            }
+        return null;
+    }
+
+    public function changePassword($EmployeeId, $NewPassword)
+    {
+        $hashpassword = password_hash($NewPassword, PASSWORD_DEFAULT);
+    
+        $sql = "UPDATE employees SET password = ? WHERE employee_id = ?";
+    
+        $stmt = $this->conn->prepare($sql);
+        $stmt->bind_param("ss", $hashpassword, $EmployeeId);
+    
+        $success = $stmt->execute();
+        $stmt->close();
+    
+        return $success;
+    }
+
+    public function getEmployee($EmployeeId)
+    {
+        $sql = "SELECT name, employee_id, department, position,
+                       gender, dob, blood_group, email, phone,
+                       emergency_contact, address
+                FROM employees WHERE employee_id = ?";
+
+        $stmt = $this->conn->prepare($sql);
+        $stmt->bind_param("s", $EmployeeId);
+        $stmt->execute();
+        $result = $stmt->get_result();
+        $user = $result->fetch_assoc();
+        $stmt->close();
+
+        return $user;
+    }
+    
+    public function deleteEmployee($EmployeeId)
+    {
+        $sql = "DELETE FROM employees WHERE employee_id = ?";
+    
+        $stmt = $this->conn->prepare($sql);
+        $stmt->bind_param("s", $EmployeeId);
+        $success = $stmt->execute();
+        $stmt->close();
+    
+        return $success;
+    }
+}
+?>
