@@ -1,5 +1,5 @@
 <?php
-include "../../Controller/ProfileController.php";
+include "../../Controller/LeaveController.php";
 ?>
 <!DOCTYPE html>
 <html lang="en-us">
@@ -35,34 +35,34 @@ include "../../Controller/ProfileController.php";
 
         <div>
             <h2>Apply for Leave</h2>
-            <form id="leaveForm" onsubmit="return validateLeave()" onreset="clearLeaveErrors()" novalidate>
+            <form method="POST" action="" id="leaveForm" onsubmit="return validateLeave()" onreset="clearLeaveErrors()" novalidate>
 
                 <div class="field">
                     <label for="leaveType">Leave Type</label>
-                    <select id="leaveType">
+                    <select id="leaveType" name="leaveType">
                         <option value="">Choose leave type</option>
                         <option value="Casual Leave">Casual Leave</option>
-                        <option value="Sick Leave">Sick Leave</option>
-                        <option value="Annual Leave">Annual Leave</option>
+                        <option value="Medical Leave">Medical Leave</option>
+                        <option value="Vacation Leave">Vacation Leave</option>
                     </select>
                     <p id="leaveTypeError" class="error-message"></p>
                 </div>
             
                 <div class="field">
                     <label for="startDate">Start Date</label>
-                    <input type="date" id="startDate">
+                    <input type="date" id="startDate" name="startDate">
                     <p id="startDateError" class="error-message"></p>
                 </div>
             
                 <div class="field">
                     <label for="endDate">End Date</label>
-                    <input type="date" id="endDate">
+                    <input type="date" id="endDate" name="endDate">
                     <p id="endDateError" class="error-message"></p>
                 </div>
 
                 <div class="field">
                     <label for="leaveReason">Reason</label>
-                    <textarea id="leaveReason" rows="3" placeholder="Enter your reason"></textarea>
+                    <textarea id="leaveReason" name="reason" rows="3" placeholder="Enter your reason"></textarea>
                     <p id="leaveReasonError" class="error-message"></p>
                 </div>
             
@@ -89,12 +89,19 @@ include "../../Controller/ProfileController.php";
                     </tr>
                 </thead>
                 <tbody id="leaveHistory">
-                    <tr>
-                        <td>Casual Leave</td>
-                        <td>10 Nov 2026</td>
-                        <td>10 Nov 2026</td>
-                        <td>Approved</td>
-                    </tr>
+                    <?php
+                    while($row = $LeaveHistory->fetch_assoc())
+                    {
+                    ?>
+                        <tr>
+                            <td><?php echo $row["leave_type"]; ?></td>
+                            <td><?php echo $row["start_date"]; ?></td>
+                            <td><?php echo $row["end_date"]; ?></td>
+                            <td><?php echo $row["status"]; ?></td>
+                        </tr>
+                    <?php
+                    }
+                    ?>
                 </tbody>
             </table>
         </div>

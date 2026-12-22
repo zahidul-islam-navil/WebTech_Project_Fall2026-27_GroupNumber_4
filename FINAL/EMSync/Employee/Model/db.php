@@ -218,5 +218,38 @@ class Database{
     
         return $result;
     }
+
+    public function applyLeave($EId, $LeaveType, $StartDate, $EndDate, $Reason)
+    {
+        $sql = "INSERT INTO leave_requests
+                (e_id, leave_type, start_date, end_date, reason)
+                VALUES (?, ?, ?, ?, ?)";
+
+        $stmt = $this->conn->prepare($sql);
+        $stmt->bind_param("issss", $EId, $LeaveType,
+                          $StartDate, $EndDate, $Reason);
+
+        $success = $stmt->execute();
+        $stmt->close();
+
+        return $success;
+    }
+    
+    public function getLeaveHistory($EId)
+    {
+        $sql = "SELECT * FROM leave_requests
+                WHERE e_id = ?
+                ORDER BY created_at DESC";
+    
+        $stmt = $this->conn->prepare($sql);
+        $stmt->bind_param("i", $EId);
+        $stmt->execute();
+    
+        $result = $stmt->get_result();
+        $stmt->close();
+    
+        return $result;
+    }
+
 }
 ?>
