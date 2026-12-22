@@ -8,10 +8,10 @@ include __DIR__ . "/../../../Controller/HR/LoginController.php";
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>HR Login</title>
 
-    <link rel="stylesheet" href="../../Design/hr_css/hr_portal.css">
-    <link rel="stylesheet" href="../../Design/hr_css/hr_main.css">
-    <link rel="stylesheet" href="../../Design/common.css">
-    <script src="../../JS/hr_js/hr_portal.js" defer></script>
+    <link rel="stylesheet" href="../Design/hr_css/hr_portal.css">
+    <link rel="stylesheet" href="../Design/hr_css/hr_main.css">
+    <link rel="stylesheet" href="../Design/common.css">
+    <script src="../JS/hr_js/hr_portal.js" defer></script>
 </head>
 
 <body>
@@ -24,7 +24,7 @@ include __DIR__ . "/../../../Controller/HR/LoginController.php";
 
     <nav class="page_nav">
         <div class="nav_item">
-            <a href="../../../index.php">Home</a>
+            <a href="../../index.php">Home</a>
             <a href="hr_login.php" class="active">Login</a>
             <a href="hr_registration.php">Registration</a>
         </div>

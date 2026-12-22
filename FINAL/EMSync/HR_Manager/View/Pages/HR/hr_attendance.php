@@ -7,14 +7,14 @@ include "../../../Controller/HR/AttendanceController.php";
         <meta charset="UTF-8">
         <meta name="viewport" content="width=device-width, initial-scale=1.0">
         <title>Attendance Management - EMSync</title>
-         <link rel="stylesheet" href="../../Design/hr_css/hr_portal.css">
-        <link rel="stylesheet" href="../../Design/hr_css/hr_main.css">
+         <link rel="stylesheet" href="../Design/hr_css/hr_portal.css">
+        <link rel="stylesheet" href="../Design/hr_css/hr_main.css">
     </head>
     <body class="employee_page">
 
         <nav class="dashboard_nav">
                 <div class="dashboard_logo">
-    <img src="../../Images/ems-logo.jpg" alt="EMSync Logo">
+    <img src="../Images/ems-logo.jpg" alt="EMSync Logo">
 </div>
             <div class="dashboard_links">
                 <a href="hr_dashboard.php">Dashboard</a>

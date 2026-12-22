@@ -7,16 +7,16 @@ include __DIR__ . "/../../../Controller/HR/LeaveController.php";
         <meta charset="UTF-8">
         <meta name="viewport" content="width=device-width, initial-scale=1.0">
         <title>Leave Management - EMSync</title>
-        <link rel="stylesheet" href="../../Design/hr_css/hr_portal.css">
-        <link rel="stylesheet" href="../../Design/hr_css/hr_main.css">
-         <script src="../../JS/hr_js/hr_main.js" defer></script>
+        <link rel="stylesheet" href="../Design/hr_css/hr_portal.css">
+        <link rel="stylesheet" href="../Design/hr_css/hr_main.css">
+         <script src="../JS/hr_js/hr_main.js" defer></script>
     </head>
     <body class="employee_page">
 
 <nav class="dashboard_nav">
 
     <div class="dashboard_logo">
-        <img src="../../Images/ems-logo.jpg" alt="EMSync Logo">
+        <img src="../Images/ems-logo.jpg" alt="EMSync Logo">
     </div>
 
     <div class="dashboard_links">

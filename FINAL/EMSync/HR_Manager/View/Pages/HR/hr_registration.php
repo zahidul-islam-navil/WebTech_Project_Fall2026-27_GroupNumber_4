@@ -8,23 +8,23 @@ include __DIR__ . "/../../../Controller/HR/RegistrationController.php";
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Human Resource Registration</title>
 
-    <link rel="stylesheet" href="../../Design/hr_css/hr_portal.css">
-    <link rel="stylesheet" href="../../Design/hr_css/hr_main.css">
-    <script src="../../JS/hr_js/hr_portal.js" defer></script>
+    <link rel="stylesheet" href="../Design/hr_css/hr_portal.css">
+    <link rel="stylesheet" href="../Design/hr_css/hr_main.css">
+    <script src="../JS/hr_js/hr_portal.js" defer></script>
 </head>
 
 <body>
 
     <header class="pagehead">
         <div class="logo">
-            <img src="../../Images/ems-logo.jpg" alt="EMSync Logo">
+            <img src="../Images/ems-logo.jpg" alt="EMSync Logo">
             <h3>EMSync</h3>
         </div>
     </header>
 
     <nav class="page_nav">
         <div class="nav_item">
-            <a href="../../../index.php">Home</a>
+            <a href="../../index.php">Home</a>
             <a href="hr_login.php">Login</a>
             <a href="hr_registration.php" class="active">Registration</a>
         </div>
