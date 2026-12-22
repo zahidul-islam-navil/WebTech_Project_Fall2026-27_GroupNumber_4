@@ -99,18 +99,14 @@ include __DIR__ . "/../../Controller/HR/RegistrationController.php";
             <div class="field">
                 <label for="regDepartment">Department</label>
 
-                <select id="regDepartment" name="regDepartment">
+               <select id="regDepartment" name="regDepartment">
                     <option value="">Select Department</option>
 
                     <option value="Software Engineering" <?php if($Department == "Software Engineering") echo "selected"; ?>>Software Engineering</option>
 
-                    <option value="Human Resources" <?php if($Department == "Human Resources") echo "selected"; ?>>Human Resources</option>
+                    <option value="DevOps" <?php if($Department == "DevOps") echo "selected"; ?>>DevOps</option>
 
-                    <option value="Finance" <?php if($Department == "Finance") echo "selected"; ?>>Finance</option>
-
-                    <option value="Marketing" <?php if($Department == "Marketing") echo "selected"; ?>>Marketing</option>
-
-                    <option value="Administration" <?php if($Department == "Administration") echo "selected"; ?>>Administration</option>
+                    <option value="Software Quality Assurance" <?php if($Department == "Software Quality Assurance") echo "selected"; ?>>Software Quality Assurance</option>
                 </select>
 
                 <span id="regdepterr" class="err_msg">

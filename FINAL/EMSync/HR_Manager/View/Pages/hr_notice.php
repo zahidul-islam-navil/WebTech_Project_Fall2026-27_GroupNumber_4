@@ -24,6 +24,7 @@ include __DIR__ . "/../../Controller/HR/NoticeController.php";
                 <a href="hr_notice.php" class="active">Notices</a>
                 <a href="hr_leave.php">Leave</a>
                 <a href="hr_attendance.php">Attendance</a>
+                 <a href="hr_requests.php">Requests</a>
                
                 
                 
