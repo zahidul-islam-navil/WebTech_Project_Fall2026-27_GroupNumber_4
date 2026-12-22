@@ -179,6 +179,23 @@ $ConfirmPasswordError = "";
 $ResultText = "";
 
 
+if(isset($_POST["checkUser"]))
+    {
+       $UserName = trim($_POST["username"] ?? "");
+       $UserNameError = validateUserName($UserName);
+       if($UserNameError=="")
+        {
+             $db = new Database();
+            if($db->userExist($UserName, ""))
+                {
+                    $UserNameError ="UserName Exist";
+                }
+        }
+        echo $UserNameError =="" ? "<span class= 'success'> User Name Available  </span>" :$UserNameError;
+        exit(); 
+
+    }
+
 if (($_SERVER["REQUEST_METHOD"] ?? "") == "POST")
 {
     $Name = trim($_POST["FullName"] ?? "");
