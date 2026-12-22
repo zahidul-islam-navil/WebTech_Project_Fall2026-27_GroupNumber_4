@@ -283,6 +283,24 @@ fieldset h3 {
     border-bottom: 2px solid #dce8ec;
 }
 
+#dlt {
+    display: block;
+    margin: 0 auto;
+    background-color: #be3434;
+    color: white ;
+    border: none ;
+    padding: 10px 20px;
+    font-size: 14px;
+    font-weight: 600;
+    border-radius: 5px;
+    cursor: pointer;
+    transition: opacity 0.2s ease;
+}
+
+#dlt:hover {
+    opacity: 0.8 ;
+}
+
 .error {
     color: #be3434;
     font-size: 14px;

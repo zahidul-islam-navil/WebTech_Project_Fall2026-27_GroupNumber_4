@@ -13,19 +13,17 @@ class Database
     // Connect to the database
     public function __construct()
     {
-        $this->conn = new mysqli(
-            $this->host,
-            $this->user,
-            $this->pass,
-            $this->dbname
-        );
-
-        if ($this->conn->connect_error)
+        try
         {
-            die("Database connection failed: " . $this->conn->connect_error);
+            $this->conn = new mysqli($this->host, $this->user, $this->pass, $this->dbname);
+            $this->conn->set_charset("utf8mb4");
         }
-
-        $this->conn->set_charset("utf8mb4");
+        catch (mysqli_sql_exception $e)
+        {
+            // Keep the details in the server log, not on the user's screen
+            error_log("Database connection failed: " . $e->getMessage());
+            die("Database connection failed. Please try again later.");
+        }
     }
 
 
@@ -56,35 +54,72 @@ class Database
         return $exist;
     }
 
+    public function usernameExists($username)
+    {
+        $sql = "SELECT d_id FROM dept_manager WHERE username = ?";
+
+        $stmt = $this->conn->prepare($sql);
+        $stmt->bind_param("s", $username);
+        $stmt->execute();
+        $stmt->store_result();
+
+        $exists = $stmt->num_rows > 0;
+
+        $stmt->close();
+
+        return $exists;
+    }
+
 
     // Insert a new user
     public function createuser($name, $email, $phone, $gender, $dept, $username, $password)
-{
-    $hashpassword = password_hash($password, PASSWORD_DEFAULT);
+    {
+        $hashpassword = password_hash($password, PASSWORD_DEFAULT);
 
-    $sql = "INSERT INTO dept_manager
-            (name, email, phone, gender, dept, username, password)
-            VALUES (?, ?, ?, ?, ?, ?, ?)";
+        $sql = "INSERT INTO dept_manager
+                (name, email, phone, gender, dept, username, password)
+                VALUES (?, ?, ?, ?, ?, ?, ?)";
 
-    $stmt = $this->conn->prepare($sql);
+        $stmt = $this->conn->prepare($sql);
 
-    $stmt->bind_param(
-        "sssssss",
-        $name,
-        $email,
-        $phone,
-        $gender,
-        $dept,
-        $username,
-        $hashpassword
-    );
+        $stmt->bind_param(
+            "sssssss",
+            $name,
+            $email,
+            $phone,
+            $gender,
+            $dept,
+            $username,
+            $hashpassword
+        );
 
-    $success = $stmt->execute();
-    $stmt->close();
+        $success = $stmt->execute();
+        $stmt->close();
 
-    return $success;
-}
+        return $success;
+    }
 
+
+    public function deleteEmployee($UserName)
+    {
+        $sql = "DELETE FROM dept_manager WHERE username = ?";
+    
+        try
+        {
+            $stmt = $this->conn->prepare($sql);
+            $stmt->bind_param("s", $UserName);
+            $success = $stmt->execute();
+            $stmt->close();
+        }
+        catch (mysqli_sql_exception $e)
+        {
+            // Fails when tasks or hiring requests still refer to this manager
+            error_log("Manager deletion failed: " . $e->getMessage());
+            return false;
+        }
+    
+        return $success;
+    }
 
     // Check the username and password
     public function loginUser($UserName, $Password)
@@ -327,6 +362,11 @@ class Database
     // Approve or reject a pending leave request
     public function updateLeaveStatus($leaveId, $decision, $dept)
     {
+        if (!in_array($decision, array("Approved", "Rejected"), true))
+        {
+            return false;
+        }
+
         $sql = "UPDATE leave_requests
                 INNER JOIN employees
                     ON leave_requests.e_id = employees.e_id
@@ -359,6 +399,17 @@ class Database
         while ($row = $result->fetch_assoc()) { $taskList[] = $row; }
         $stmt->close();
         return $taskList;
+    }
+
+    // Update the status of a task that belongs to this manager
+    public function updateManagerTaskStatus($taskId, $status, $managerId)
+    {
+        $sql = "UPDATE manager_tasks SET status = ? WHERE task_id = ? AND d_id = ?";
+        $stmt = $this->conn->prepare($sql);
+        $stmt->bind_param("sii", $status, $taskId, $managerId);
+        $success = $stmt->execute();
+        $stmt->close();
+        return $success;
     }
 
     // Get employees in the department
@@ -413,7 +464,7 @@ class Database
         return $progressList;
     }
 
-    // Replace any existing createHRRequest method; do not keep both versions.
+    // Send a hiring or transfer request to the department's HR manager
     public function createHRRequest($managerId, $requestType, $role, $description)
     {
         if (!in_array($requestType, array("New Hire", "Transfer"), true))

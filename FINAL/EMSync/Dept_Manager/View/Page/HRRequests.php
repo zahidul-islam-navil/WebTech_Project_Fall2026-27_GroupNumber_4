@@ -10,7 +10,7 @@ include "../../Controller/HRRequestsController.php";
 
     <title>HR Requests - Department Manager</title>
 
-    <link rel="stylesheet" href="../Design/Profile.css">
+    <link rel="stylesheet" href="../design/Profile.css">
 </head>
 
 <body class="team-lead">

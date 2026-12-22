@@ -120,6 +120,10 @@ label {
     color: #0f172a;
 }
 
+#userresponse .success {
+    color: green;
+}
+
 /* Form Inputs & Select */
 input[type="text"],
 input[type="email"],

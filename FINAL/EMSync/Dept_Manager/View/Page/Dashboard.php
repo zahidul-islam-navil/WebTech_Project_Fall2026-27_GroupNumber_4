@@ -10,7 +10,7 @@ include "../../Controller/DashboardController.php";
 
     <title>Dashboard - Department Manager</title>
 
-    <link rel="stylesheet" href="../Design/Dashboard.css">
+    <link rel="stylesheet" href="../design/Dashboard.css">
     <script src="../../Controller/dashboard.js" defer></script>
 </head>
 
@@ -23,7 +23,7 @@ include "../../Controller/DashboardController.php";
                  height="50"
                  width="50">
 
-            <h3>EMSync</h3>
+            <h3>EMSync (Employee Management System)</h3>
         </div>
 
         <a href="../../Controller/LogoutController.php" class="logout-button">

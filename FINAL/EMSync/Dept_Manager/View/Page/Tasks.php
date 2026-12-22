@@ -10,7 +10,7 @@ include "../../Controller/TaskController.php";
 
     <title>Task Board - Department Manager</title>
 
-    <link rel="stylesheet" href="../Design/Profile.css">
+    <link rel="stylesheet" href="../design/Profile.css">
 </head>
 
 <body class="team-lead">
@@ -51,7 +51,9 @@ include "../../Controller/TaskController.php";
                         <th>Task Title</th>
                         <th>Priority</th>
                         <th>Due Date</th>
-                        <th>Status</th>
+                        <th>Current Status</th>
+                        <th>Change Status</th>
+                        <th>Action</th>
                     </tr>
 
                     <?php if (!empty($taskList)) { ?>
@@ -77,17 +79,40 @@ include "../../Controller/TaskController.php";
                                 <td>
                                     <?php echo htmlspecialchars($task["status"]); ?>
                                 </td>
+
+                                <td>
+                                    <select name="status"
+                                            form="status-<?php echo htmlspecialchars($task["id"]); ?>"
+                                            aria-label="New status of task <?php echo htmlspecialchars($task["id"]); ?>">
+                                        <?php foreach ($statusList as $status) { ?>
+                                            <option value="<?php echo htmlspecialchars($status); ?>"
+                                                <?php if ($task["status"] === $status) echo "selected"; ?>>
+                                                <?php echo htmlspecialchars($status); ?>
+                                            </option>
+                                        <?php } ?>
+                                    </select>
+                                </td>
+
+                                <td>
+                                    <form method="post" action="" id="status-<?php echo htmlspecialchars($task["id"]); ?>">
+                                        <input type="hidden" name="csrf_token" value="<?php echo htmlspecialchars($_SESSION["task_token"]); ?>">
+                                        <input type="hidden" name="task_id" value="<?php echo htmlspecialchars($task["id"]); ?>">
+                                        <input type="submit" name="updateStatus" value="Update">
+                                    </form>
+                                </td>
                             </tr>
                         <?php } ?>
 
                     <?php } else { ?>
 
                         <tr>
-                            <td colspan="5">No tasks available.</td>
+                            <td colspan="7">No tasks available.</td>
                         </tr>
 
                     <?php } ?>
                 </table>
+
+                <p><?php echo htmlspecialchars($StatusMessage); ?></p>
             </fieldset>
 
         </div>
