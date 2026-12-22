@@ -64,6 +64,8 @@ include "../../Controller/AttendanceController.php";
                     <button type="submit" name="checkOut" class="checkout-button">Check Out</button>
                 </div>
             </form>
+            <p class="success-message"><?php echo $Success; ?></p>
+            <p class="error-message"><?php echo $Error; ?></p>
             
         </div>
 

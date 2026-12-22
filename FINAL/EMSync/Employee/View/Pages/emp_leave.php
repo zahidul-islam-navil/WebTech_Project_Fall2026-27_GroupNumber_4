@@ -66,7 +66,8 @@ include "../../Controller/LeaveController.php";
                     <p id="leaveReasonError" class="error-message"></p>
                 </div>
             
-                <p id="leaveMessage"></p>
+                <p id="leaveMessage" class="success-message"><?php echo $Success; ?></p>
+                <p class="error-message"><?php echo $Error; ?></p>
             
                 <div class="leave-buttons">
                     <button type="submit">Submit Request</button>

@@ -33,6 +33,9 @@ include "../../Controller/TaskController.php";
 
     <main>
         <h2>Assigned Tasks</h2>
+        <p class="success-message"><?php echo $Success; ?></p>
+        <p class="error-message"><?php echo $Error; ?></p>
+
         <table>
             <thead>
                 <tr>
