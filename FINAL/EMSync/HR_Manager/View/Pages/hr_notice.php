@@ -38,6 +38,8 @@ include __DIR__ . "/../../Controller/HR/NoticeController.php";
                 <h2>Notice Management</h2>
 
                 <form method="post" action="">
+                    <input type="hidden" name="notice_token"
+                     value="<?php echo htmlspecialchars($_SESSION["notice_token"]); ?>">
 
                     <div class="field">
                         <label for="noticeTitle">Notice Title</label>
