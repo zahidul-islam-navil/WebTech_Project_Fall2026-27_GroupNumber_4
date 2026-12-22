@@ -24,7 +24,7 @@ include __DIR__ . "/../../Controller/HR/EmployeeController.php";
                 <a href="hr_leave.php">Leave</a>
                 <a href="hr_attendance.php">Attendance</a>
                   
-                <a href="hr_recruitment.php">Recruitment</a>
+                
                  
             </div>
             <div class="dashboard_logout">
@@ -47,6 +47,7 @@ include __DIR__ . "/../../Controller/HR/EmployeeController.php";
                                 <th>Full Name</th>
                                 <th>Department</th>
                                 <th>Position</th>
+                                <th>Action</th>
                             </tr>
                         </thead>
                        <tbody>
@@ -56,19 +57,49 @@ include __DIR__ . "/../../Controller/HR/EmployeeController.php";
             <td><?php echo htmlspecialchars($employee["name"]); ?></td>
             <td><?php echo htmlspecialchars($employee["department"]); ?></td>
             <td><?php echo htmlspecialchars($employee["position"]); ?></td>
-        </tr>
-    <?php } ?>
-</tbody>
+            <td>
+    <a href="hr_employee.php?edit=<?php echo urlencode($employee["employee_id"]); ?>">
+        Edit
+    </a>
+
+    <form method="post" action="hr_employee.php"
+          onsubmit="return confirm('Are you sure you want to delete this employee?');">
+
+        <input type="hidden" name="employee_token"
+               value="<?php echo htmlspecialchars($_SESSION["employee_token"]); ?>">
+
+        <input type="hidden" name="empid"
+               value="<?php echo htmlspecialchars($employee["employee_id"]); ?>">
+
+        <input type="hidden" name="action" value="delete">
+
+        <button type="submit">Delete</button>
+
+            </form>
+            </td>
+              </tr>
+            <?php } ?>
+            </tbody>
                     </table>
                 </div>
                 <div class="employee_form" id="employeeForm">
-                    <h2 id="employeeFormTitle">Add Employee</h2>
+                    <h2 id="employeeFormTitle">
+                     <?php echo $EditMode ? "Edit Employee" : "Add Employee"; ?>
+                    </h2>
 
-                    <form method="post" action="">
+                   <form method="post" action="hr_employee.php">
 
+    <input type="hidden" name="employee_token"
+           value="<?php echo htmlspecialchars($_SESSION["employee_token"]); ?>">
+
+    <input type="hidden" name="action"
+           value="<?php echo $EditMode ? "update" : "create"; ?>">
                         <div class="field">
                             <label for="empid">Employee ID</label>
-                            <input type="text" id="empid" name="empid" placeholder="EMP-104" value="<?php echo htmlspecialchars($EmployeeID); ?>">
+                           <input type="text" id="empid" name="empid"
+       placeholder="EMP-104"
+       value="<?php echo htmlspecialchars($EmployeeID); ?>"
+       <?php if($EditMode) echo "readonly"; ?>>
                             <span class="error">
                                 <?php echo $EmployeeIDError; ?>
                             </span>
@@ -78,7 +109,7 @@ include __DIR__ . "/../../Controller/HR/EmployeeController.php";
                             <label for="empname">Full Name</label>
                             <input type="text" id="empname" name="empname" placeholder="Enter full name" value="<?php echo htmlspecialchars($Name); ?>">
                             <span class="error">
-                                <?php echo $NameError; ?>
+                                <?php echo htmlspecialchars($NameError); ?>
                             </span>
                         </div>
 
@@ -103,11 +134,104 @@ include __DIR__ . "/../../Controller/HR/EmployeeController.php";
                                 <?php echo $PositionError; ?>
                             </span>
                         </div>
-                        <div class="form_btn">
-                        <button type="submit">Validate Employee</button>
-                            <button type="reset">Reset</button>
-                        </div>
-                        <p class="success"><?php echo $Message; ?></p>
+                        <?php if(!$EditMode) { ?>
+
+    <div class="field">
+        <label for="email">Email</label>
+        <input type="email" id="email" name="email"
+               value="<?php echo htmlspecialchars($Email); ?>"
+               required>
+    </div>
+
+    <div class="field">
+        <label for="phone">Phone</label>
+        <input type="tel" id="phone" name="phone"
+               value="<?php echo htmlspecialchars($Phone); ?>"
+               required>
+    </div>
+
+    <div class="field">
+        <label for="emergency_contact">Emergency Contact</label>
+        <input type="tel" id="emergency_contact"
+               name="emergency_contact"
+               value="<?php echo htmlspecialchars($Emergency); ?>"
+               required>
+    </div>
+
+    <div class="field">
+        <label for="gender">Gender</label>
+        <select id="gender" name="gender" required>
+            <option value="">Select Gender</option>
+            <option value="Male" <?php if($Gender == "Male") echo "selected"; ?>>Male</option>
+            <option value="Female" <?php if($Gender == "Female") echo "selected"; ?>>Female</option>
+            <option value="Other" <?php if($Gender == "Other") echo "selected"; ?>>Other</option>
+        </select>
+    </div>
+
+    <div class="field">
+        <label for="dob">Date of Birth</label>
+        <input type="date" id="dob" name="dob"
+               value="<?php echo htmlspecialchars($DOB); ?>"
+               required>
+    </div>
+
+    <div class="field">
+        <label for="blood_group">Blood Group</label>
+        <select id="blood_group" name="blood_group" required>
+
+            <option value="">Select Blood Group</option>
+
+            <?php
+            $BloodGroups = array("A+", "A-", "B+", "B-",
+                                 "AB+", "AB-", "O+", "O-");
+
+            foreach($BloodGroups as $Group)
+            {
+            ?>
+                <option value="<?php echo $Group; ?>"
+                    <?php if($BloodGroup == $Group) echo "selected"; ?>>
+                    <?php echo $Group; ?>
+                </option>
+            <?php } ?>
+
+        </select>
+    </div>
+
+    <div class="field">
+        <label for="address">Address</label>
+        <textarea id="address" name="address"
+                  required><?php echo htmlspecialchars($Address); ?></textarea>
+    </div>
+
+    <div class="field">
+        <label for="password">Password</label>
+        <input type="password" id="password" name="password"
+               minlength="8" autocomplete="new-password" required>
+    </div>
+
+          <?php } ?>
+          
+                     <div class="form_btn">
+
+    <button type="submit">
+        <?php echo $EditMode ? "Update Employee" : "Add Employee"; ?>
+    </button>
+
+    <?php if($EditMode) { ?>
+
+        <a href="hr_employee.php">Cancel</a>
+
+    <?php } else { ?>
+
+        <button type="reset">Reset</button>
+
+    <?php } ?>
+
+</div>
+
+<p class="success">
+    <?php echo htmlspecialchars($Message); ?>
+</p>
                     </form>
                 </div>
             </fieldset>

@@ -1,5 +1,5 @@
 <?php
-include "../../Controller/HR/NoticeController.php";
+include __DIR__ . "/../../Controller/HR/NoticeController.php";
 ?>
 
 <!DOCTYPE html>
@@ -25,7 +25,7 @@ include "../../Controller/HR/NoticeController.php";
                 <a href="hr_leave.php">Leave</a>
                 <a href="hr_attendance.php">Attendance</a>
                
-                <a href="hr_recruitment.php">Recruitment</a>
+                
                 
             </div>
             <div class="dashboard_logout">
@@ -55,7 +55,7 @@ include "../../Controller/HR/NoticeController.php";
                         </span>
                     </div>
                     <div class="form_btn">
-                        <button type="submit">Validate Notice</button>
+                        <button type="submit">Publish Notice</button>
                         <button type="reset" class="reset-button">Reset</button>
                     </div>
                     <p class="success"><?php echo $Message; ?></p>
@@ -72,25 +72,32 @@ include "../../Controller/HR/NoticeController.php";
                                     <th>Notice Description</th>
                                 </tr>
                             </thead>
-                            <tbody>
-                                <?php if($Message != "") { ?>
+                            
+                           <tbody>
+
+                            <?php while($notice = $Notices->fetch_assoc()) { ?>
 
                                 <tr>
-                                    <td><?php echo htmlspecialchars($Title); ?></td>
-                                    <td><?php echo htmlspecialchars($Description); ?></td>
+                                    <td>
+                                        <?php echo htmlspecialchars($notice["title"]); ?>
+                                    </td>
+
+                                    <td>
+                                        <?php echo htmlspecialchars($notice["description"]); ?>
+                                    </td>
                                 </tr>
-                                <?php } ?>
+
+                            <?php } ?>
+
+                            <?php if($Notices->num_rows == 0) { ?>
 
                                 <tr>
-                                    <td>Monthly Staff Meeting</td>
-                                    <td>All employees are requested to attend the monthly staff meeting on Thursday.</td>
+                                    <td colspan="2">No notices published yet.</td>
                                 </tr>
 
-                                <tr>
-                                    <td>Office Holiday</td>
-                                    <td>The office will remain closed on Friday due to a public holiday.</td>
-                                </tr>
-                            </tbody>
+                            <?php } ?>
+
+                        </tbody>
                         </table>
                     </div>
                 </div>

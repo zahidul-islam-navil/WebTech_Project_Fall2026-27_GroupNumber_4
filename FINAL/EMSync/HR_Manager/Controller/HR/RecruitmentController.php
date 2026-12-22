@@ -9,69 +9,68 @@ if(!isset($_SESSION["employee_id"]) ||
 }
 
 require_once __DIR__ . "/../../Model/db.php";
-function validateCandidate1($Candidate1)
+
+$db = new Database();
+
+$HrId = (int)$_SESSION["hr_id"];
+
+if(!isset($_SESSION["hiring_token"]))
 {
-    if($Candidate1 == "")
+    $_SESSION["hiring_token"] = bin2hex(random_bytes(32));
+}
+
+function validateDecision($Decision)
+{
+    if($Decision == "")
     {
-        return "Candidate1 Is Required";
+        return "Decision Is Required";
     }
-    if($Candidate1 != "Interview" && $Candidate1 != "Shortlisted" && $Candidate1 != "Hired" && $Candidate1 != "Rejected")
+
+    if($Decision != "Approved" && $Decision != "Rejected")
     {
-        return "Select a valid Candidate1";
+        return "Select a valid Decision";
     }
+
     return "";
 }
 
-function validateCandidate2($Candidate2)
-{
-    if($Candidate2 == "")
-    {
-        return "Candidate2 Is Required";
-    }
-    if($Candidate2 != "Interview" && $Candidate2 != "Shortlisted" && $Candidate2 != "Hired" && $Candidate2 != "Rejected")
-    {
-        return "Select a valid Candidate2";
-    }
-    return "";
-}
-
-function validateCandidate3($Candidate3)
-{
-    if($Candidate3 == "")
-    {
-        return "Candidate3 Is Required";
-    }
-    if($Candidate3 != "Interview" && $Candidate3 != "Shortlisted" && $Candidate3 != "Hired" && $Candidate3 != "Rejected")
-    {
-        return "Select a valid Candidate3";
-    }
-    return "";
-}
-
-$Candidate1 = "Shortlisted";
-$Candidate2 = "Shortlisted";
-$Candidate3 = "Interview";
-
-$Candidate1Error = "";
-$Candidate2Error = "";
-$Candidate3Error = "";
+$DecisionError = "";
 $Message = "";
 
 if(($_SERVER["REQUEST_METHOD"] ?? "") == "POST")
 {
-    $Candidate1 = trim($_POST["candidate1"] ?? "");
-    $Candidate2 = trim($_POST["candidate2"] ?? "");
-    $Candidate3 = trim($_POST["candidate3"] ?? "");
+    $Token = $_POST["hiring_token"] ?? "";
 
-    $Candidate1Error = validateCandidate1($Candidate1);
-    $Candidate2Error = validateCandidate2($Candidate2);
-    $Candidate3Error = validateCandidate3($Candidate3);
-
-    if($Candidate1Error == "" &&
-       $Candidate2Error == "" &&
-       $Candidate3Error == "")
+    if(!is_string($Token) ||
+       !hash_equals($_SESSION["hiring_token"], $Token))
     {
-        $Message = "Recruitment validation successful";
+        http_response_code(403);
+        exit("Invalid form request");
+    }
+
+    $RequestId = (int)($_POST["request_id"] ?? 0);
+    $Decision = trim($_POST["decision"] ?? "");
+    $Response = trim($_POST["response"] ?? "");
+
+    $DecisionError = validateDecision($Decision);
+
+    if($RequestId <= 0)
+    {
+        $Message = "Invalid hiring request";
+    }
+    else if($DecisionError == "")
+    {
+        if($db->updateHiringStatus($RequestId, $Decision,
+                                   $Response, $HrId))
+        {
+            $Message = "Hiring request updated successfully";
+        }
+        else
+        {
+            $Message = "Unable to update hiring request";
+        }
     }
 }
+
+$Requests = $db->getHiringRequests($HrId);
 ?>
