@@ -272,15 +272,28 @@ class Database{
         $sql = "UPDATE employee_tasks
                 SET status = ?
                 WHERE subtask_id = ? AND e_id = ?";
-    
+
         $stmt = $this->conn->prepare($sql);
         $stmt->bind_param("sii", $Status, $SubtaskId, $EId);
-    
+
         $success = $stmt->execute();
         $stmt->close();
-    
+
         return $success;
     }
-
+    public function getNotices()
+    {
+        $sql = "SELECT title, description, created_at
+                FROM notices
+                ORDER BY created_at DESC";
+    
+        $stmt = $this->conn->prepare($sql);
+        $stmt->execute();
+    
+        $result = $stmt->get_result();
+        $stmt->close();
+    
+        return $result;
+    }
 }
 ?>

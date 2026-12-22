@@ -1,5 +1,5 @@
 <?php
-include "../../Controller/ProfileController.php";
+include "../../Controller/NoticeController.php";
 ?>
 <!DOCTYPE html>
 <html lang="en-us">
@@ -30,26 +30,22 @@ include "../../Controller/ProfileController.php";
             <a href="emp_profile.php">My Profile</a>
         </div>
     </nav>
-
+    
     <main>
-
         <div>
-
-            <div class="notice">
-                <h2 id="notice1Title">Attendance Reminder</h2>
-                <p>All employees are requested to check their attendance records by the end of November.</p>
-                <p class="subtext">HR Department - 15 Nov 2026</p>
-            </div>
-
-            <div class="notice">
-                <h2 id="notice2Title">Team Meeting</h2>
-                <p>A department meeting is scheduled for Wednesday afternoon.</p>
-                <p class="subtext">HR Department - 12 Nov 2026</p>
-            </div>
-
+            <?php
+            while($row = $Notices->fetch_assoc())
+            {
+            ?>
+                <div class="notice">
+                    <h2><?php echo htmlspecialchars($row["title"]); ?></h2>
+                    <p><?php echo htmlspecialchars($row["description"]); ?></p>
+                    <p class="subtext"><?php echo $row["created_at"]; ?></p>
+                </div>
+            <?php
+            }
+            ?>
         </div>
-
     </main>
-
 </body>
 </html>
