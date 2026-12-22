@@ -1,27 +1,9 @@
-// Check the unique registration fields without reloading the page.
-
-let uniqueFields = {
-    UserName: { input: "Username", error: "UserError" },
-    NidNumber: { input: "NidNumber", error: "NidError" },
-    WorkEmail: { input: "WorkEmail", error: "EmailError" }
-};
-
-
-function checkUnique(field)
+function checkUnique(field, inputID, errorID)
 {
-    let item = uniqueFields[field];
-    let input = document.getElementById(item.input);
-    let response = document.getElementById(item.error);
+    let input = document.getElementById(inputID);
+    let response = document.getElementById(errorID);
     let value = input.value.trim();
     let secret = document.getElementById("SecretCode").value;
-
-    clearTimeout(item.timer);
-
-    if(item.request)
-    {
-        item.request.abort();
-        item.request = null;
-    }
 
     response.textContent = "";
 
@@ -40,59 +22,48 @@ function checkUnique(field)
         return;
     }
 
-    item.timer = setTimeout(function()
+    let xhttp = new XMLHttpRequest();
+
+    xhttp.onreadystatechange = function()
     {
-        let xhttp = new XMLHttpRequest();
-        item.request = xhttp;
-
-        xhttp.onreadystatechange = function()
+        if(this.readyState == 4)
         {
-            if(this.readyState == 4 && item.request === xhttp &&
-               input.value.trim() == value &&
-               (field == "UserName" || document.getElementById("SecretCode").value == secret))
+            // Ignore a response if the field has changed.
+            if(input.value.trim() != value ||
+               (field != "UserName" && document.getElementById("SecretCode").value != secret))
             {
-                if(this.status == 200)
-                {
-                    response.textContent = this.responseText;
-                }
-                else if(this.status != 403 && this.status != 0)
-                {
-                    response.textContent = "Unable to check this field. Please try again.";
-                }
-
-                item.request = null;
+                return;
             }
-        };
 
-        xhttp.open("POST", "../../Controller/AdminRegistrationController.php", true);
-        xhttp.setRequestHeader("Content-Type", "application/x-www-form-urlencoded");
-        xhttp.send("checkUnique=1&field=" + encodeURIComponent(field) +
-                   "&value=" + encodeURIComponent(value) +
-                   (field == "UserName" ? "" : "&SecretCode=" + encodeURIComponent(secret)));
-    }, 300);
+            if(this.status == 200)
+            {
+                response.textContent = this.responseText;
+            }
+            else if(this.status != 403)
+            {
+                response.textContent = "Unable to check this field. Please try again.";
+            }
+        }
+    };
+
+    xhttp.open("POST", "../../Controller/AdminRegistrationController.php", true);
+    xhttp.setRequestHeader("Content-Type", "application/x-www-form-urlencoded");
+    xhttp.send("checkUnique=1&field=" + encodeURIComponent(field) +
+               "&value=" + encodeURIComponent(value) +
+               "&SecretCode=" + encodeURIComponent(field == "UserName" ? "" : secret));
 }
 
 
 function checkPrivateFields()
 {
-    checkUnique("NidNumber");
-    checkUnique("WorkEmail");
+    checkUnique("NidNumber", "NidNumber", "NidError");
+    checkUnique("WorkEmail", "WorkEmail", "EmailError");
 }
 
 
-document.getElementById("adminRegisterForm").addEventListener("reset", function()
+function clearUniqueErrors()
 {
-    for(let field in uniqueFields)
-    {
-        let item = uniqueFields[field];
-        clearTimeout(item.timer);
-
-        if(item.request)
-        {
-            item.request.abort();
-            item.request = null;
-        }
-
-        document.getElementById(item.error).textContent = "";
-    }
-});
+    document.getElementById("UserError").textContent = "";
+    document.getElementById("NidError").textContent = "";
+    document.getElementById("EmailError").textContent = "";
+}
