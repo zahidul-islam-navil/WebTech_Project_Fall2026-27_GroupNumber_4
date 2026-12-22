@@ -30,7 +30,7 @@
         <div class="portal-box">
             <img src="index/Images/manager.png" class="role-icon">
             <h2>Department Manager</h2>
-            <a href="Dept/View/Pages/dept-manager-register.php" id="dept-portal-button" class="portal-button">Portal</a>
+            <a href="Dept_Manager/View/Page/Login.php" id="dept-portal-button" class="portal-button">Portal</a>
         </div>
 
         <div class="portal-box">
