@@ -1,5 +1,5 @@
 <?php
-include __DIR__ . "/../../../Controller/HR/LeaveController.php";
+include __DIR__ . "/../../Controller/HR/LeaveController.php";
 ?>
 <!DOCTYPE html>
 <html lang="en">
@@ -31,7 +31,7 @@ include __DIR__ . "/../../../Controller/HR/LeaveController.php";
     </div>
 
     <div class="dashboard_logout">
-        <a href="hr_login.php">Logout</a>
+        <a href="hr_logout.php">Logout</a>
     </div>
 
 </nav>

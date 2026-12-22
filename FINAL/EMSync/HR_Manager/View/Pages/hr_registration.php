@@ -1,5 +1,5 @@
 <?php
-include __DIR__ . "/../../../Controller/HR/RegistrationController.php";
+include __DIR__ . "/../../Controller/HR/RegistrationController.php";
 ?>
 <!DOCTYPE html>
 <html lang="en-US">
@@ -24,7 +24,7 @@ include __DIR__ . "/../../../Controller/HR/RegistrationController.php";
 
     <nav class="page_nav">
         <div class="nav_item">
-            <a href="../../index.php">Home</a>
+            <a href="../../../index.php">Home</a>
             <a href="hr_login.php">Login</a>
             <a href="hr_registration.php" class="active">Registration</a>
         </div>

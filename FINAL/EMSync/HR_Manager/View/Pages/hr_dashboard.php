@@ -1,7 +1,7 @@
 <?php
 session_start();
 
-require_once __DIR__ . "/../../../Model/db.php";
+require_once __DIR__ . "/../../Model/db.php";
 
 if(!isset($_SESSION["employee_id"]) || !isset($_SESSION["hr_id"]))
 {
@@ -55,7 +55,7 @@ if(!$user)
             <fieldset class="dashboard_fieldset">
                 <div class="hr_profile">
                     <div class="profile_image">
-                        <img src="../../Images/HR.jpg" alt="HR Profile Picture">
+                        <img src="../Images/HR.jpg" alt="HR Profile Picture">
                     </div>
                  <div class="profile_info">
     <h2>Welcome! <?php echo htmlspecialchars($user["name"]); ?></h2>

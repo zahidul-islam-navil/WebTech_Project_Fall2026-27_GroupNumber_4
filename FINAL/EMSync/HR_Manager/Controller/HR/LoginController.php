@@ -60,7 +60,7 @@ if(($_SERVER["REQUEST_METHOD"] ?? "") == "POST")
     session_regenerate_id(true);
 
     $_SESSION["hr_id"] = (int)$user["id"];
-    $_SESSION["hr_id"] = (int)$user["id"];
+     
     $_SESSION["employee_id"] = $user["employee_id"];
     $_SESSION["name"] = $user["name"];
     

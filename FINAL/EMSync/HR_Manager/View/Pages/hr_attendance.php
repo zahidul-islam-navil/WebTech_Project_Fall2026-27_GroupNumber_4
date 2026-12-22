@@ -1,5 +1,5 @@
 <?php
-include "../../../Controller/HR/AttendanceController.php";
+include "../../Controller/HR/AttendanceController.php";
 ?>
 <!DOCTYPE html>
 <html lang="en">
@@ -27,7 +27,7 @@ include "../../../Controller/HR/AttendanceController.php";
                 
             </div>
             <div class="dashboard_logout">
-                <a href="hr_login.php">Logout</a>
+                <a href="hr_logout.php">Logout</a>
             </div>
         </nav>
 
