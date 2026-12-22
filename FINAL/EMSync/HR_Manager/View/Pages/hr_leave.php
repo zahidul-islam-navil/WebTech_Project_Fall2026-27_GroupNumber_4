@@ -1,5 +1,5 @@
 <?php
-include __DIR__ . "/../../Controller/HR/LeaveController.php";
+require_once __DIR__ . "/../../Controller/HR/LeaveController.php";
 ?>
 <!DOCTYPE html>
 <html lang="en">
@@ -26,7 +26,7 @@ include __DIR__ . "/../../Controller/HR/LeaveController.php";
         <a href="hr_leave.php" class="active">Leave</a>
         <a href="hr_attendance.php">Attendance</a>
           
-        <a href="hr_recruitment.php">Recruitment</a>
+       
       
     </div>
 
@@ -40,80 +40,121 @@ include __DIR__ . "/../../Controller/HR/LeaveController.php";
             <fieldset class="employee_fieldset">
                 <h2>Leave Management</h2>
 
-                <form method="post" action="">
-                    <div class="employee_table">
+                <p class="success">
+    <?php echo htmlspecialchars($Message); ?>
+</p>
 
-                        <table>
-                            <thead>
+<span class="error">
+    <?php echo htmlspecialchars($LeaveError); ?>
+</span>
 
-                                <tr>
-                                    <th>Employee Name</th>
-                                    <th>Leave Type</th>
-                                    <th>Number of Days</th>
-                                    <th>Medical Report</th>
-                                    <th>Decision</th>
-                                </tr>
-                            </thead>
-                            <tbody>
+<div class="employee_table">
 
-                                <tr>
-                                    <td>Kamal Naser</td>
-                                    <td>Medical Leave</td>
-                                    <td>3 Days</td>
-                                    <td>
-                                        Report unavailable
-                                    </td>
-                                    <td>
-                                        <select id="leave1" name="leave1">
-                                            <option value="Pending" <?php if($Leave1 == "Pending") echo "selected"; ?>>Pending</option>
-                                            <option value="Approved" <?php if($Leave1 == "Approved") echo "selected"; ?>>Approved</option>
-                                            <option value="Rejected" <?php if($Leave1 == "Rejected") echo "selected"; ?>>Rejected</option>
-                                        </select>
-                                        <span class="error">
-                                            <?php echo $Leave1Error; ?>
-                                        </span>
-                                    </td>
-                                </tr>
+    <table>
+        <thead>
+            <tr>
+                <th>Employee Name</th>
+                <th>Leave Type</th>
+                <th>Number of Days</th>
+                <th>Reason</th>
+                <th>Medical Report</th>
+                <th>Status</th>
+                <th>Decision</th>
+            </tr>
+        </thead>
 
-                                <tr>
-                                    <td>Jamshed Mojumder</td>
-                                    <td>Vacation Leave</td>
-                                    <td>5 Days</td>
-                                    <td>Not Required</td>
-                                    <td>
-                                        <select id="leave2" name="leave2">
-                                            <option value="Pending" <?php if($Leave2 == "Pending") echo "selected"; ?>>Pending</option>
-                                            <option value="Approved" <?php if($Leave2 == "Approved") echo "selected"; ?>>Approved</option>
-                                            <option value="Rejected" <?php if($Leave2 == "Rejected") echo "selected"; ?>>Rejected</option>
-                                        </select>
-                                        <span class="error">
-                                            <?php echo $Leave2Error; ?>
-                                        </span>
-                                    </td>
-                                </tr>
+        <tbody>
 
-                                <tr>
-                                    <td>Tanvir Hasan</td>
-                                    <td>Casual Leave</td>
-                                    <td>2 Days</td>
-                                    <td>Not Required</td>
-                                    <td>
-                                        <select id="leave3" name="leave3">
-                                            <option value="Pending" <?php if($Leave3 == "Pending") echo "selected"; ?>>Pending</option>
-                                            <option value="Approved" <?php if($Leave3 == "Approved") echo "selected"; ?>>Approved</option>
-                                            <option value="Rejected" <?php if($Leave3 == "Rejected") echo "selected"; ?>>Rejected</option>
-                                        </select>
-                                        <span class="error">
-                                            <?php echo $Leave3Error; ?>
-                                        </span>
-                                    </td>
-                                </tr>
-                            </tbody>
-                        </table>
-                    </div>
-                    <button type="submit">Update Leave</button>
-                    <p class="success"><?php echo $Message; ?></p>
-                </form>
+            <?php foreach($Leaves as $Leave) { ?>
+
+                <tr>
+                    <td>
+                        <?php echo htmlspecialchars($Leave["employee_name"]); ?>
+                    </td>
+
+                    <td>
+                        <?php echo htmlspecialchars($Leave["leave_type"]); ?>
+                    </td>
+
+                    <td>
+                        <?php
+                        $StartDate = new DateTime($Leave["start_date"]);
+                        $EndDate = new DateTime($Leave["end_date"]);
+
+                        $Days = $StartDate->diff($EndDate)->days + 1;
+
+                        echo $Days . " Days";
+                        ?>
+                    </td>
+
+                    <td>
+                        <?php echo htmlspecialchars($Leave["reason"]); ?>
+                    </td>
+
+                    <td>
+                        <?php
+                        if(!empty($Leave["medical_report"]))
+                        {
+                            echo "Report Available";
+                        }
+                        else if($Leave["leave_type"] == "Medical Leave")
+                        {
+                            echo "Report Unavailable";
+                        }
+                        else
+                        {
+                            echo "Not Required";
+                        }
+                        ?>
+                    </td>
+
+                    <td>
+                        <?php echo htmlspecialchars($Leave["status"]); ?>
+                    </td>
+
+                    <td>
+                        <?php if($Leave["status"] == "Pending") { ?>
+
+                            <form method="post" action="">
+
+                                <input type="hidden" name="leave_token"
+                                       value="<?php echo htmlspecialchars($_SESSION["leave_token"]); ?>">
+
+                                <input type="hidden" name="leave_id"
+                                       value="<?php echo (int)$Leave["leave_id"]; ?>">
+
+                                <select name="leave" required>
+                                    <option value="">Select Decision</option>
+                                    <option value="Approved">Approved</option>
+                                    <option value="Rejected">Rejected</option>
+                                </select>
+
+                                <button type="submit">Update</button>
+
+                            </form>
+
+                        <?php } else { ?>
+
+                            Decision Finalized
+
+                        <?php } ?>
+                    </td>
+                </tr>
+
+            <?php } ?>
+
+            <?php if(empty($Leaves)) { ?>
+
+                <tr>
+                    <td colspan="7">No leave requests found.</td>
+                </tr>
+
+            <?php } ?>
+
+        </tbody>
+    </table>
+
+</div>
             </fieldset>
         </main>
 

@@ -9,69 +9,118 @@ if(!isset($_SESSION["employee_id"]) ||
 }
 
 require_once __DIR__ . "/../../Model/db.php";
-function validateAttendance1($Attendance1)
+$db = new Database();
+
+$HrId = (int)$_SESSION["hr_id"];
+
+if(!isset($_SESSION["attendance_token"]))
 {
-    if($Attendance1 == "")
+    $_SESSION["attendance_token"] = bin2hex(random_bytes(32));
+}
+
+function validateAttendance($Attendance)
+{
+    if($Attendance == "")
     {
-        return "Attendance1 Is Required";
+        return "Attendance Is Required";
     }
-    if($Attendance1 != "present" && $Attendance1 != "absent" && $Attendance1 != "late")
+
+    if($Attendance != "Present" &&
+       $Attendance != "Absent" &&
+       $Attendance != "Late" &&
+       $Attendance != "On Leave")
     {
-        return "Select a valid Attendance1";
+        return "Select a valid Attendance";
     }
+
     return "";
 }
 
-function validateAttendance2($Attendance2)
+function validateDate($Date)
 {
-    if($Attendance2 == "")
+    $ValidDate = DateTime::createFromFormat("Y-m-d", $Date);
+
+    if(!$ValidDate || $ValidDate->format("Y-m-d") != $Date)
     {
-        return "Attendance2 Is Required";
+        return "Select a valid date";
     }
-    if($Attendance2 != "present" && $Attendance2 != "absent" && $Attendance2 != "late")
+
+    if($Date > date("Y-m-d"))
     {
-        return "Select a valid Attendance2";
+        return "Future attendance is not allowed";
     }
+
     return "";
 }
 
-function validateAttendance3($Attendance3)
-{
-    if($Attendance3 == "")
-    {
-        return "Attendance3 Is Required";
-    }
-    if($Attendance3 != "present" && $Attendance3 != "absent" && $Attendance3 != "late")
-    {
-        return "Select a valid Attendance3";
-    }
-    return "";
-}
+$Date = $_GET["date"] ?? date("Y-m-d");
 
-$Attendance1 = "present";
-$Attendance2 = "present";
-$Attendance3 = "present";
-
-$Attendance1Error = "";
-$Attendance2Error = "";
-$Attendance3Error = "";
+$AttendanceError = "";
+$DateError = "";
 $Message = "";
 
 if(($_SERVER["REQUEST_METHOD"] ?? "") == "POST")
 {
-    $Attendance1 = trim($_POST["attendance1"] ?? "");
-    $Attendance2 = trim($_POST["attendance2"] ?? "");
-    $Attendance3 = trim($_POST["attendance3"] ?? "");
+    $Token = $_POST["attendance_token"] ?? "";
 
-    $Attendance1Error = validateAttendance1($Attendance1);
-    $Attendance2Error = validateAttendance2($Attendance2);
-    $Attendance3Error = validateAttendance3($Attendance3);
-
-    if($Attendance1Error == "" &&
-       $Attendance2Error == "" &&
-       $Attendance3Error == "")
+    if(!is_string($Token) ||
+       !hash_equals($_SESSION["attendance_token"], $Token))
     {
-        $Message = "Attendance validation successful";
+        http_response_code(403);
+        exit("Invalid form request");
+    }
+
+    $EId = (int)($_POST["e_id"] ?? 0);
+    $Date = trim($_POST["attendance_date"] ?? "");
+    $Attendance = trim($_POST["attendance"] ?? "");
+
+    $AttendanceError = validateAttendance($Attendance);
+    $DateError = validateDate($Date);
+
+    if($EId <= 0)
+    {
+        $Message = "Invalid employee";
+    }
+    else if($AttendanceError == "" && $DateError == "")
+    {
+        if($db->attendanceExists($EId, $Date))
+        {
+            if($db->updateAttendance($EId, $HrId,
+                                     $Date, $Attendance))
+            {
+                $Message = "Attendance updated successfully";
+            }
+            else
+            {
+                $Message = "Failed to update attendance";
+            }
+        }
+        else
+        {
+            if($Date < date("Y-m-d"))
+            {
+                if($db->createAttendance($EId, $HrId,
+                                         $Date, $Attendance))
+                {
+                    $Message = "Attendance recorded successfully";
+                }
+                else
+                {
+                    $Message = "Failed to record attendance";
+                }
+            }
+            else
+            {
+                $Message = "Employee has not checked in yet";
+            }
+        }
     }
 }
+
+if(validateDate($Date) != "")
+{
+    $Date = date("Y-m-d");
+}
+
+$Attendances = $db->getAttendance($Date);
 ?>

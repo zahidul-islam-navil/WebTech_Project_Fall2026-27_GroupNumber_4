@@ -1,5 +1,5 @@
 <?php
-include "../../Controller/HR/AttendanceController.php";
+require_once __DIR__ . "/../../Controller/HR/AttendanceController.php";
 ?>
 <!DOCTYPE html>
 <html lang="en">
@@ -23,7 +23,7 @@ include "../../Controller/HR/AttendanceController.php";
                 <a href="hr_leave.php">Leaves</a>
                 <a href="hr_attendance.php" class="active">Attendance</a>
                   
-                <a href="hr_recruitment.php">Recruitment</a>
+                 
                 
             </div>
             <div class="dashboard_logout">
@@ -35,68 +35,128 @@ include "../../Controller/HR/AttendanceController.php";
             <fieldset class="employee_fieldset">
                 <h2>Attendance Management</h2>
 
-                <form method="post" action="">
-                    <div class="employee_table">
+              <form method="get" action="">
+    <label for="date">Attendance Date</label>
 
-                        <table>
-                            <thead>
+    <input type="date" id="date" name="date"
+           value="<?php echo htmlspecialchars($Date); ?>"
+           max="<?php echo date("Y-m-d"); ?>" required>
 
-                                <tr>
-                                    <th>Employee Name</th>
-                                    <th>Attendance Status</th>
-                                </tr>
-                            </thead>
-                            <tbody>
+    <button type="submit">View Attendance</button>
+</form>
 
-                                <tr>
-                                    <td>Rahim Ahmed</td>
-                                    <td>
-                                        <select id="attendance1" name="attendance1">
-                                            <option value="present" <?php if($Attendance1 == "present") echo "selected"; ?>>Present</option>
-                                            <option value="absent" <?php if($Attendance1 == "absent") echo "selected"; ?>>Absent</option>
-                                            <option value="late" <?php if($Attendance1 == "late") echo "selected"; ?>>Late</option>
-                                        </select>
-                                        <span class="error">
-                                            <?php echo $Attendance1Error; ?>
-                                        </span>
-                                    </td>
-                                </tr>
+<p class="success">
+    <?php echo htmlspecialchars($Message); ?>
+</p>
 
-                                <tr>
-                                    <td>Nusrat Jahan</td>
-                                    <td>
-                                        <select id="attendance2" name="attendance2">
-                                            <option value="present" <?php if($Attendance2 == "present") echo "selected"; ?>>Present</option>
-                                            <option value="absent" <?php if($Attendance2 == "absent") echo "selected"; ?>>Absent</option>
-                                            <option value="late" <?php if($Attendance2 == "late") echo "selected"; ?>>Late</option>
-                                        </select>
-                                        <span class="error">
-                                            <?php echo $Attendance2Error; ?>
-                                        </span>
-                                    </td>
-                                </tr>
+<span class="error">
+    <?php echo htmlspecialchars($AttendanceError); ?>
+    <?php echo htmlspecialchars($DateError); ?>
+</span>
 
-                                <tr>
-                                    <td>Tanvir Hasan</td>
-                                    <td>
-                                        <select id="attendance3" name="attendance3">
-                                            <option value="present" <?php if($Attendance3 == "present") echo "selected"; ?>>Present</option>
-                                            <option value="absent" <?php if($Attendance3 == "absent") echo "selected"; ?>>Absent</option>
-                                            <option value="late" <?php if($Attendance3 == "late") echo "selected"; ?>>Late</option>
-                                        </select>
-                                        <span class="error">
-                                            <?php echo $Attendance3Error; ?>
-                                        </span>
-                                    </td>
-                                </tr>
-                            </tbody>
-                        </table>
-                    </div>
-                    <div class="form_btn">
-                        <button type="submit">Update Attendance</button>
-                    </div>
-                    <p class="success"><?php echo $Message; ?></p>
-                </form>
+<div class="employee_table">
+
+    <table>
+        <thead>
+            <tr>
+                <th>Employee Name</th>
+                <th>Attendance Status</th>
+                <th>Check In</th>
+                <th>Check Out</th>
+                <th>Action</th>
+            </tr>
+        </thead>
+
+        <tbody>
+
+            <?php while($Employee = $Attendances->fetch_assoc()) { ?>
+
+                <tr>
+                    <td>
+                        <?php echo htmlspecialchars($Employee["name"]); ?>
+                    </td>
+
+                    <td>
+                        <form method="post" action=""
+                              id="attendanceForm<?php echo (int)$Employee["e_id"]; ?>">
+
+                            <input type="hidden" name="attendance_token"
+                                   value="<?php echo htmlspecialchars($_SESSION["attendance_token"]); ?>">
+
+                            <input type="hidden" name="e_id"
+                                   value="<?php echo (int)$Employee["e_id"]; ?>">
+
+                            <input type="hidden" name="attendance_date"
+                                   value="<?php echo htmlspecialchars($Date); ?>">
+
+                            <select name="attendance" required>
+
+                                <option value="">Select Status</option>
+
+                                <option value="Present"
+                                    <?php if($Employee["status"] == "Present") echo "selected"; ?>>
+                                    Present
+                                </option>
+
+                                <option value="Absent"
+                                    <?php if($Employee["status"] == "Absent") echo "selected"; ?>>
+                                    Absent
+                                </option>
+
+                                <option value="Late"
+                                    <?php if($Employee["status"] == "Late") echo "selected"; ?>>
+                                    Late
+                                </option>
+
+                                <option value="On Leave"
+                                    <?php if($Employee["status"] == "On Leave") echo "selected"; ?>>
+                                    On Leave
+                                </option>
+
+                            </select>
+
+                        </form>
+                    </td>
+
+                    <td>
+                        <?php echo htmlspecialchars($Employee["check_in"] ?? "-"); ?>
+                    </td>
+
+                    <td>
+                        <?php echo htmlspecialchars($Employee["check_out"] ?? "-"); ?>
+                    </td>
+
+                    <td>
+                        <?php if($Employee["attendance_id"] != null ||
+                                 $Date < date("Y-m-d")) { ?>
+
+                            <button type="submit"
+                                    form="attendanceForm<?php echo (int)$Employee["e_id"]; ?>">
+                                Update
+                            </button>
+
+                        <?php } else { ?>
+
+                            Not Checked In
+
+                        <?php } ?>
+                    </td>
+                </tr>
+
+            <?php } ?>
+
+            <?php if($Attendances->num_rows == 0) { ?>
+
+                <tr>
+                    <td colspan="5">No employees found.</td>
+                </tr>
+
+            <?php } ?>
+
+        </tbody>
+    </table>
+</div>
+                 
             </fieldset>
         </main>
 

@@ -1,5 +1,5 @@
 <?php
-include "../../Controller/HR/RecruitmentController.php";
+require_once __DIR__ . "/../../Controller/HR/RecruitmentController.php";
 ?>
 <!DOCTYPE html>
 <html lang="en-US">
@@ -34,77 +34,107 @@ include "../../Controller/HR/RecruitmentController.php";
 
         <main class="employee_main">
             <fieldset class="employee_fieldset">
-                <h2>Recruitment Management</h2>
+                <h2>Hiring Request Management</h2>
+                 
+                <p class="success">
+    <?php echo htmlspecialchars($Message); ?>
+</p>
 
-                <form method="post" action="">
-                    <div class="employee_table">
+<span class="error">
+    <?php echo htmlspecialchars($DecisionError); ?>
+</span>
 
-                        <table>
-                            <thead>
+<div class="employee_table">
 
-                                <tr>
-                                    <th>Name</th>
-                                    <th>Applied Post</th>
-                                    <th>Application Status</th>
-                                </tr>
-                            </thead>
-                            <tbody>
+    <table>
+        <thead>
+            <tr>
+                <th>Department Manager</th>
+                <th>Department</th>
+                <th>Request Type</th>
+                <th>Designation</th>
+                <th>Description</th>
+                <th>Status</th>
+                <th>HR Response</th>
+            </tr>
+        </thead>
 
-                                <tr>
-                                    <td>Tanvir Ahmed</td>
-                                    <td>Web Developer</td>
-                                    <td>
-                                        <select id="candidate1" name="candidate1">
-                                            <option value="Interview" <?php if($Candidate1 == "Interview") echo "selected"; ?>>Interview</option>
-                                            <option value="Shortlisted" <?php if($Candidate1 == "Shortlisted") echo "selected"; ?>>Shortlisted</option>
-                                            <option value="Hired" <?php if($Candidate1 == "Hired") echo "selected"; ?>>Hired</option>
-                                            <option value="Rejected" <?php if($Candidate1 == "Rejected") echo "selected"; ?>>Rejected</option>
-                                        </select>
-                                        <span class="error">
-                                            <?php echo $Candidate1Error; ?>
-                                        </span>
-                                    </td>
-                                </tr>
+        <tbody>
 
-                                <tr>
-                                    <td>Kamal Naser</td>
-                                    <td>UI Designer</td>
-                                    <td>
-                                        <select id="candidate2" name="candidate2">
-                                            <option value="Interview" <?php if($Candidate2 == "Interview") echo "selected"; ?>>Interview</option>
-                                            <option value="Shortlisted" <?php if($Candidate2 == "Shortlisted") echo "selected"; ?>>Shortlisted</option>
-                                            <option value="Hired" <?php if($Candidate2 == "Hired") echo "selected"; ?>>Hired</option>
-                                            <option value="Rejected" <?php if($Candidate2 == "Rejected") echo "selected"; ?>>Rejected</option>
-                                        </select>
-                                        <span class="error">
-                                            <?php echo $Candidate2Error; ?>
-                                        </span>
-                                    </td>
-                                </tr>
+            <?php foreach($Requests as $Request) { ?>
 
-                                <tr>
-                                    <td>Jamshed Mojumder</td>
-                                    <td>Software Engineer</td>
-                                    <td>
-                                        <select id="candidate3" name="candidate3">
-                                            <option value="Interview" <?php if($Candidate3 == "Interview") echo "selected"; ?>>Interview</option>
-                                            <option value="Shortlisted" <?php if($Candidate3 == "Shortlisted") echo "selected"; ?>>Shortlisted</option>
-                                            <option value="Hired" <?php if($Candidate3 == "Hired") echo "selected"; ?>>Hired</option>
-                                            <option value="Rejected" <?php if($Candidate3 == "Rejected") echo "selected"; ?>>Rejected</option>
-                                        </select>
-                                        <span class="error">
-                                            <?php echo $Candidate3Error; ?>
-                                        </span>
-                                    </td>
-                                </tr>
-                            </tbody>
-                        </table>
-                    </div>
-                    <div class="form_btn">
-                        	<button type="submit">Update</button>
-                    </div>
-                    <p class="success"><?php echo $Message; ?></p>
-                </form>
+                <tr>
+                    <td>
+                        <?php echo htmlspecialchars($Request["manager_name"]); ?>
+                    </td>
+
+                    <td>
+                        <?php echo htmlspecialchars($Request["department"]); ?>
+                    </td>
+
+                    <td>
+                        <?php echo htmlspecialchars($Request["request_type"]); ?>
+                    </td>
+
+                    <td>
+                        <?php echo htmlspecialchars($Request["designation"]); ?>
+                    </td>
+
+                    <td>
+                        <?php echo htmlspecialchars($Request["description"]); ?>
+                    </td>
+
+                    <td>
+                        <?php echo htmlspecialchars($Request["status"]); ?>
+                    </td>
+
+                    <td>
+                        <?php if($Request["status"] == "Pending") { ?>
+
+                            <form method="post" action="">
+
+                                <input type="hidden" name="hiring_token"
+                                       value="<?php echo htmlspecialchars($_SESSION["hiring_token"]); ?>">
+
+                                <input type="hidden" name="request_id"
+                                       value="<?php echo (int)$Request["request_id"]; ?>">
+
+                                <textarea name="response"
+                                          placeholder="Enter HR response"></textarea>
+
+                                <select name="decision" required>
+                                    <option value="">Select Decision</option>
+                                    <option value="Approved">Approved</option>
+                                    <option value="Rejected">Rejected</option>
+                                </select>
+
+                                <button type="submit">Update</button>
+
+                            </form>
+
+                        <?php } else { ?>
+
+                            <?php echo htmlspecialchars($Request["hr_response"] ?? "-"); ?>
+
+                        <?php } ?>
+                    </td>
+                </tr>
+
+            <?php } ?>
+
+            <?php if(empty($Requests)) { ?>
+
+                <tr>
+                    <td colspan="7">No hiring requests found.</td>
+                </tr>
+
+            <?php } ?>
+
+        </tbody>
+    </table>
+
+</div>
+               
             </fieldset>
         </main>
 
