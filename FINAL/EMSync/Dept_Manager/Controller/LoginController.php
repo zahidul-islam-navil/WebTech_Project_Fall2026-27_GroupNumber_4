@@ -8,9 +8,6 @@ function validateUserName($UserName)
     if ($UserName == "") {
         return "Username Is Required";
     }
-    if (!preg_match("/^[A-Za-z][A-Za-z0-9_]{3,14}$/", $UserName)) {
-        return "Username must be 4-15 characters starting with a letter";
-    }
     return "";
 }
 
@@ -18,12 +15,6 @@ function validatePassword($Password)
 {
     if ($Password == "") {
         return "Password Is Required";
-    }
-    if (strlen($Password) < 8) {
-        return "Password Must be at least 8 characters";
-    }
-    if (!preg_match("/[A-Z]/", $Password) || !preg_match("/[a-z]/", $Password) || !preg_match("/[0-9]/", $Password)) {
-        return "Password must contain uppercase, lowercase, and a number";
     }
     return "";
 }

@@ -10,11 +10,6 @@ function validateName($Name)
         return "Please enter the name";
     }
 
-    if (strlen($Name) < 3)
-    {
-        return "Name must be at least 3 characters";
-    }
-
     if (!preg_match("/^[A-Za-z. ]+$/", $Name))
     {
         return "Name can contain only letters, spaces and dots";
@@ -188,10 +183,10 @@ if(isset($_POST["checkUser"]))
              $db = new Database();
             if($db->userExist($UserName, ""))
                 {
-                    $UserNameError ="UserName Exist";
+                    $UserNameError ="UserName Already Exist";
                 }
         }
-        echo $UserNameError =="" ? "<span class= 'success'> User Name Available  </span>" :$UserNameError;
+        echo $UserNameError =="" ? "<span class= 'success'> UserName Available  </span>" :$UserNameError;
         exit(); 
 
     }
