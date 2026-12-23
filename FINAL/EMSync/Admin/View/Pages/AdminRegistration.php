@@ -79,7 +79,7 @@ require_once "../../Controller/AdminRegistrationController.php";
                     <tr>
                         <td><label for="NidNumber">NID Number: </label></td>
                         <td>
-                            <input type="text" id="NidNumber" name="NidNumber" oninput="checkNid()"
+                            <input type="text" id="NidNumber" name="NidNumber" oninput="checkNID()"
                                    placeholder="e.g. 1234567890"
                                    value="<?php echo htmlspecialchars($NidNumber); ?>">
 
@@ -182,7 +182,7 @@ require_once "../../Controller/AdminRegistrationController.php";
                     <tr>
                         <td><label for="SecretCode">Secret Code: </label></td>
                         <td>
-                            <input type="password" id="SecretCode" name="SecretCode" placeholder = "EMSync@2026">
+                            <input type="password" id="SecretCode" name="SecretCode" onchange="checkPrivateFields()" placeholder = "EMSync@2026">
                             <span class="secretError" id="SecretError">
                                 <?php echo htmlspecialchars($SecretCodeError); ?>
                             </span>
@@ -249,6 +249,6 @@ require_once "../../Controller/AdminRegistrationController.php";
         </div>
 
     </div>
-    <script src="../JS/checkUnique.js?v=3"></script>
+    <script src="../JS/checkUnique.js?v=4"></script>
 </body>
 </html>

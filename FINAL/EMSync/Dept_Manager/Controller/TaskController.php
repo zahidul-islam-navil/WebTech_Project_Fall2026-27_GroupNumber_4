@@ -19,6 +19,8 @@ if (!$manager)
     exit();
 }
 
+$taskToken = $_SESSION["task_token"] ??= bin2hex(random_bytes(32));
+
 $dept = $manager["dept"];
 $memberList = $db->getDepartmentMembers($dept);
 
@@ -75,8 +77,26 @@ $adminTask = $assignMember = $subtaskTitle = $taskDeadline = $taskBreakdown = ""
 $AdminTaskError = $AssignMemberError = $TitleError = $DeadlineError = $BreakdownError = "";
 $Message = $StatusMessage = "";
 
+$isTaskPost = ($_SERVER["REQUEST_METHOD"] ?? "") === "POST";
+$submittedToken = $_POST["csrf_token"] ?? "";
+$assignTask = $isTaskPost && isset($_POST["assignTask"]);
+$updateStatus = $isTaskPost && isset($_POST["updateStatus"]);
+
+if (($assignTask || $updateStatus) &&
+    (!is_string($submittedToken) || !hash_equals($taskToken, $submittedToken)))
+{
+    $verificationMessage = "The form could not be verified. Please try again.";
+    if ($assignTask)
+    {
+        $Message = $verificationMessage;
+    }
+    else
+    {
+        $StatusMessage = $verificationMessage;
+    }
+}
 // Assign sub-task form
-if ($_SERVER["REQUEST_METHOD"] == "POST" && isset($_POST["assignTask"]))
+else if ($assignTask)
 {
     $adminTask = trim($_POST["adminTask"] ?? "");
     $assignMember = trim($_POST["assignMember"] ?? "");
@@ -109,7 +129,7 @@ if ($_SERVER["REQUEST_METHOD"] == "POST" && isset($_POST["assignTask"]))
 }
 
 // Update task status form
-if ($_SERVER["REQUEST_METHOD"] == "POST" && isset($_POST["updateStatus"]))
+else if ($updateStatus)
 {
     $taskId = trim($_POST["task_id"] ?? "");
     $status = trim($_POST["status"] ?? "");

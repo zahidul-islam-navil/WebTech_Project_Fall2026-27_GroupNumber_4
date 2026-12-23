@@ -108,7 +108,7 @@ if(($_SERVER["REQUEST_METHOD"] ?? "") == "POST")
 
             if($Remember)
             {
-                setcookie("remember_admin",$UserName, time() + 120,"/" );
+                setcookie("remember_admin",$UserName, time() + 3600,"/" );
             }
 
             else
