@@ -96,12 +96,11 @@ function validateLeave() {
     let start = validStartDate();
     let end = validEndDate();
     let reason = validLeaveReason();
-    document.getElementById("leaveMessage").textContent = "";
 
     if (type && start && end && reason) {
-        document.getElementById("leaveForm").reset();
-        document.getElementById("leaveMessage").textContent = "Leave request submitted!";
+        return true;
     }
+
     return false;
 }
 

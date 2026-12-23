@@ -52,7 +52,7 @@ include "../../Controller/TaskController.php";
                                 <td><?php echo htmlspecialchars($task["status"]); ?></td>
                                 <td>
                                     <form method="post" action="" id="status-<?php echo htmlspecialchars($task["id"]); ?>">
-                                        <input type="hidden" name="csrf_token" value="<?php echo htmlspecialchars($_SESSION["task_token"]); ?>">
+                                        <input type="hidden" name="csrf_token" value="<?php echo htmlspecialchars($taskToken); ?>">
                                         <input type="hidden" name="task_id" value="<?php echo htmlspecialchars($task["id"]); ?>">
                                         <select name="status" aria-label="New status of task <?php echo htmlspecialchars($task["id"]); ?>">
                                             <?php foreach ($statusList as $status) { ?>
@@ -81,7 +81,7 @@ include "../../Controller/TaskController.php";
         <!-- Task Assignment -->
         <div class="dashboard-section">
             <form method="post" action="">
-                <input type="hidden" name="csrf_token" value="<?php echo htmlspecialchars($_SESSION["task_token"] ?? ""); ?>">
+                <input type="hidden" name="csrf_token" value="<?php echo htmlspecialchars($taskToken); ?>">
                 <fieldset id="sub-tasks">
                     <legend>Task Board</legend>
                     <table>

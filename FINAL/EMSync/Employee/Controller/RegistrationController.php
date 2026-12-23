@@ -85,6 +85,10 @@ function validateDob($Dob)
     {
         return "Select Date of Birth";
     }
+    if(strtotime($Dob) > strtotime("-18 years"))
+    {
+        return "Employee Must Be At Least 18 Years Old";
+    }
     return "";
 }
 
@@ -102,6 +106,10 @@ function validateAddress($Address)
     if($Address == "")
     {
         return "Address Is Required";
+    }
+    if(strlen($Address) <= 4)
+    {
+        return "Address Must Be More Than 4 Characters";
     }
     return "";
 }

@@ -20,7 +20,7 @@ require_once "../../Controller/AdminRegistrationController.php";
             <p>Employee Management System</p>
         </div>
 
-        <form id="adminRegisterForm" method="post" action="" enctype="multipart/form-data">
+        <form id="adminRegisterForm" method="post" action="" onreset="clearUniqueErrors()">
 
             <fieldset>
                 <legend>Personal Information</legend>
@@ -30,10 +30,7 @@ require_once "../../Controller/AdminRegistrationController.php";
                     <tr>
                         <td><label for="FullName">Full Name: </label></td>
                         <td>
-                            <input type="text" id="FullName" name="FullName"
-                                   placeholder="e.g. Md. Zahidul Islam Navil"
-                                   value="<?php echo htmlspecialchars($FullName); ?>">
-
+                            <input type="text" id="FullName" name="FullName" placeholder="e.g. Md. Zahidul Islam Navil" value="<?php echo htmlspecialchars($FullName); ?>">
                             <span class="nameError">
                                 <?php echo htmlspecialchars($FullNameError); ?>
                             </span>
@@ -43,11 +40,8 @@ require_once "../../Controller/AdminRegistrationController.php";
                     <tr>
                         <td><label for="Username">Username: </label></td>
                         <td>
-                            <input type="text" id="Username" name="UserName"
-                                   placeholder="e.g. pengvil"
-                                   value="<?php echo htmlspecialchars($UserName); ?>">
-
-                            <span class="userError">
+                            <input type="text" id="Username" name="UserName" oninput="checkUser()" placeholder="e.g. pengvil" value="<?php echo htmlspecialchars($UserName); ?>">
+                            <span class="userError" id="UserError" aria-live="polite">
                                 <?php echo htmlspecialchars($UserNameError); ?>
                             </span>
                         </td>
@@ -56,9 +50,7 @@ require_once "../../Controller/AdminRegistrationController.php";
                     <tr>
                         <td><label for="DOB">Date of Birth: </label></td>
                         <td>
-                            <input type="date" id="DOB" name="DOB"
-                                   value="<?php echo htmlspecialchars($DOB); ?>">
-
+                            <input type="date" id="DOB" name="DOB" value="<?php echo htmlspecialchars($DOB); ?>">
                             <span class="dobError">
                                 <?php echo htmlspecialchars($DOBError); ?>
                             </span>
@@ -69,9 +61,7 @@ require_once "../../Controller/AdminRegistrationController.php";
                         <td><label>Gender: </label></td>
                         <td>
                             <label class="choice">
-                                <input type="radio" name="gender" value="Male"
-                                    <?php if ($Gender == "Male") echo "checked"; ?>>
-                                Male
+                                <input type="radio" name="gender" value="Male" <?php if ($Gender == "Male") echo "checked"; ?>> Male
                             </label>
 
                             <label class="choice">
@@ -89,27 +79,16 @@ require_once "../../Controller/AdminRegistrationController.php";
                     <tr>
                         <td><label for="NidNumber">NID Number: </label></td>
                         <td>
-                            <input type="text" id="NidNumber" name="NidNumber"
+                            <input type="text" id="NidNumber" name="NidNumber" oninput="checkNID()"
                                    placeholder="e.g. 1234567890"
                                    value="<?php echo htmlspecialchars($NidNumber); ?>">
 
-                            <span class="nidError" id="NidError">
+                            <span class="nidError" id="NidError" aria-live="polite">
                                 <?php echo htmlspecialchars($NidNumberError); ?>
                             </span>
                         </td>
                     </tr>
 
-                    <!-- <tr>
-                        <td><label for="Photo">Photo: </label></td>
-                        <td>
-                            <input type="file" id="Photo" name="Photo"
-                                   accept="image/jpeg, image/png">
-
-                            <span class="photoError" id="PhotoError">
-                                <?php echo htmlspecialchars($PhotoError); ?>
-                            </span>
-                        </td>
-                    </tr> -->
 
                 </table>
             </fieldset>
@@ -137,11 +116,11 @@ require_once "../../Controller/AdminRegistrationController.php";
                     <tr>
                         <td><label for="WorkEmail">Work Email: </label></td>
                         <td>
-                            <input type="email" id="WorkEmail" name="WorkEmail"
+                            <input type="email" id="WorkEmail" name="WorkEmail" oninput="checkEmail()"
                                    placeholder="e.g. xyz@emsync.corp"
                                    value="<?php echo htmlspecialchars($WorkEmail); ?>">
 
-                            <span class="emailError" id="EmailError">
+                            <span class="emailError" id="EmailError" aria-live="polite">
                                 <?php echo htmlspecialchars($WorkEmailError); ?>
                             </span>
                         </td>
@@ -203,8 +182,7 @@ require_once "../../Controller/AdminRegistrationController.php";
                     <tr>
                         <td><label for="SecretCode">Secret Code: </label></td>
                         <td>
-                            <input type="password" id="SecretCode" name="SecretCode">
-
+                            <input type="password" id="SecretCode" name="SecretCode" onchange="checkPrivateFields()" placeholder = "EMSync@2026">
                             <span class="secretError" id="SecretError">
                                 <?php echo htmlspecialchars($SecretCodeError); ?>
                             </span>
@@ -271,5 +249,6 @@ require_once "../../Controller/AdminRegistrationController.php";
         </div>
 
     </div>
+    <script src="../JS/checkUnique.js?v=4"></script>
 </body>
 </html>

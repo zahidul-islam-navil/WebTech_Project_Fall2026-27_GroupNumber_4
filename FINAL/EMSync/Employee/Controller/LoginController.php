@@ -1,6 +1,6 @@
 <?php
-require_once __DIR__ . "/../Model/db.php";
 session_start();
+require_once __DIR__ . "/../Model/db.php";
 
 function validateEmployeeId($EmployeeId)
 {

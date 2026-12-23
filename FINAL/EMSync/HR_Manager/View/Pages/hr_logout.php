@@ -1,9 +1,11 @@
 <?php
+
 session_start();
 
 session_unset();
 session_destroy();
 
-header("Location: emp_login.php");
+header("Location: hr_login.php");
 exit();
+
 ?>
