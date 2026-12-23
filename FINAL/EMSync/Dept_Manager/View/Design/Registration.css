@@ -120,8 +120,9 @@ label {
     color: #0f172a;
 }
 
-#userresponse .success {
+.success {
     color: green;
+    font-weight: 600;
 }
 
 /* Form Inputs & Select */
