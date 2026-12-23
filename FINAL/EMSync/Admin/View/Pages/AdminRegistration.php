@@ -30,10 +30,7 @@ require_once "../../Controller/AdminRegistrationController.php";
                     <tr>
                         <td><label for="FullName">Full Name: </label></td>
                         <td>
-                            <input type="text" id="FullName" name="FullName"
-                                   placeholder="e.g. Md. Zahidul Islam Navil"
-                                   value="<?php echo htmlspecialchars($FullName); ?>">
-
+                            <input type="text" id="FullName" name="FullName" placeholder="e.g. Md. Zahidul Islam Navil" value="<?php echo htmlspecialchars($FullName); ?>">
                             <span class="nameError">
                                 <?php echo htmlspecialchars($FullNameError); ?>
                             </span>
@@ -43,10 +40,7 @@ require_once "../../Controller/AdminRegistrationController.php";
                     <tr>
                         <td><label for="Username">Username: </label></td>
                         <td>
-                            <input type="text" id="Username" name="UserName" oninput="checkUser()"
-                                   placeholder="e.g. pengvil"
-                                   value="<?php echo htmlspecialchars($UserName); ?>">
-
+                            <input type="text" id="Username" name="UserName" oninput="checkUser()" placeholder="e.g. pengvil" value="<?php echo htmlspecialchars($UserName); ?>">
                             <span class="userError" id="UserError" aria-live="polite">
                                 <?php echo htmlspecialchars($UserNameError); ?>
                             </span>
@@ -56,9 +50,7 @@ require_once "../../Controller/AdminRegistrationController.php";
                     <tr>
                         <td><label for="DOB">Date of Birth: </label></td>
                         <td>
-                            <input type="date" id="DOB" name="DOB"
-                                   value="<?php echo htmlspecialchars($DOB); ?>">
-
+                            <input type="date" id="DOB" name="DOB" value="<?php echo htmlspecialchars($DOB); ?>">
                             <span class="dobError">
                                 <?php echo htmlspecialchars($DOBError); ?>
                             </span>
@@ -69,9 +61,7 @@ require_once "../../Controller/AdminRegistrationController.php";
                         <td><label>Gender: </label></td>
                         <td>
                             <label class="choice">
-                                <input type="radio" name="gender" value="Male"
-                                    <?php if ($Gender == "Male") echo "checked"; ?>>
-                                Male
+                                <input type="radio" name="gender" value="Male" <?php if ($Gender == "Male") echo "checked"; ?>> Male
                             </label>
 
                             <label class="choice">
@@ -192,11 +182,7 @@ require_once "../../Controller/AdminRegistrationController.php";
                     <tr>
                         <td><label for="SecretCode">Secret Code: </label></td>
                         <td>
-                            <input type="password" id="SecretCode" name="SecretCode">
-                            <?php if(!isLocalRegistration()) { ?>
-                                <p class="hint">Enter the registration secret code to check NID and work email availability.</p>
-                            <?php } ?>
-
+                            <input type="password" id="SecretCode" name="SecretCode" placeholder = "EMSync@2026">
                             <span class="secretError" id="SecretError">
                                 <?php echo htmlspecialchars($SecretCodeError); ?>
                             </span>
