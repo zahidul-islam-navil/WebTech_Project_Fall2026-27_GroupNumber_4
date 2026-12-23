@@ -41,7 +41,7 @@ include "../../Controller/RegistrationController.php";
                     <tr>
                         <td><label for="Email">Email:</label></td>
                         <td>
-                            <input type="email" name="Email" id="Email" placeholder="Enter Your Email" value="<?php echo htmlspecialchars($Email); ?>">
+                            <input type="email" name="Email" id="Email" placeholder="Enter Your Email" value="<?php echo htmlspecialchars($Email); ?>" oninput="checkEmail()">
                             <p class="error" id="EmailError"><?php echo $EmailError; ?></p>
                         </td>
                     </tr>

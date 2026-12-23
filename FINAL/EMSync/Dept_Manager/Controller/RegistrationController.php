@@ -191,6 +191,24 @@ if(isset($_POST["checkUser"]))
 
     }
 
+if (isset($_POST["checkEmail"]))
+{
+    $Email = trim($_POST["email"] ?? "");
+    $EmailError = validateEmail($Email);
+
+    if ($EmailError == "")
+    {
+        $db = new Database();
+        if ($db->userExist("", $Email))
+        {
+            $EmailError = "Email Already Exist";
+        }
+    }
+
+    echo $EmailError == "" ? "<span class='success'>Email Available</span>" : $EmailError;
+    exit();
+}
+
 if (($_SERVER["REQUEST_METHOD"] ?? "") == "POST")
 {
     $Name = trim($_POST["FullName"] ?? "");
