@@ -37,7 +37,6 @@ require_once "../../Controller/AdminDashboardController.php";
                 </div>
                 <div class="topbar-actions">
                     <form method="post" action="../../Controller/AdminLogoutController.php">
-                        <input type="hidden" name="csrf_token" value="<?php echo adminEscape($AdminToken); ?>">
                         <input type="submit" value="Sign Out" class="logout-btn">
                     </form>
                 </div>

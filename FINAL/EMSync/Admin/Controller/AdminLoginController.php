@@ -98,7 +98,6 @@ if(($_SERVER["REQUEST_METHOD"] ?? "") == "POST")
             $_SESSION["admin_logged_in"] = true;
             $_SESSION["admin_username"] = $User["UserName"];
             $_SESSION["admin_id"] = (int)$User["AdminID"];
-            $_SESSION["admin_token"] = bin2hex(random_bytes(32));
 
             $Message = "Logged In Successfully";
 

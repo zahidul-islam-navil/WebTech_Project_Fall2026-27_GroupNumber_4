@@ -37,7 +37,6 @@ require_once "../../Controller/AdminTaskController.php";
                 </div>
                 <div class="topbar-actions">
                     <form method="post" action="../../Controller/AdminLogoutController.php">
-                        <input type="hidden" name="csrf_token" value="<?php echo adminEscape($AdminToken); ?>">
                         <input type="submit" value="Sign Out" class="logout-btn">
                     </form>
                 </div>
@@ -52,7 +51,6 @@ require_once "../../Controller/AdminTaskController.php";
 
 
                 <form method="post" action="AdminTasks.php">
-                    <input type="hidden" name="csrf_token" value="<?php echo adminEscape($AdminToken); ?>">
                     <input type="hidden" name="action" value="save">
                     <input type="hidden" name="task_id" value="<?php echo (int)$TaskID; ?>">
 
@@ -181,7 +179,6 @@ require_once "../../Controller/AdminTaskController.php";
                                 <td>
                                     <a href="AdminTasks.php?edit=<?php echo (int)$Task["task_id"]; ?>" class="btn-primary btn-sm">Edit</a>
                                     <form method="post" action="AdminTasks.php" onsubmit="return confirm('Delete this task?');">
-                                        <input type="hidden" name="csrf_token" value="<?php echo adminEscape($AdminToken); ?>">
                                         <input type="hidden" name="action" value="delete">
                                         <input type="hidden" name="task_id" value="<?php echo (int)$Task["task_id"]; ?>">
                                         <input type="submit" value="Delete" class="btn-sm">

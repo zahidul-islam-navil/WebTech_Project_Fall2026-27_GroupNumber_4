@@ -37,7 +37,6 @@ require_once "../../Controller/AdminProfileController.php";
                 </div>
                 <div class="topbar-actions">
                     <form method="post" action="../../Controller/AdminLogoutController.php">
-                        <input type="hidden" name="csrf_token" value="<?php echo adminEscape($AdminToken); ?>">
                         <input type="submit" value="Sign Out" class="logout-btn">
                     </form>
                 </div>
@@ -52,7 +51,6 @@ require_once "../../Controller/AdminProfileController.php";
 
 
                 <form method="post" action="AdminProfile.php">
-                    <input type="hidden" name="csrf_token" value="<?php echo adminEscape($AdminToken); ?>">
                     <input type="hidden" name="action" value="profile">
                     <fieldset>
                         <legend>Administrator Profile</legend>
@@ -102,7 +100,6 @@ require_once "../../Controller/AdminProfileController.php";
                 </form>
 
                 <form method="post" action="AdminProfile.php">
-                    <input type="hidden" name="csrf_token" value="<?php echo adminEscape($AdminToken); ?>">
                     <input type="hidden" name="action" value="password">
                     <fieldset>
                         <legend>Change Password</legend>
@@ -135,7 +132,6 @@ require_once "../../Controller/AdminProfileController.php";
                 </form>
 
                 <form method="post" action="AdminProfile.php">
-                    <input type="hidden" name="csrf_token" value="<?php echo adminEscape($AdminToken); ?>">
                     <input type="hidden" name="action" value="recovery">
                     <fieldset>
                         <legend>Recovery Information</legend>
