@@ -7,7 +7,7 @@ include "../../Controller/TaskController.php";
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Task Board - Department Manager</title>
-    <link rel="stylesheet" href="../Design/Dept.css">
+    <link rel="stylesheet" href="../design/Dept.css">
 </head>
 <body class="team-lead">
 

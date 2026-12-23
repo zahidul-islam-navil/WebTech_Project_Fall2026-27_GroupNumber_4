@@ -19,7 +19,9 @@ if (!$manager)
     exit();
 }
 
-$taskToken = $_SESSION["task_token"] ??= bin2hex(random_bytes(32));
+if (empty($_SESSION["task_token"])) {
+    $_SESSION["task_token"] = bin2hex(random_bytes(32));
+}
 
 $dept = $manager["dept"];
 $memberList = $db->getDepartmentMembers($dept);

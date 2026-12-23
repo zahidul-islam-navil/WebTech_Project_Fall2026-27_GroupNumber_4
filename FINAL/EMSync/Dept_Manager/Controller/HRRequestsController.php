@@ -11,6 +11,10 @@ if (!isset($_SESSION["logged_in"]) || $_SESSION["logged_in"] != true || empty($_
 
 $managerId = (int) $_SESSION["user_id"];
 
+if (empty($_SESSION["hr_token"])) {
+    $_SESSION["hr_token"] = bin2hex(random_bytes(32));
+}
+
 // Validate request type
 function validateRequestType($requestType)
 {

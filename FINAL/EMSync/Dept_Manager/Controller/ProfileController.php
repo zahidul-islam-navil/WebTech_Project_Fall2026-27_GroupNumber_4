@@ -23,9 +23,8 @@ if (!$User)
 
 $allowedDepts = array(
     "Software Engineering",
-    "DevOps",
-    "Software Quality Assurance",
-    "Cybersecurity & SecOps"
+    "Finance",
+    "Marketing",
 );
 
 // Validation functions

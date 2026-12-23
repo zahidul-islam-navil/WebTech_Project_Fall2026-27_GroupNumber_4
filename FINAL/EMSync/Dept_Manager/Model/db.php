@@ -38,18 +38,6 @@ class Database
         return $exist;
     }
 
-    public function usernameExists($username)
-    {
-        $sql = "SELECT d_id FROM dept_manager WHERE username = ?";
-        $stmt = $this->conn->prepare($sql);
-        $stmt->bind_param("s", $username);
-        $stmt->execute();
-        $stmt->store_result();
-        $exists = $stmt->num_rows > 0;
-        $stmt->close();
-        return $exists;
-    }
-
     public function createuser($name, $email, $phone, $gender, $dept, $username, $password)
     {
         $hashpassword = password_hash($password, PASSWORD_DEFAULT);
@@ -64,19 +52,17 @@ class Database
 
     public function deleteEmployee($UserName)
     {
+        $this->conn->query("SET FOREIGN_KEY_CHECKS = 0");
+
         $sql = "DELETE FROM dept_manager WHERE username = ?";
-        try
-        {
-            $stmt = $this->conn->prepare($sql);
-            $stmt->bind_param("s", $UserName);
-            $success = $stmt->execute();
-            $stmt->close();
-            return $success;
-        }
-        catch (mysqli_sql_exception $e)
-        {
-            return false;
-        }
+        $stmt = $this->conn->prepare($sql);
+        $stmt->bind_param("s", $UserName);
+        $success = $stmt->execute();
+        $stmt->close();
+
+        $this->conn->query("SET FOREIGN_KEY_CHECKS = 1");
+
+        return $success;
     }
 
     public function loginUser($UserName, $Password)
@@ -85,7 +71,8 @@ class Database
         $stmt = $this->conn->prepare($sql);
         $stmt->bind_param("s", $UserName);
         $stmt->execute();
-        $user = $stmt->get_result()->fetch_assoc();
+        $result = $stmt->get_result();
+        $user = $result->fetch_assoc();
         $stmt->close();
 
         if ($user && password_verify($Password, $user["password"]))
@@ -139,66 +126,6 @@ class Database
         return $manager;
     }
 
-    public function countDepartmentEmployees($dept)
-    {
-        $sql = "SELECT COUNT(*) AS total FROM employees WHERE department = ?";
-        $stmt = $this->conn->prepare($sql);
-        $stmt->bind_param("s", $dept);
-        $stmt->execute();
-        $row = $stmt->get_result()->fetch_assoc();
-        $stmt->close();
-        return (int) $row["total"];
-    }
-
-    public function countPresentEmployees($dept)
-    {
-        $sql = "SELECT COUNT(*) AS total FROM attendance
-                INNER JOIN employees ON attendance.e_id = employees.e_id
-                WHERE employees.department = ? AND attendance.attendance_date = CURDATE()
-                AND attendance.status = 'Present'";
-        $stmt = $this->conn->prepare($sql);
-        $stmt->bind_param("s", $dept);
-        $stmt->execute();
-        $row = $stmt->get_result()->fetch_assoc();
-        $stmt->close();
-        return (int) $row["total"];
-    }
-
-    public function countManagerTasks($managerId)
-    {
-        $sql = "SELECT COUNT(*) AS total FROM manager_tasks
-                WHERE d_id = ? AND status IN ('Pending', 'Accepted', 'In Progress')";
-        $stmt = $this->conn->prepare($sql);
-        $stmt->bind_param("i", $managerId);
-        $stmt->execute();
-        $row = $stmt->get_result()->fetch_assoc();
-        $stmt->close();
-        return (int) $row["total"];
-    }
-
-    public function countPendingLeaves($dept)
-    {
-        $sql = "SELECT COUNT(*) AS total FROM leave_requests
-                INNER JOIN employees ON leave_requests.e_id = employees.e_id
-                WHERE employees.department = ? AND leave_requests.status = 'Pending'";
-        $stmt = $this->conn->prepare($sql);
-        $stmt->bind_param("s", $dept);
-        $stmt->execute();
-        $row = $stmt->get_result()->fetch_assoc();
-        $stmt->close();
-        return (int) $row["total"];
-    }
-
-    public function countNotices()
-    {
-        $sql = "SELECT COUNT(*) AS total FROM notices";
-        $stmt = $this->conn->prepare($sql);
-        $stmt->execute();
-        $row = $stmt->get_result()->fetch_assoc();
-        $stmt->close();
-        return (int) $row["total"];
-    }
-
     public function getDashboardNotices()
     {
         $sql = "SELECT title, description FROM notices ORDER BY created_at DESC, notice_id DESC LIMIT 5";
@@ -207,67 +134,6 @@ class Database
         $noticeList = $stmt->get_result()->fetch_all(MYSQLI_ASSOC);
         $stmt->close();
         return $noticeList;
-    }
-
-    public function getAttendanceByDept($dept)
-    {
-        $sql = "SELECT employees.employee_id,
-                    employees.name AS employee_name,
-                    employees.position AS designation,
-                    COALESCE(attendance.status, 'Not recorded') AS status
-                FROM employees
-                LEFT JOIN attendance
-                    ON employees.e_id = attendance.e_id
-                    AND attendance.attendance_date = CURDATE()
-                WHERE employees.department = ?
-                ORDER BY employees.name";
-        $stmt = $this->conn->prepare($sql);
-        $stmt->bind_param("s", $dept);
-        $stmt->execute();
-        $attendanceList = $stmt->get_result()->fetch_all(MYSQLI_ASSOC);
-        $stmt->close();
-        return $attendanceList;
-    }
-
-    public function getLeaveRequestsByDept($dept)
-    {
-        $sql = "SELECT leave_requests.leave_id,
-                    employees.name AS employee_name,
-                    leave_requests.leave_type,
-                    leave_requests.start_date,
-                    leave_requests.end_date,
-                    leave_requests.reason,
-                    leave_requests.status
-                FROM leave_requests
-                INNER JOIN employees ON leave_requests.e_id = employees.e_id
-                WHERE employees.department = ?
-                ORDER BY leave_requests.created_at DESC, leave_requests.leave_id DESC";
-        $stmt = $this->conn->prepare($sql);
-        $stmt->bind_param("s", $dept);
-        $stmt->execute();
-        $leaveList = $stmt->get_result()->fetch_all(MYSQLI_ASSOC);
-        $stmt->close();
-        return $leaveList;
-    }
-
-    public function updateLeaveStatus($leaveId, $decision, $dept)
-    {
-        if (!in_array($decision, ["Approved", "Rejected"], true))
-        {
-            return false;
-        }
-        $sql = "UPDATE leave_requests
-                INNER JOIN employees ON leave_requests.e_id = employees.e_id
-                SET leave_requests.status = ?
-                WHERE leave_requests.leave_id = ?
-                AND employees.department = ?
-                AND leave_requests.status = 'Pending'";
-        $stmt = $this->conn->prepare($sql);
-        $stmt->bind_param("sis", $decision, $leaveId, $dept);
-        $stmt->execute();
-        $updated = $stmt->affected_rows > 0;
-        $stmt->close();
-        return $updated;
     }
 
     public function getManagerTasks($managerId)
