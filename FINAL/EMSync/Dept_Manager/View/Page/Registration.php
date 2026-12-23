@@ -21,7 +21,7 @@ include "../../Controller/RegistrationController.php";
         </div>
 
         <div class="topnav">
-            <a href="Registration.php">Home</a>
+            <a href="../../../index.php">Home</a>
             <a href="Login.php" class="active">Portal</a>
         </div>
 
