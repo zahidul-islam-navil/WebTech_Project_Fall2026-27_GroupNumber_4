@@ -65,7 +65,7 @@ body {
     color: #5c6480;
 }
 
-.auth-footer aw {
+.auth-footer a {
     color: #6741d9;
     text-decoration: none;
     font-weight: bold;
@@ -271,8 +271,8 @@ fieldset {
     background-color: #ffffff;
     border: 1px solid #c7d5e8;
     border-radius: 10px;
-    padding: 22px;
-    margin-bottom: 22px;
+    padding: 18px 22px;
+    margin-bottom: 18px;
     box-shadow: 0 3px 9px rgba(59, 73, 119, 0.06);
     min-width: 0;
     overflow-x: auto;
@@ -290,6 +290,7 @@ legend {
 
 table.form-table {
     width: 100%;
+    max-width: 960px;
     border-collapse: collapse;
 }
 
@@ -317,7 +318,6 @@ input[type="password"],
 input[type="email"],
 input[type="tel"],
 input[type="date"],
-input[type="file"],
 select,
 textarea {
     width: 100%;
@@ -373,7 +373,6 @@ input[type="checkbox"] {
 .dobError,
 .genderError,
 .nidError,
-.photoError,
 .idError,
 .emailError,
 .phoneError,
@@ -383,7 +382,8 @@ input[type="checkbox"] {
 .securityQError,
 .securityAnsError,
 #NameError,
-#LoginError {
+.LoginError {
+    display: block;
     color: #bd203a;
     font-size: 13px;
     margin: 4px 0 0 0;
@@ -395,7 +395,6 @@ input[type="checkbox"] {
 .dobError:empty,
 .genderError:empty,
 .nidError:empty,
-.photoError:empty,
 .idError:empty,
 .emailError:empty,
 .phoneError:empty,
@@ -403,22 +402,32 @@ input[type="checkbox"] {
 .confirmError:empty,
 .secretError:empty,
 .securityQError:empty,
-.securityAnsError:empty {
+.securityAnsError:empty,
+.LoginError:empty {
     display: none;
 }
 
 
 .form-buttons {
     display: flex;
-    gap: 12px;
-    margin-top: 10px;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: flex-start;
+    gap: 10px;
+    margin-top: 12px;
+}
+
+.form-buttons input,
+.form-buttons .btn-primary {
+    width: auto;
+    min-width: 110px;
 }
 
 input[type="submit"],
 input[type="reset"],
 .btn-primary,
 button[type="button"] {
-    padding: 11px 22px;
+    padding: 9px 18px;
     font-size: 14px;
     font-weight: bold;
     font-family: inherit;
@@ -439,7 +448,6 @@ input[type="submit"],
 .btn-primary {
     background-color: #6741d9;
     color: #ffffff;
-    flex: 1;
 }
 
 input[type="submit"]:hover,
@@ -450,7 +458,6 @@ input[type="submit"]:hover,
 input[type="reset"] {
     background-color: #087d86;
     color: #ffffff;
-    flex: 1;
 }
 
 input[type="reset"]:hover {
@@ -483,7 +490,7 @@ button[type="button"]:hover {
 }
 
 .table-toolbar {
-    padding: 15px 20px;
+    padding: 10px 16px;
     background-color: #eaf7f2;
     border-bottom: 1px solid #bcdfd2;
     display: flex;
@@ -516,7 +523,7 @@ table.data-table th {
     background-color: #eae3fc;
     color: #48377b;
     text-align: left;
-    padding: 12px 16px;
+    padding: 10px 14px;
     font-weight: bold;
     border-bottom: 1px solid #cbbce9;
     font-size: 13px;
@@ -525,7 +532,7 @@ table.data-table th {
 }
 
 table.data-table td {
-    padding: 12px 16px;
+    padding: 10px 14px;
     border-bottom: 1px solid #dfe7f4;
     color: #273653;
     vertical-align: middle;
@@ -542,8 +549,16 @@ table.data-table tr:hover {
     line-height: 1.5;
 }
 
+/* Keep dashboard actions compact without shrinking the data tables. */
+.page-content fieldset > p:last-child {
+    margin: 12px 0 0;
+}
 
+table.data-table td form {
+    display: inline-block;
+    margin: 2px 0 2px 4px;
+}
 
-
-
-
+table.data-table td .btn-sm {
+    margin: 2px 0;
+}

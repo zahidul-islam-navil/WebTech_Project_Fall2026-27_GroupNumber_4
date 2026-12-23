@@ -17,7 +17,7 @@ include "../../Controller/ProfileController.php";
             <img src="../Images/ems-logo.jpg" height="60" width="60">
             <h3>EMSync</h3>
         </div>
-        <a href="emp_logout.php" class="logout-button">Logout</a>
+        <a href="../../Controller/LogoutController.php" class="logout-button">Logout</a>
     </header>
 
     <nav class="page-nav">
@@ -26,9 +26,7 @@ include "../../Controller/ProfileController.php";
             <a href="emp_attendance.php">Attendance</a>
             <a href="emp_leave.php">Leave</a>
             <a href="emp_tasks.php">Tasks</a>
-            <a href="emp_payslips.php">Payslips</a>
             <a href="emp_notices.php">Notices</a>
-            <a href="emp_performance.php">Performance</a>
             <a href="emp_profile.php" class="active">My Profile</a>
         </div>
     </nav>

@@ -1,5 +1,5 @@
 <?php
-include "../../Controller/ProfileController.php";
+include "../../Controller/NoticeController.php";
 ?>
 <!DOCTYPE html>
 <html lang="en-us">
@@ -17,7 +17,7 @@ include "../../Controller/ProfileController.php";
             <img src="../Images/ems-logo.jpg" height="60" width="60">
             <h3>EMSync</h3>
         </div>
-        <a href="emp_logout.php" class="logout-button">Logout</a>
+        <a href="../../Controller/LogoutController.php" class="logout-button">Logout</a>
     </header>
 
     <nav class="page-nav">
@@ -26,32 +26,26 @@ include "../../Controller/ProfileController.php";
             <a href="emp_attendance.php">Attendance</a>
             <a href="emp_leave.php">Leave</a>
             <a href="emp_tasks.php">Tasks</a>
-            <a href="emp_payslips.php">Payslips</a>
             <a href="emp_notices.php" class="active">Notices</a>
-            <a href="emp_performance.php">Performance</a>
             <a href="emp_profile.php">My Profile</a>
         </div>
     </nav>
-
+    
     <main>
-
         <div>
-
-            <div class="notice">
-                <h2 id="notice1Title">Attendance Reminder</h2>
-                <p>All employees are requested to check their attendance records by the end of November.</p>
-                <p class="subtext">HR Department - 15 Nov 2026</p>
-            </div>
-
-            <div class="notice">
-                <h2 id="notice2Title">Team Meeting</h2>
-                <p>A department meeting is scheduled for Wednesday afternoon.</p>
-                <p class="subtext">HR Department - 12 Nov 2026</p>
-            </div>
-
+            <?php
+            while($row = $Notices->fetch_assoc())
+            {
+            ?>
+                <div class="notice">
+                    <h2><?php echo htmlspecialchars($row["title"]); ?></h2>
+                    <p><?php echo htmlspecialchars($row["description"]); ?></p>
+                    <p class="subtext"><?php echo $row["created_at"]; ?></p>
+                </div>
+            <?php
+            }
+            ?>
         </div>
-
     </main>
-
 </body>
 </html>
