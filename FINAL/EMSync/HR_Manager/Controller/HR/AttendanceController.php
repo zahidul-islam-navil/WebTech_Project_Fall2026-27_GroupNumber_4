@@ -13,10 +13,7 @@ $db = new Database();
 
 $HrId = (int)$_SESSION["hr_id"];
 
-if(!isset($_SESSION["attendance_token"]))
-{
-    $_SESSION["attendance_token"] = bin2hex(random_bytes(32));
-}
+ 
 
 function validateAttendance($Attendance)
 {
@@ -61,14 +58,7 @@ $Message = "";
 
 if(($_SERVER["REQUEST_METHOD"] ?? "") == "POST")
 {
-    $Token = $_POST["attendance_token"] ?? "";
-
-    if(!is_string($Token) ||
-       !hash_equals($_SESSION["attendance_token"], $Token))
-    {
-        http_response_code(403);
-        exit("Invalid form request");
-    }
+     
 
     $EId = (int)($_POST["e_id"] ?? 0);
     $Date = trim($_POST["attendance_date"] ?? "");

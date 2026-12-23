@@ -12,10 +12,7 @@ require_once __DIR__ . "/../../Model/db.php";
 
 $db = new Database();
 
-if(!isset($_SESSION["employee_token"]))
-{
-    $_SESSION["employee_token"] = bin2hex(random_bytes(32));
-}
+ 
 
 function validateEmployeeID($EmployeeID)
 {
@@ -114,14 +111,7 @@ if(isset($_GET["edit"]))
 
 if(($_SERVER["REQUEST_METHOD"] ?? "") == "POST")
 {
-    $Token = $_POST["employee_token"] ?? "";
-
-    if(!is_string($Token) ||
-       !hash_equals($_SESSION["employee_token"], $Token))
-    {
-        http_response_code(403);
-        exit("Invalid form request");
-    }
+     
 
     $Action = $_POST["action"] ?? "";
     $EmployeeID = trim($_POST["empid"] ?? "");

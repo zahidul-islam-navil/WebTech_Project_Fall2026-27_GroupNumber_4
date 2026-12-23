@@ -81,8 +81,7 @@ require_once __DIR__ . "/../../Controller/HR/AttendanceController.php";
                         <form method="post" action=""
                               id="attendanceForm<?php echo (int)$Employee["e_id"]; ?>">
 
-                            <input type="hidden" name="attendance_token"
-                                   value="<?php echo htmlspecialchars($_SESSION["attendance_token"]); ?>">
+                            
 
                             <input type="hidden" name="e_id"
                                    value="<?php echo (int)$Employee["e_id"]; ?>">
