@@ -54,10 +54,28 @@ function checkUnique(field, inputID, errorID)
 }
 
 
-function checkPrivateFields()
+function checkUser()
+{
+    checkUnique("UserName", "Username", "UserError");
+}
+
+
+function checkNID()
 {
     checkUnique("NidNumber", "NidNumber", "NidError");
+}
+
+
+function checkEmail()
+{
     checkUnique("WorkEmail", "WorkEmail", "EmailError");
+}
+
+
+function checkPrivateFields()
+{
+    checkNID();
+    checkEmail();
 }
 
 

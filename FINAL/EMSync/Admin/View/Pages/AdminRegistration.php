@@ -40,7 +40,7 @@ require_once "../../Controller/AdminRegistrationController.php";
                     <tr>
                         <td><label for="Username">Username: </label></td>
                         <td>
-                            <input type="text" id="Username" name="UserName" oninput="checkUnique('UserName', 'Username', 'UserError')" placeholder="e.g. pengvil" value="<?php echo htmlspecialchars($UserName); ?>">
+                            <input type="text" id="Username" name="UserName" oninput="checkUser()" placeholder="e.g. pengvil" value="<?php echo htmlspecialchars($UserName); ?>">
                             <span class="userError" id="UserError" aria-live="polite">
                                 <?php echo htmlspecialchars($UserNameError); ?>
                             </span>
@@ -79,7 +79,7 @@ require_once "../../Controller/AdminRegistrationController.php";
                     <tr>
                         <td><label for="NidNumber">NID Number: </label></td>
                         <td>
-                            <input type="text" id="NidNumber" name="NidNumber" oninput="checkUnique('NidNumber', 'NidNumber', 'NidError')"
+                            <input type="text" id="NidNumber" name="NidNumber" oninput="checkNID()"
                                    placeholder="e.g. 1234567890"
                                    value="<?php echo htmlspecialchars($NidNumber); ?>">
 
@@ -116,7 +116,7 @@ require_once "../../Controller/AdminRegistrationController.php";
                     <tr>
                         <td><label for="WorkEmail">Work Email: </label></td>
                         <td>
-                            <input type="email" id="WorkEmail" name="WorkEmail" oninput="checkUnique('WorkEmail', 'WorkEmail', 'EmailError')"
+                            <input type="email" id="WorkEmail" name="WorkEmail" oninput="checkEmail()"
                                    placeholder="e.g. xyz@emsync.corp"
                                    value="<?php echo htmlspecialchars($WorkEmail); ?>">
 
@@ -249,6 +249,6 @@ require_once "../../Controller/AdminRegistrationController.php";
         </div>
 
     </div>
-    <script src="../JS/checkUnique.js?v=3"></script>
+    <script src="../JS/checkUnique.js?v=4"></script>
 </body>
 </html>
