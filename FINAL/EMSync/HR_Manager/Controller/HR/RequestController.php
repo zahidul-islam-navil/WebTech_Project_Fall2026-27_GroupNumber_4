@@ -14,10 +14,7 @@ $db = new Database();
 
 $HrId = (int)$_SESSION["hr_id"];
 
-if(!isset($_SESSION["hiring_token"]))
-{
-    $_SESSION["hiring_token"] = bin2hex(random_bytes(32));
-}
+ 
 
 function validateDecision($Decision)
 {
@@ -39,14 +36,7 @@ $Message = "";
 
 if(($_SERVER["REQUEST_METHOD"] ?? "") == "POST")
 {
-    $Token = $_POST["hiring_token"] ?? "";
-
-    if(!is_string($Token) ||
-       !hash_equals($_SESSION["hiring_token"], $Token))
-    {
-        http_response_code(403);
-        exit("Invalid form request");
-    }
+    
 
     $RequestId = (int)($_POST["request_id"] ?? 0);
     $Decision = trim($_POST["decision"] ?? "");

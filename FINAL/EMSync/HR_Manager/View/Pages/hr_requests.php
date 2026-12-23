@@ -102,9 +102,7 @@ require_once __DIR__ . "/../../Controller/HR/RequestController.php";
                                     <?php if($Request["status"] == "Pending") { ?>
 
                                         <form method="post" action="hr_requests.php">
-
-                                            <input type="hidden" name="hiring_token"
-                                                   value="<?php echo htmlspecialchars($_SESSION["hiring_token"]); ?>">
+ 
 
                                             <input type="hidden" name="request_id"
                                                    value="<?php echo (int)$Request["request_id"]; ?>">

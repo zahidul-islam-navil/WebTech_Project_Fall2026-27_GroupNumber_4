@@ -118,8 +118,7 @@ require_once __DIR__ . "/../../Controller/HR/LeaveController.php";
 
                             <form method="post" action="">
 
-                                <input type="hidden" name="leave_token"
-                                       value="<?php echo htmlspecialchars($_SESSION["leave_token"]); ?>">
+                                 
 
                                 <input type="hidden" name="leave_id"
                                        value="<?php echo (int)$Leave["leave_id"]; ?>">

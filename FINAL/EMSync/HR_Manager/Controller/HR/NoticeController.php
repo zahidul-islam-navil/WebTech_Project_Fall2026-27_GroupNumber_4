@@ -12,10 +12,7 @@ require_once __DIR__ . "/../../Model/db.php";
 $db = new Database();
 
 $HrId = (int)$_SESSION["hr_id"];
-if(!isset($_SESSION["notice_token"]))
-{
-    $_SESSION["notice_token"] = bin2hex(random_bytes(32));
-}
+ 
 
 function validateTitle($Title)
 {
@@ -73,14 +70,8 @@ if(isset($_GET["edit"]))
 
 if(($_SERVER["REQUEST_METHOD"] ?? "") == "POST")
 {
-    $token = $_POST["notice_token"] ?? "";
-
-if(!is_string($token) ||
-   !hash_equals($_SESSION["notice_token"], $token))
-{
-    http_response_code(403);
-    exit("Invalid form request");
-}
+    
+ 
 if(isset($_POST["delete_notice"]))
 {
     $NoticeId = (int)$_POST["delete_notice"];

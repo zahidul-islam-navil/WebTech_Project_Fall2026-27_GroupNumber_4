@@ -65,8 +65,7 @@ include __DIR__ . "/../../Controller/HR/EmployeeController.php";
     <form method="post" action="hr_employee.php"
           onsubmit="return confirm('Are you sure you want to delete this employee?');">
 
-        <input type="hidden" name="employee_token"
-               value="<?php echo htmlspecialchars($_SESSION["employee_token"]); ?>">
+        
 
         <input type="hidden" name="empid"
                value="<?php echo htmlspecialchars($employee["employee_id"]); ?>">
@@ -89,8 +88,7 @@ include __DIR__ . "/../../Controller/HR/EmployeeController.php";
 
                    <form method="post" action="hr_employee.php">
 
-    <input type="hidden" name="employee_token"
-           value="<?php echo htmlspecialchars($_SESSION["employee_token"]); ?>">
+     
 
     <input type="hidden" name="action"
            value="<?php echo $EditMode ? "update" : "create"; ?>">
